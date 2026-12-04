@@ -39,7 +39,8 @@ def test_counts_per_group():
     kinds = Counter(re.match(r"T-[a-z0-9]+-([a-z]+)_", j.id).group(1) for j in jobs)
     assert kinds == {"clean": 6, "retain": 22, "confusion": 22, "uniform": 18}
     assert Counter(j.priority for j in jobs) == {1: 4, 2: 16, 3: 6, 4: 36, 5: 6}
-    assert all(j.est_hours == 3.5 and j.block == "T" and j.deps == [] for j in jobs)
+    hours = cfg()["est_hours"]  # the measured value lives in T.yaml (1.9 since E1)
+    assert all(j.est_hours == hours and j.block == "T" and j.deps == [] for j in jobs)
 
 
 def test_priority_rules():
