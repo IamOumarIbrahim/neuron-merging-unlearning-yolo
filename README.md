@@ -26,6 +26,8 @@ The repository is built module by module. Each module adds code, tests and a rep
 
 Data: `pixi run python scripts/prepare_voc.py` downloads PASCAL VOC 2007 and 2012 (about 2.9 GB) to the data root, converts it to YOLO format, writes the fixed split lists to `release/splits/` and builds the base views `clean`, `val` and `test`. Run it again at any time: it changes nothing when everything exists.
 
+Bad labels: `pixi run python scripts/make_flips.py --all` writes the forget, retain and control sets to `release/flips/` (with `SHA256SUMS`) and builds their dataset views. The class-confusion sets also need `release/partner_map.json`, which `scripts/build_partner_map.py` builds from the trained clean model. See `release/README.md`.
+
 | ID | Module | Goal | Link |
 |---|---|---|---|
 | M01 | Repository and environment | Pinned environment, package skeleton, paths, licence files | [Link](docs/PLAN.md) |

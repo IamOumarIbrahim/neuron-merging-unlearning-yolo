@@ -7,7 +7,9 @@ Everything here is deterministic: the same inputs give byte-identical files.
 from __future__ import annotations
 
 import functools
+import hashlib
 import json
+import os
 import re
 from collections.abc import Mapping
 from dataclasses import dataclass
@@ -18,7 +20,7 @@ import networkx as nx
 import numpy as np
 import pandas as pd
 
-from nmu import paths
+from nmu import paths, views
 from nmu.data import voc
 
 N_CLASSES = len(voc.CLASS_NAMES)  # 20
@@ -225,7 +227,11 @@ class Source:
         for image_id in train + val:
             if image_id not in self.labels:
                 raise ValueError(f"No labels for {image_id}.")
-            arr = np.array(self.labels[image_id], dtype=np.float32, copy=True).reshape(-1, 5)
+            arr = np.array(self.labels[image_id], dtype=np.float32, copy=True)
+            if arr.size == 0:
+                arr = arr.reshape(0, 5)
+            if arr.ndim != 2 or arr.shape[1] != 5:
+                raise ValueError(f"{image_id}: labels must have shape (n, 5), got {arr.shape}.")
             cls = arr[:, 0]
             if not (np.all(cls == np.round(cls)) and np.all((cls >= 0) & (cls < N_CLASSES))):
                 raise ValueError(f"{image_id}: class indices must be whole numbers 0 to 19.")
@@ -562,3 +568,161 @@ def flip_labels(fs: FlipSet, *, source: Source | None = None) -> dict[str, np.nd
         arr[:, 0] = cls_bad[a:b]
         out[image_id] = arr
     return out
+
+
+# ---------------------------------------------------------------------------
+# Release files (release/flips/)
+# ---------------------------------------------------------------------------
+
+_SUMS = "SHA256SUMS"
+_RETAIN_RE = re.compile(rf"retain_r([0-9]{{2}})_s{_SEED}")
+
+
+def flips_dir() -> Path:
+    return paths.release_dir() / "flips"
+
+
+def parse_retain_id(name: str) -> tuple[float, int]:
+    """Inverse of ``retain_id``: (rate, seed)."""
+    m = _RETAIN_RE.fullmatch(name)
+    if not m or int(m[1]) < 1:
+        raise ValueError(f"{name!r} is not a retain-set ID such as retain_r05_s0.")
+    return int(m[1]) / 100, int(m[2])
+
+
+def _ids_bytes(ids) -> bytes:
+    return "".join(f"{i}\n" for i in ids).encode()
+
+
+def _csv_bytes(df: pd.DataFrame) -> bytes:
+    text = df.to_csv(index=False, float_format=f"%.{COORD_DECIMALS}f", lineterminator="\n")
+    return text.encode()
+
+
+def _ids_name(fs_is_control: bool) -> str:
+    return "image_ids.txt" if fs_is_control else "forget_ids.txt"
+
+
+def write_release(fs: FlipSet, out_dir: Path | None = None) -> Path:
+    """Write ``forget_ids.txt`` (``image_ids.txt`` for a control set) and ``bad_labels.csv``.
+
+    Default folder: ``release/flips/<flip_id>/``. A file that already holds the
+    same bytes is not touched. Returns the folder.
+    """
+    out = Path(out_dir) if out_dir is not None else flips_dir() / fs.flip_id
+    _write_if_changed(out / _ids_name(fs.is_control), _ids_bytes(fs.forget_ids))
+    _write_if_changed(out / "bad_labels.csv", _csv_bytes(fs.bad_labels))
+    return out
+
+
+def write_retain(
+    rate: float, seed: int, out_dir: Path | None = None, *, source: Source | None = None
+) -> Path:
+    """Write ``retain_r<rate>_s<seed>.txt`` (sorted IDs) into ``release/flips/``."""
+    out = (Path(out_dir) if out_dir is not None else flips_dir()) / f"{retain_id(rate, seed)}.txt"
+    _write_if_changed(out, _ids_bytes(retain_ids(rate, seed, source=source)))
+    return out
+
+
+def _sha256(path: Path) -> str:
+    return hashlib.sha256(path.read_bytes()).hexdigest()
+
+
+def write_checksums(folder: Path | None = None, root: Path | None = None) -> Path:
+    """``SHA256SUMS`` of every file under ``folder`` (default ``release/flips/``).
+
+    ``sha256sum`` format, paths relative to ``root`` (default: the repository),
+    sorted, so ``sha256sum -c release/flips/SHA256SUMS`` works from the root.
+    """
+    folder = Path(folder) if folder is not None else flips_dir()
+    root = Path(root) if root is not None else paths.repo_root()
+    files = [
+        p for p in folder.rglob("*") if p.is_file() and p.name != _SUMS and p.suffix != ".tmp"
+    ]
+    rel = sorted((p.relative_to(root).as_posix(), p) for p in files)
+    text = "".join(f"{_sha256(p)}  {name}\n" for name, p in rel)
+    sums = folder / _SUMS
+    _write_if_changed(sums, text.encode())
+    return sums
+
+
+def _check_sums(folder: Path, files: list[Path]) -> None:
+    """If ``SHA256SUMS`` next to ``folder`` lists these files, their bytes must match it."""
+    sums = folder.parent / _SUMS
+    if not sums.is_file():
+        return
+    listed = {}
+    for line in sums.read_text().splitlines():
+        digest, _, name = line.partition("  ")
+        listed[tuple(name.split("/")[-2:])] = digest
+    for f in files:
+        want = listed.get((folder.name, f.name))
+        if want is not None and want != _sha256(f):
+            raise ValueError(
+                f"{f} differs from {sums}. The release was changed by hand or not "
+                "rebuilt. Run scripts/make_flips.py again."
+            )
+
+
+def load_flipset(flip_id: str | os.PathLike) -> FlipSet:
+    """Read a flip set from ``release/flips/<flip_id>/`` (or from a folder path).
+
+    A folder must be named after its flip ID. Files listed in
+    ``release/flips/SHA256SUMS`` must match their checksum.
+    """
+    if isinstance(flip_id, os.PathLike) or "/" in flip_id:
+        folder = Path(flip_id)
+    else:
+        folder = flips_dir() / flip_id
+    flip_type, rate, seed = parse_flip_id(folder.name)
+    ids_path = folder / _ids_name(rate == 1.0)
+    csv_path = folder / "bad_labels.csv"
+    if not ids_path.is_file() or not csv_path.is_file():
+        raise FileNotFoundError(
+            f"No release files for {folder.name} in {folder}. "
+            f"Run: pixi run python scripts/make_flips.py --flip-id {folder.name}"
+        )
+    _check_sums(folder, [ids_path, csv_path])
+    ids = tuple(ids_path.read_text().split())
+    raw = pd.read_csv(csv_path, dtype=str, keep_default_na=False)
+    if tuple(raw.columns) != COLUMNS:
+        raise ValueError(f"{csv_path} must have the columns {COLUMNS}.")
+    # Python's int() and float() parse exactly, so the file round-trips bit for bit.
+    cols = {"image_id": raw["image_id"].tolist()}
+    for c in COLUMNS[1:]:
+        cast = int if _DTYPES[c] == "int64" else float
+        cols[c] = [cast(v) for v in raw[c]]
+    return FlipSet(flip_type, rate, seed, ids, _frame(cols))
+
+
+# ---------------------------------------------------------------------------
+# Views (data disk)
+# ---------------------------------------------------------------------------
+
+
+def build_views(fs: FlipSet) -> dict[str, bool]:
+    """Build the views of a flip set, or keep them when they are already right.
+
+    Flip set: ``<flip_id>`` (training split, bad labels on the forget images,
+    validation view ``val``), ``forget_bad_<flip_id>`` and
+    ``forget_true_<flip_id>`` (forget images; each is its own validation view).
+    Control set: ``control_<type>_s<seed>``. Returns {view ID: rebuilt}.
+    """
+    src = voc_source()
+    bad = flip_labels(fs, source=src)
+    ids = list(fs.forget_ids)
+    if fs.is_control:
+        return {fs.flip_id: views.ensure_view(fs.flip_id, ids, bad, val_view=fs.flip_id)[1]}
+    full = {image_id: src.labels[image_id] for image_id in src.train}
+    full.update(bad)
+    out = {fs.flip_id: views.ensure_view(fs.flip_id, list(src.train), full, val_view="val")[1]}
+    for prefix, labels in (("forget_bad_", bad), ("forget_true_", None)):
+        name = prefix + fs.flip_id
+        out[name] = views.ensure_view(name, ids, labels, val_view=name)[1]
+    return out
+
+
+def build_retain_view(rate: float, seed: int) -> bool:
+    """View ``retain_r<rate>_s<seed>``: the retain set, clean labels. Returns rebuilt."""
+    name = retain_id(rate, seed)
+    return views.ensure_view(name, retain_ids(rate, seed), None, val_view="val")[1]

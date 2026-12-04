@@ -13,33 +13,12 @@ import pytest
 from scipy import stats
 
 from nmu import flips
+from synthetic import PM, SYNTH
 
-PM = {c: c ^ 1 for c in range(20)}  # pairs (0, 1), (2, 3), ..., (18, 19)
 RATES = (0.05, 0.10, 0.20)
 SEEDS = (0, 1, 2)
 TYPES = ("uniform", "confusion")
 VOC_SIZES = {0.01: 149, 0.05: 745, 0.10: 1490, 0.20: 2979}
-
-
-def _synthetic_source(n_train=10_000, n_val=600, n_test=300, empty=0.03, seed=2026):
-    """Random labels with realistic IDs. About 3% of images have no box."""
-    rng = np.random.default_rng(seed)
-    ids = [f"voc07_{i:06d}" for i in range(n_train // 2)]
-    ids += [f"voc12_2008_{i:06d}" for i in range(n_train - n_train // 2)]
-    val = [f"voc12_2011_{i:06d}" for i in range(n_val)]
-    test = [f"voc07_{i:06d}" for i in range(n_train, n_train + n_test)]
-    labels = {}
-    for image_id in ids + val:
-        n = 0 if rng.random() < empty else int(rng.integers(1, 7))
-        arr = np.zeros((n, 5), np.float32)
-        arr[:, 0] = rng.integers(0, 20, n)
-        arr[:, 1:] = rng.random((n, 4), dtype=np.float32)
-        labels[image_id] = arr
-    return flips.Source(train=tuple(sorted(ids)), val=tuple(sorted(val)), test=tuple(test),
-                        labels=labels)  # fmt: skip
-
-
-SYNTH = _synthetic_source()
 
 
 @pytest.fixture(scope="module", params=["synthetic", pytest.param("voc", marks=pytest.mark.slow)])
@@ -152,8 +131,8 @@ def test_types_share_images(source):
         for seed in SEEDS:
             ids = _fs(source, "uniform", rate, seed).forget_ids
             assert _fs(source, "confusion", rate, seed).forget_ids == ids
-            assert ids == tuple(sorted(set(source.train) - set(flips.retain_ids(rate, seed,
-                                                                                  source=source))))  # fmt: skip
+            retain = set(flips.retain_ids(rate, seed, source=source))
+            assert ids == tuple(sorted(set(source.train) - retain))
     for seed in range(5):
         assert _control(source, "uniform", seed).forget_ids == _control(
             source, "confusion", seed).forget_ids  # fmt: skip
