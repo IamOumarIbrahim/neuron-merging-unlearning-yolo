@@ -207,7 +207,7 @@ The class-confusion design follows the interclass confusion test for classifiers
 
 **Why retraining stays a valid oracle with COCO-pretrained weights.** The forget set is our VOC images with bad labels. The COCO weights never saw these labels. The model owner's real alternative to unlearning is to redo their own fine-tuning without the bad images, from the same pretrained weights. That is exactly our retraining. So retraining is exact unlearning of the fine-tuning data. The paper calls it "retraining", not "training from scratch", and says that it starts from the same pretrained weights.
 
-**Expected weight transfer.** In the Ultralytics head, the width of the class branch depends on the number of classes. With 20 VOC classes, it differs from the 80-class COCO head, so the class branch should be re-initialised while the backbone, neck and box branch transfer. This is an expectation from the code, not yet checked. M04 records the transfer log for every run.
+**Weight transfer (checked in M04).** Ultralytics 8.4.226 transfers every tensor (355 of 355 for YOLOv8n, 499 of 499 for YOLO11n). It keeps the class branch at the pretrained width and copies the COCO class rows into the VOC head by class name. So 14 VOC classes start from their COCO rows, and the 6 whose names differ (aeroplane, diningtable, motorbike, pottedplant, sofa, tvmonitor) start fresh. We keep this default, because it is what a practitioner gets, and it is the same for every model, retraining included. The bad labels must therefore overcome a pretrained class prior. This is realistic, and it may make the bad-label effect smaller than with a fresh class branch.
 
 **Optional check (if time allows):** one random-initialisation pair (original model and retraining, class-confusion 10%, seed 0, 300 epochs) to show that the main conclusions do not depend on pretraining.
 
@@ -307,7 +307,7 @@ Both merging methods work on coupled channel groups (Section 9.6). In every grou
 
 ### 9.7 Order pipelines (RQ2)
 
-All pipelines use the same compression setting and the same recovery fine-tune: 5 epochs on the retain set, learning rate 1e-3 ("recovery fine-tune").
+All pipelines use the same compression setting and the same recovery fine-tune: 5 epochs on the retain set, learning rate 1e-3 ("recovery fine-tune"). Every short fine-tune (recovery and the FT unlearning method) sets the Ultralytics nominal batch `nbs` equal to the batch size. With the default `nbs=64`, Ultralytics takes one optimiser step every 64 images, and a short fine-tune would barely move the weights.
 
 | Pipeline | Steps | Role |
 |---|---|---|
@@ -384,7 +384,7 @@ The compressed retraining model C(θ_r) is the control. It removes any change in
 | Parameters, FLOPs | Ultralytics model info at 640 × 640 | | |
 | Model size | ONNX file size in MB (FP32) | | |
 | Latency | Batch 1, 640 × 640, 50 warm-up runs, median of 300 runs. GPU: PyTorch FP16 on the RTX 4060. CPU: ONNX Runtime FP32, 4 threads, on the same desktop. No edge device (team answer, 4 Dec 2026). | | |
-| GPU energy | Energy of each training, unlearning and compression run in kWh, from the GPU's own power readings (NVML), sampled once per second. Energy ratio = method energy / retraining energy. | | Much smaller than 1 |
+| GPU energy | Energy of each training, unlearning and compression run in kWh. This GPU does not support the NVML energy counter, so the energy is estimated from the NVML power-sample buffer (about 50 samples per second), averaged and integrated once per second. Good for ratios between runs on this machine. Energy ratio = method energy / retraining energy. | | Much smaller than 1 |
 | Relapse R | Section 9.8 | Forget set | 0 |
 
 **The team's results table, adapted (one table per model, headline setting).**
