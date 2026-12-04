@@ -8,8 +8,8 @@ Last update: 4 December 2026.
 
 - **Phase:** 3 (build). Phase 1 and Phase 2 are done.
 - **Running:** nothing on the GPU.
-- **Next module:** M03 (bad-label generator). Its child prompt is `docs/modules/M03_prompt.md`.
-- **Waiting for:** the team to run the M03 child session and say "done".
+- **Next module:** M04 (training wrapper and run logs). Its child prompt is `docs/modules/M04_prompt.md`.
+- **Waiting for:** the team to run the M04 child session.
 
 ## Done
 
@@ -22,11 +22,12 @@ Last update: 4 December 2026.
 | 4 Dec 2026 | M01 repository and environment: checked by the parent (all acceptance tests re-run and passed, weights download to the data disk confirmed), pushed | `main` at `cbad74f` |
 | 4 Dec 2026 | Plan update: M06 split into M06a and M06b, new module M08b (experiment pipelines), shared interfaces made precise (views, FP32 weights, compress report) | `docs/PLAN.md` |
 | 4 Dec 2026 | M02 VOC data and views: checked by the parent (all acceptance tests re-run and passed, three labels re-converted by hand and matched, links checked), pushed. Counts: training 14,896 images, validation 1,655, test 4,952. Boxes without difficult ones: 36,033, 4,025 and 12,032, which match the official VOC object counts. | `main` at `e5115d5` |
+| 4 Dec 2026 | M03 bad-label generator: checked by the parent (all acceptance tests and the M02 view tests re-run and passed, release invariants re-checked by an independent script on all 57,867 bad-label rows), pushed. Uniform sets, retain sets and uniform controls are built. The class-confusion sets wait for the partner map (step E1). | `main` at `6ec395a` |
 
 ## Next
 
-1. M03: the team runs the child session. The parent checks it and pushes it.
-2. M04, M08 in that order. Then the smoke test (E0) and the first training (E1).
+1. M04: the team runs the child session. The parent checks it and pushes it.
+2. M08. Then the smoke test (E0) and the first training (E1).
 3. M05, M07, M06a, M06b, M08b while block T trains.
 
 ## Module status
@@ -35,8 +36,9 @@ Last update: 4 December 2026.
 |---|---|---|---|
 | M01 | done | passed, 4 Dec 2026 | yes |
 | M02 | done | passed, 4 Dec 2026 | yes |
-| M03 | prompt written | | |
-| M04 to M11 (with M06a, M06b, M08b) | not started | | |
+| M03 | done | passed, 4 Dec 2026 | yes |
+| M04 | prompt written | | |
+| M05 to M11 (with M06a, M06b, M08b) | not started | | |
 
 ## Experiment status
 
@@ -55,6 +57,7 @@ Last update: 4 December 2026.
 | 4 Dec 2026 | GPU may run day and night for about 3 weeks | Team |
 | 4 Dec 2026 | No edge device. Latency on the desktop CPU and GPU only. GPU energy is logged for every run (fits the venue's green theme). | Team, parent |
 | 4 Dec 2026 | Public repository `neuron-merging-unlearning-yolo`. AGPL-3.0 for code (Ultralytics is AGPL-3.0), CC BY 4.0 for released label files. | Team |
+| 4 Dec 2026 | Partner map built at confidence 0.25 (`scripts/build_partner_map.py --conf 0.25`), not the Ultralytics validation default of 0.001, so only confident detections define the class pairs | Parent |
 
 ## Open questions for the team (not blocking now)
 

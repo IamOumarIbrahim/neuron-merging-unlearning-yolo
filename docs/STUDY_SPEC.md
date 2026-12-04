@@ -181,7 +181,7 @@ Why images: unlearning removes training samples, and in detection a sample is an
 | Selection | Draw round(r × N_train) images uniformly at random without replacement, using seed s. |
 | Flip type "uniform" | Each box gets a class drawn uniformly from the 19 other classes, independently per box, using seed s. |
 | Flip type "class-confusion" | Each box of class c gets the class partner(c). The partner map is a fixed set of 10 disjoint class pairs (swaps). |
-| Partner map | Built once from the clean YOLOv8n model (seed 0) on the validation split. Compute the class confusion counts between matched detections and ground truth, make the matrix symmetric, and pick the 10 pairs with the largest total confusion by maximum-weight perfect matching. Released as `partner_map.json`. |
+| Partner map | Built once from the clean YOLOv8n model (seed 0) on the validation split. Compute the class confusion counts between matched detections (confidence at least 0.25, the usual deployment threshold) and ground truth, make the matrix symmetric, and pick the 10 pairs with the largest total confusion by maximum-weight perfect matching. Released as `partner_map.json`, with the validation settings used. |
 | Rates r | 5%, 10%, 20% (core). 1% (optional). |
 | Seeds s | 0, 1, 2 for all settings. Seeds 3 and 4 are added for the headline setting (class-confusion, 10%). |
 | Same images for both flip types | For a given (r, s), both flip types use the same chosen images. So the forget set images are the same, and one retraining serves both flip types. |
@@ -193,7 +193,7 @@ The class-confusion design follows the interclass confusion test for classifiers
 
 **What the unlearning methods know.** They know which images are in the forget set. They do not know the true labels. Retraining uses the retain set. The true labels are used only for evaluation.
 
-**Release (per rate, seed and flip type).** `forget_ids.txt`, `retain_ids.txt`, `bad_labels.csv` (image ID, box index, true class, bad class, box in normalised xywh), `partner_map.json`, `val_ids.txt`, the generator script and version, the seeds, and SHA-256 checksums of every file. Tests regenerate everything twice and compare checksums.
+**Release.** Per flip set: `forget_ids.txt` and `bad_labels.csv` (image ID, box index, true class, bad class, box in normalised xywh). Per rate and seed: the retain list `retain_r<rate>_s<seed>.txt`. Per flip type and seed: the control set. Also `partner_map.json`, the split lists in `release/splits/`, the generator scripts, and SHA-256 checksums. Tests regenerate everything twice and compare checksums. Every training and validation image has at least one box, so every image is eligible for a forget set.
 
 ## 8. Models
 
