@@ -18,3 +18,7 @@ __pycache__/
 .pixi/
 node_modules/
 .env
+.ultralytics/
+.pytest_cache/
+.ruff_cache/
+*.egg-info/
