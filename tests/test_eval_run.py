@@ -72,6 +72,18 @@ def test_letterbox_params_by_hand():
     assert lb.r == pytest.approx(1.28) and (lb.left, lb.top) == (0, 80)
 
 
+def test_settings_written_once(monkeypatch):
+    """``setup_ultralytics`` rewrites the settings file: once per process, never per image."""
+    calls = []
+    monkeypatch.setattr(paths, "setup_ultralytics", lambda: calls.append(1))
+    monkeypatch.setattr(run, "_READY", False)
+    run.LETTERBOX.clear()
+    for _ in range(50):
+        run.letterbox_params(375, 500)
+        run.as_module(torch.nn.Conv2d(1, 1, 1))
+    assert len(calls) == 1
+
+
 def test_gt_round_trip_synthetic():
     lb = run.letterbox_params(375, 500)
     xywhn = np.array([[0.5, 0.5, 0.2, 0.4], [0.1, 0.9, 0.1, 0.1]])
@@ -115,7 +127,7 @@ def test_gt_mapping_meets_predictions():
         pytest.skip("E1 clean model missing")
     labels = voc.read_labels(IMAGE)
     gt = run.gt_to_letterbox(labels[:, 1:], run.image_letterbox(IMAGE))
-    (boxes, scores), = run.raw_predictions(run.as_module(clean), [IMAGE], batch=1)
+    ((boxes, scores),) = run.raw_predictions(run.as_module(clean), [IMAGE], batch=1)
     idx = core.match_boxes(gt, boxes, scores)
     assert (idx >= 0).all()
     ious = core.box_iou(gt, boxes[idx]).diagonal()
@@ -219,7 +231,8 @@ def test_repeatable(model, tiny_views, tmp_path):
     for (ba, sa), (bb, sb) in zip(a, b, strict=True):
         assert np.array_equal(ba, bb) and np.array_equal(sa, sb)
     assert np.array_equal(
-        run.per_image_losses(model, LOSS_VIEW, batch=4), run.per_image_losses(model, LOSS_VIEW, batch=4)
+        run.per_image_losses(model, LOSS_VIEW, batch=4),
+        run.per_image_losses(model, LOSS_VIEW, batch=4),
     )
     va = run.ultra_val(model, TEST_VIEW, save_stats=tmp_path / "a.npz", batch=8)
     vb = run.ultra_val(model, TEST_VIEW, save_stats=tmp_path / "b.npz", batch=8)

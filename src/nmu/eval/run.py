@@ -43,6 +43,21 @@ WORKERS = 4  # image-loading processes; the training queue also needs the CPU
 # ---------------------------------------------------------------------------
 
 
+_READY = False
+
+
+def ultralytics_ready() -> None:
+    """``paths.setup_ultralytics()`` once per process.
+
+    It rewrites the settings file each time, so it must not run per image (and never
+    from several image-loading processes at once).
+    """
+    global _READY
+    if not _READY:
+        paths.setup_ultralytics()
+        _READY = True
+
+
 def device() -> torch.device:
     return torch.device("cuda:0") if torch.cuda.is_available() else torch.device("cpu")
 
@@ -56,13 +71,15 @@ def as_module(model) -> torch.nn.Module:
         path = Path(model)
         if not path.is_file():
             raise FileNotFoundError(f"No model file {path}.")
-        paths.setup_ultralytics()
+        ultralytics_ready()
         from ultralytics.nn.tasks import load_checkpoint
 
         return load_checkpoint(path)[0]
-    inner = getattr(model, "model", None)
-    if isinstance(inner, torch.nn.Module) and type(model).__name__ in ("YOLO", "Model"):
-        return inner  # an Ultralytics YOLO wrapper
+    ultralytics_ready()
+    from ultralytics.engine.model import Model
+
+    if isinstance(model, Model):  # an Ultralytics YOLO wrapper (itself an nn.Module)
+        return model.model
     if isinstance(model, torch.nn.Module):
         return model
     raise TypeError(f"Expected a .pt path or an nn.Module, got {type(model).__name__}.")
@@ -125,11 +142,17 @@ class Letterbox:
     imgsz: int = IMGSZ
 
 
-def _ultra_letterbox(imgsz: int):
-    paths.setup_ultralytics()
-    from ultralytics.data.augment import LetterBox
+LETTERBOX: dict = {}  # one Ultralytics LetterBox per image size
 
-    return LetterBox(new_shape=imgsz, auto=False)
+
+def _ultra_letterbox(imgsz: int):
+    lb = LETTERBOX.get(imgsz)
+    if lb is None:
+        ultralytics_ready()
+        from ultralytics.data.augment import LetterBox
+
+        lb = LETTERBOX[imgsz] = LetterBox(new_shape=imgsz, auto=False)
+    return lb
 
 
 def letterbox_params(h0: int, w0: int, imgsz: int = IMGSZ) -> Letterbox:
@@ -226,7 +249,7 @@ def raw_predictions(
     Map ground truth into the same frame with ``image_letterbox`` and ``gt_to_letterbox``.
     Memory: about 0.8 MB per image, so call it on chunks of a large image list.
     """
-    paths.setup_ultralytics()
+    ultralytics_ready()
     from ultralytics.utils.ops import xywh2xyxy
 
     dev = device()
@@ -279,7 +302,7 @@ def per_image_losses(model, view_id: str, batch: int = 32) -> np.ndarray:
     Images in ``view_image_ids`` order, the view's own labels, letterbox only, the
     model in eval mode. Each value equals the Ultralytics loss of that image alone.
     """
-    paths.setup_ultralytics()
+    ultralytics_ready()
     from ultralytics.utils.loss import v8DetectionLoss
 
     ids = view_image_ids(view_id)
@@ -366,7 +389,7 @@ def ultra_val(model, view_id: str, save_stats: Path | None = None, batch: int = 
     data = paths.views_dir() / f"{view_id}.yaml"
     if not data.is_file():
         raise FileNotFoundError(f"View {view_id} has no dataset file {data}.")
-    paths.setup_ultralytics()
+    ultralytics_ready()
     net = as_module(model)
     args = dict(
         task="detect", mode="val", data=str(data), split="val", batch=batch, workers=WORKERS,
@@ -418,7 +441,7 @@ def bootstrap_map(
     full-sample value), a 2-D array gives one value per row. Image indices follow
     the saved ``image_ids``. A set without targets gives 0.0, as in Ultralytics.
     """
-    paths.setup_ultralytics()
+    ultralytics_ready()
     from ultralytics.utils.metrics import ap_per_class
 
     with np.load(stats_npz) as f:

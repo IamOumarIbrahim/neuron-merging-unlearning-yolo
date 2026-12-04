@@ -38,7 +38,8 @@ def test_match_picks_highest_score():
 
 def test_match_none():
     gt = np.array([[0, 0, 100, 100], [200, 200, 300, 300]], dtype=np.float32)
-    pred = np.array([[0, 0, 100, 40]], dtype=np.float32)  # IoU 0.4 with the first box, 0 with the second
+    # IoU 0.4 with the first box, 0 with the second
+    pred = np.array([[0, 0, 100, 40]], dtype=np.float32)
     scores = one_hot([2])
     assert core.match_boxes(gt, pred, scores).tolist() == [-1, -1]
     empty = core.match_boxes(gt, np.zeros((0, 4), np.float32), np.zeros((0, NC), np.float32))
