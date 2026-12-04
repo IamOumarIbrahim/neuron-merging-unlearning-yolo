@@ -11,6 +11,9 @@ runs/
 *.engine
 wandb/
 
+# Queue state, rewritten at every job
+results/STATE.md
+
 # Python and tools
 __pycache__/
 *.pyc

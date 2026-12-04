@@ -45,7 +45,7 @@ def test_waits_for_disk(tmp_path):
 
 
 def test_script_reads_env_file_and_starts_the_runner(tmp_path):
-    """With a stand-in pixi: the script reads .env, goes to the repo, runs queue.py run."""
+    """With a stand-in pixi: the script reads .env, goes to the repo, runs jobqueue.py run."""
     repo = tmp_path / "repo"
     (repo / "scripts").mkdir(parents=True)
     shutil.copy(SCRIPT, repo / "scripts" / "run_queue.sh")
@@ -67,7 +67,7 @@ def test_script_reads_env_file_and_starts_the_runner(tmp_path):
     assert result.returncode == 0, result.stderr
     cwd, args, root = seen.read_text().strip().split("|")
     assert cwd == str(repo)
-    assert args == "run python scripts/queue.py run"
+    assert args == "run python scripts/jobqueue.py run"
     assert root == str(data)
     assert (data / "logs" / "queue.log").exists()
 

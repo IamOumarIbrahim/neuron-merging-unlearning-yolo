@@ -12,7 +12,7 @@ from pathlib import Path
 from nmu import paths
 from nmu.queue.store import QueueStore
 
-QUEUE_PY = paths.repo_root() / "scripts" / "queue.py"
+QUEUE_PY = paths.repo_root() / "scripts" / "jobqueue.py"
 
 DUMMY = """\
 import sys, time
@@ -30,7 +30,7 @@ put("end")
 
 
 class Env:
-    """A temporary data root plus the environment for ``scripts/queue.py``."""
+    """A temporary data root plus the environment for ``scripts/jobqueue.py``."""
 
     def __init__(self, tmp_path: Path):
         self.tmp = tmp_path

@@ -1,14 +1,14 @@
 """Run queue: add jobs, run them one by one, pause, resume, show the state.
 
 Usage:
-  pixi run python scripts/queue.py add configs/experiments/T.yaml
-  pixi run python scripts/queue.py add-cmd --id ID --block B --est-hours H [--priority P] \
+  pixi run python scripts/jobqueue.py add configs/experiments/T.yaml
+  pixi run python scripts/jobqueue.py add-cmd --id ID --block B --est-hours H [--priority P] \
       [--deps A,B] -- <command ...>
-  pixi run python scripts/queue.py run [--exit-when-idle]
-  pixi run python scripts/queue.py status
-  pixi run python scripts/queue.py pause [--now]
-  pixi run python scripts/queue.py resume
-  pixi run python scripts/queue.py retry ID
+  pixi run python scripts/jobqueue.py run [--exit-when-idle]
+  pixi run python scripts/jobqueue.py status
+  pixi run python scripts/jobqueue.py pause [--now]
+  pixi run python scripts/jobqueue.py resume
+  pixi run python scripts/jobqueue.py retry ID
 
 The queue lives in $NM_DATA_ROOT/queue/queue.sqlite. STATE.md is rewritten at every change
 (results/STATE.md, or the file in NMU_STATE_FILE). NMU_POLL_SECONDS (default 60) is how often
@@ -16,17 +16,10 @@ an idle runner looks for new jobs.
 Exit codes: 0 ok, 1 error, 2 data disk missing, 3 another runner already holds the lock.
 """
 
-import sys
-from pathlib import Path
-
-# This file is called queue.py, like a module of the standard library. Python puts the
-# scripts folder first on the import path, so any library that does "import queue" would
-# load this file. Take the folder off the path before anything else is imported.
-_HERE = Path(__file__).resolve().parent
-sys.path[:] = [p for p in sys.path if Path(p or ".").resolve() != _HERE]
-
 import argparse
 import os
+import sys
+from pathlib import Path
 
 from nmu.queue import lock, proc, runner, state
 from nmu.queue.store import Job

@@ -1,6 +1,6 @@
 # Block T: all trainings of the original, retraining and clean models (68 jobs).
 # Read by src/nmu/queue/blocks.py. Add to the queue with:
-#   pixi run python scripts/queue.py add configs/experiments/T.yaml
+#   pixi run python scripts/jobqueue.py add configs/experiments/T.yaml
 block: T
 epochs: 100        # one field: set 50 here to switch the whole block (run ids end in -e50)
 est_hours: 3.5     # per training, for the queue's time estimate

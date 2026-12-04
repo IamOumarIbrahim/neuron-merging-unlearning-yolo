@@ -47,4 +47,4 @@ echo "$(date '+%F %T') run_queue.sh: starting the runner."
 
 export PATH="$HOME/.pixi/bin:$PATH"
 cd "$REPO" || exit 1
-exec pixi run python scripts/queue.py run
+exec pixi run python scripts/jobqueue.py run
