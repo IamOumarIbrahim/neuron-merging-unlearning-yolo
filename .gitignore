@@ -1,0 +1,20 @@
+# Private material: never commit
+private/
+
+# Data, training outputs and weights
+datasets/
+data/
+runs/
+*.pt
+*.pth
+*.onnx
+*.engine
+wandb/
+
+# Python and tools
+__pycache__/
+*.pyc
+.venv/
+.pixi/
+node_modules/
+.env
