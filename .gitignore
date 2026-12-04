@@ -3,7 +3,7 @@ private/
 
 # Data, training outputs and weights
 datasets/
-data/
+/data/
 runs/
 *.pt
 *.pth
