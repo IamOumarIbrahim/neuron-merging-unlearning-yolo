@@ -28,7 +28,7 @@ Each module is built by a child session. Each module has acceptance tests: exact
 
 | ID | Module | Goal | Main outputs | Depends on | Acceptance tests (summary) | Model, effort |
 |---|---|---|---|---|---|---|
-| M01 | Repository and environment | pixi environment, package skeleton, config loader, licence files | `pixi.toml`, `pixi.lock`, `src/nmu/`, `configs/`, `tests/`, `README.md` stub, `LICENSE`, `CITATION.cff` | none | `pixi run test` passes. CUDA is visible. Ultralytics imports at the pinned version. The data root comes from `NM_DATA_ROOT` and is writable. | Sonnet, medium |
+| M01 | Repository and environment | pixi environment, package skeleton, config loader, licence files | `pixi.toml`, `pixi.lock`, `src/nmu/`, `configs/`, `tests/`, `README.md` stub, `LICENSE`, `CITATION.cff` | none | `pixi run test` passes. CUDA is visible. Ultralytics imports at the pinned version. The data root comes from `NM_DATA_ROOT` and is writable. | Sonnet, high (CUDA environments are fiddly) |
 | M02 | PASCAL VOC data | Download, verify, convert to YOLO format, build the train, validation and test splits | `scripts/prepare_voc.py`, dataset YAML files, split lists, `results/data_counts.csv` | M01 | Counts logged and stable on re-run. Validation and training splits are disjoint. Difficult boxes are excluded but kept in a side file. | Sonnet, high |
 | M03 | Bad-label generator | Uniform and class-confusion flips, forget, retain and control lists, partner map builder, release files | `src/nmu/flips.py`, `scripts/make_flips.py`, release folder with checksums | M02 | Same seed gives identical checksums. Rates are exact. Both flip types share forget images. No box keeps its class. Retain and forget sets are disjoint and cover the training split. | Opus, xhigh |
 | M04 | Training wrapper and logging | Train with the shared recipe, resume after a crash, log every run (GPU energy included), measure speed. Also train an in-memory model object (a custom trainer), because the stock Ultralytics trainer rebuilds the model from its YAML and would undo merging. | `src/nmu/train.py`, `scripts/train.py`, `scripts/throughput.py`, run log format | M01, M02 | Two-epoch smoke run on a tiny subset works. A killed run resumes. The log has config, seed, git commit, GPU, versions and times. | Sonnet, high |
@@ -77,6 +77,7 @@ Every child prompt repeats the parts it needs. A child may add functions, but ne
 | `datasets/voc/views/<view_id>/images/` | Links to the images of one view |
 | `datasets/voc/views/<view_id>/labels/` | The labels of that view |
 | `datasets/voc/views/<view_id>.yaml` | Ultralytics dataset file for that view |
+| `weights/` | Official pretrained weights (for example `yolov8n.pt`) |
 | `runs/<block>/<run_id>/` | Training runs: Ultralytics output, `run_log.json`, `metrics.json` |
 | `checkpoints/<block>/<model_id>.pt` | Unlearned and compressed models, each with its log |
 | `logs/` | Queue logs |
@@ -96,7 +97,7 @@ Every child prompt repeats the parts it needs. A child may add functions, but ne
 
 | Module | Signature |
 |---|---|
-| `nmu.paths` | `data_root() -> Path`, `repo_root() -> Path`, `voc_dir() -> Path`, `views_dir() -> Path`, `runs_dir() -> Path`, `ckpt_dir() -> Path`, `release_dir() -> Path` |
+| `nmu.paths` | `data_root() -> Path`, `repo_root() -> Path`, `voc_dir() -> Path`, `views_dir() -> Path`, `runs_dir() -> Path`, `ckpt_dir() -> Path`, `weights_dir() -> Path`, `release_dir() -> Path`, `setup_ultralytics() -> None` (project-local Ultralytics settings), `pretrained(name: str) -> Path` (official weights, stored under the data root) |
 | `nmu.data.voc` | `CLASS_NAMES: list[str]`, `prepare(force: bool = False) -> None`, `split_ids(name: str) -> list[str]` (name is `train`, `val` or `test`), `image_path(image_id: str) -> Path`, `read_labels(image_id: str) -> np.ndarray` (rows: class, x, y, w, h, normalised) |
 | `nmu.flips` | `FlipSet` (flip_type, rate, seed, forget_ids, bad_labels table), `make_flipset(flip_type, rate, seed, partner_map=None) -> FlipSet`, `make_control(flip_type, seed, partner_map=None) -> FlipSet`, `build_partner_map(confusion: np.ndarray) -> dict[int, int]`, `write_release(fs, out_dir) -> None`, `load_flipset(flip_id: str) -> FlipSet` |
 | `nmu.views` | `make_view(view_id: str, image_ids: list[str], labels: dict[str, np.ndarray] | None = None) -> Path` (returns the dataset YAML) |
