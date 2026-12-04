@@ -8,7 +8,7 @@ Last update: 4 December 2026.
 
 - **Phase:** 3 (build) and 4 (experiments) in parallel.
 - **Running:** block T (E3) in the run queue, as a systemd user service. 68 trainings, about 5 days (from 4 Dec 2026, evening). Check with `pixi run python scripts/jobqueue.py status` or `results/STATE.md`.
-- **Next module:** M05 (evaluation and metrics). Its prompt draft is in `private/drafts/`.
+- **Next module:** M05 (evaluation and metrics). Its child prompt is `docs/modules/M05_prompt.md`.
 - **Waiting for:** the team to run the next child session.
 
 ## Done
