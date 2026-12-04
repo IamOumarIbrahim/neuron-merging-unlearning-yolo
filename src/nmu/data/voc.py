@@ -88,14 +88,16 @@ def _download_one(name: str, spec: dict, raw: Path) -> tuple[Path, str]:
     if sidecar.exists():
         meta = json.loads(sidecar.read_text())
         known = raw / meta.get("file", name)
-        if known.exists() and known.stat().st_size == meta["bytes"]:
-            if known.stat().st_mtime_ns == meta["mtime_ns"]:
-                return known, meta["url_used"]
-    if final.exists():
-        if final.stat().st_size != size:
-            print(f"{name}: size {final.stat().st_size} is not {size}. Download again.")
-            final.unlink()
-            sidecar.unlink(missing_ok=True)
+        if (
+            known.exists()
+            and known.stat().st_size == meta["bytes"]
+            and known.stat().st_mtime_ns == meta["mtime_ns"]
+        ):
+            return known, meta["url_used"]
+    if final.exists() and final.stat().st_size != size:
+        print(f"{name}: size {final.stat().st_size} is not {size}. Download again.")
+        final.unlink()
+        sidecar.unlink(missing_ok=True)
 
     if not final.exists():
         sources = [spec["url"]] + ([spec["fallback"]] if spec.get("fallback") else [])

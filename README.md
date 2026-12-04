@@ -24,19 +24,21 @@ Ultralytics settings are stored in the project folder `.ultralytics/`, so other 
 
 The repository is built module by module. Each module adds code, tests and a report. The steps to reproduce each result are added with the module that produces it.
 
+Data: `pixi run python scripts/prepare_voc.py` downloads PASCAL VOC 2007 and 2012 (about 2.9 GB) to the data root, converts it to YOLO format, writes the fixed split lists to `release/splits/` and builds the base views `clean`, `val` and `test`. Run it again at any time: it changes nothing when everything exists.
+
 | ID | Module | Goal | Link |
 |---|---|---|---|
-| M01 | Repository and environment | Pinned environment, package skeleton, paths, licence files | [Plan](docs/PLAN.md) |
-| M02 | PASCAL VOC data | Download, convert to YOLO format, build the splits | [Plan](docs/PLAN.md) |
-| M03 | Bad-label generator | Uniform and class-confusion flips, forget, retain and control lists | [Plan](docs/PLAN.md) |
-| M04 | Training wrapper and logging | Shared training recipe, resume, run logs with GPU energy | [Plan](docs/PLAN.md) |
-| M05 | Evaluation and metrics | All metrics of the study | [Plan](docs/PLAN.md) |
-| M06 | Merging and compression | Channel merging, pruning, quantization | [Plan](docs/PLAN.md) |
-| M07 | Unlearning methods | FT, NegGrad+, SCRUB and SSD for YOLOv8 and YOLO11 | [Plan](docs/PLAN.md) |
-| M08 | Run queue and reboot recovery | Job registry and restart after a reboot | [Plan](docs/PLAN.md) |
-| M09 | Analysis and statistics | Result tables, paired statistics, intervals | [Plan](docs/PLAN.md) |
-| M10 | R figures | All paper figures from the CSV files | [Plan](docs/PLAN.md) |
-| M11 | Paper | LaTeX manuscript | [Plan](docs/PLAN.md) |
+| M01 | Repository and environment | Pinned environment, package skeleton, paths, licence files | [Link](docs/PLAN.md) |
+| M02 | PASCAL VOC data | Download, convert to YOLO format, build the splits | [Link](docs/PLAN.md) |
+| M03 | Bad-label generator | Uniform and class-confusion flips, forget, retain and control lists | [Link](docs/PLAN.md) |
+| M04 | Training wrapper and logging | Shared training recipe, resume, run logs with GPU energy | [Link](docs/PLAN.md) |
+| M05 | Evaluation and metrics | All metrics of the study | [Link](docs/PLAN.md) |
+| M06 | Merging and compression | Channel merging, pruning, quantization | [Link](docs/PLAN.md) |
+| M07 | Unlearning methods | FT, NegGrad+, SCRUB and SSD for YOLOv8 and YOLO11 | [Link](docs/PLAN.md) |
+| M08 | Run queue and reboot recovery | Job registry and restart after a reboot | [Link](docs/PLAN.md) |
+| M09 | Analysis and statistics | Result tables, paired statistics, intervals | [Link](docs/PLAN.md) |
+| M10 | R figures | All paper figures from the CSV files | [Link](docs/PLAN.md) |
+| M11 | Paper | LaTeX manuscript | [Link](docs/PLAN.md) |
 
 ## Results
 
