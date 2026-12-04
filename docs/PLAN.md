@@ -29,14 +29,16 @@ Each module is built by a child session. Each module has acceptance tests: exact
 | ID | Module | Goal | Main outputs | Depends on | Acceptance tests (summary) | Model, effort |
 |---|---|---|---|---|---|---|
 | M01 | Repository and environment | pixi environment, package skeleton, config loader, licence files | `pixi.toml`, `pixi.lock`, `src/nmu/`, `configs/`, `tests/`, `README.md` stub, `LICENSE`, `CITATION.cff` | none | `pixi run test` passes. CUDA is visible. Ultralytics imports at the pinned version. The data root comes from `NM_DATA_ROOT` and is writable. | Sonnet, high (CUDA environments are fiddly) |
-| M02 | PASCAL VOC data | Download, verify, convert to YOLO format, build the train, validation and test splits | `scripts/prepare_voc.py`, dataset YAML files, split lists, `results/data_counts.csv` | M01 | Counts logged and stable on re-run. Validation and training splits are disjoint. Difficult boxes are excluded but kept in a side file. | Sonnet, high |
-| M03 | Bad-label generator | Uniform and class-confusion flips, forget, retain and control lists, partner map builder, release files | `src/nmu/flips.py`, `scripts/make_flips.py`, release folder with checksums | M02 | Same seed gives identical checksums. Rates are exact. Both flip types share forget images. No box keeps its class. Retain and forget sets are disjoint and cover the training split. | Opus, xhigh |
-| M04 | Training wrapper and logging | Train with the shared recipe, resume after a crash, log every run (GPU energy included), measure speed. Also train an in-memory model object (a custom trainer), because the stock Ultralytics trainer rebuilds the model from its YAML and would undo merging. | `src/nmu/train.py`, `scripts/train.py`, `scripts/throughput.py`, run log format | M01, M02 | Two-epoch smoke run on a tiny subset works. A killed run resumes. The log has config, seed, git commit, GPU, versions and times. | Sonnet, high |
+| M02 | PASCAL VOC data and views | Download, verify, convert to YOLO format, build the train, validation and test splits, and the dataset views (links plus own labels) | `src/nmu/data/voc.py`, `src/nmu/views.py`, `scripts/prepare_voc.py`, split lists, `results/data_counts.csv` | M01 | Counts logged and stable on re-run. Validation and training splits are disjoint. Difficult boxes are excluded but kept in a side file. A view loads with its own labels in Ultralytics. | Sonnet, high |
+| M03 | Bad-label generator | Uniform and class-confusion flips, forget, retain and control lists, partner map builder, release files | `src/nmu/flips.py`, `scripts/make_flips.py`, `scripts/build_partner_map.py`, `release/flips/` with checksums (`release/partner_map.json` after E1) | M02 | Same seed gives identical checksums. Rates are exact. Both flip types share forget images. No box keeps its class. Retain and forget sets are disjoint and cover the training split. | Opus, xhigh |
+| M04 | Training wrapper and logging | Train with the shared recipe, resume after a crash, log every run (GPU energy included), measure speed. Also train an in-memory model object (a custom trainer), because the stock Ultralytics trainer rebuilds the model from its YAML and would undo merging. That function returns FP32 weights, because Ultralytics saves FP16, which would erase small unlearning updates. | `src/nmu/train.py`, `scripts/train.py`, `scripts/throughput.py`, run log format | M01, M02 | Two-epoch smoke run on a tiny subset works. A killed run resumes. The log has config, seed, git commit, GPU, versions and times. | Sonnet, high |
 | M05 | Evaluation and metrics | All metrics of spec Section 11 | `src/nmu/eval/`, `scripts/evaluate.py`, CSV and JSON outputs | M02, M03, M04 | Ground truth used as predictions gives mAP 1.0 and BLP 1.0 on bad labels. A model agrees fully with itself. The memorization AUC on two identical sets is near 0.5. Latency and FLOPs run. | Opus, xhigh |
-| M06 | Merging and compression | Channel groups, Fold (AR and calibration), NM-SiLU, NM-vanilla, BN-scale pruning, weight quantization, group-size designs, region masks, recovery fine-tune hook | `src/nmu/compress/`, `scripts/compress.py` | M01, M04 | p = 0 gives an identical model. Exact copies merge with output change below 1e-4. Shapes kept, parameters fall as expected. ONNX export works. A merged model trains for one epoch. | Opus, max |
+| M06a | Compression machinery and baselines | Split-free C2f/C3k2, coupled channel groups (Torch-Pruning), a merge-plan engine, BN-scale pruning, weight quantization, BatchNorm recalibration, save and load, recovery fine-tune | `src/nmu/compress/` (engine part), `scripts/compress.py` | M01, M04, M05 | Conversion is exact. Duplicated channels merge with output change below 1e-4 for every group kind. Shapes kept. ONNX export works. A pruned model saves, reloads and trains. | Opus, xhigh |
+| M06b | Merging methods | Fold (AR, calibration, naive), NM-SiLU, NM-vanilla, group-size designs G1 and G2, projection report for H3.3 | `src/nmu/compress/` (methods part), `scripts/projection_report.py` | M06a | Duplicates merge exactly. `p = 0` is the identity. Fold-AR is data-free and fixes variance. The SiLU coefficient matches Monte Carlo. Designs give the right cluster sizes. | Opus, max |
 | M07 | Unlearning methods | FT, NegGrad+, SCRUB and SSD for YOLOv8 and YOLO11, timing, tuning grid | `src/nmu/unlearn/`, `scripts/unlearn.py` | M03, M04, M05 | On a tiny case, each method lowers the bad-class score on forget boxes. Losses stay finite. SSD changes only the dampened weights. Time is logged. | Opus, xhigh |
-| M08 | Run queue and reboot recovery | Job registry from YAML, queue state file, restart after reboot, waiting for the data disk | `configs/experiments/*.yaml`, `scripts/run_queue.sh`, `results/STATE.md`, systemd user unit | M04 | Dummy jobs: a killed queue resumes the unfinished job and skips finished ones. The queue waits for a missing data root. The state file stays correct. | Sonnet, high |
-| M09 | Analysis and statistics | Tidy result tables, paired statistics, intervals, TOST, Holm, trends, relapse and mechanism measures | `src/nmu/analysis/`, `results/*.csv` | M05, M06, M07 | Synthetic data with known answers gives the right numbers. | Opus, high |
+| M08 | Run queue and reboot recovery | Job registry from YAML, queue state file, restart after reboot, waiting for the data disk, block T definition | `src/nmu/queue/`, `configs/experiments/T.yaml`, `scripts/run_queue.sh`, `results/STATE.md`, systemd user unit | M04 | Dummy jobs: a killed queue resumes the unfinished job and skips finished ones. The queue waits for a missing data root. The state file stays correct. Block T has 68 jobs. | Sonnet, high |
+| M08b | Experiment pipelines | Job generators and pipeline scripts for blocks A, B, C, D and L: unlearning tuning and runs, compression sweeps, the mild and strong ratio rule, the order pipelines, relapse sweeps, latency | `src/nmu/pipelines/`, `configs/experiments/{A,B,C,D,L}.yaml`, `scripts/pipeline_*.py` | M05, M06b, M07, M08 | Each block builds the right number of jobs. Each pipeline runs end to end on a smoke model. The ratio rule picks the right ratios on hand-made numbers. | Opus, high |
+| M09 | Analysis and statistics | Tidy result tables, paired statistics, intervals, TOST, Holm, trends, relapse and mechanism measures | `src/nmu/analysis/`, `results/*.csv` | M08b | Synthetic data with known answers gives the right numbers. | Opus, high |
 | M10 | R figures | All paper figures from the CSV files | `figures/*.R`, PDF figures | M09 | Each script runs and writes its figure. Okabe-Ito colours, Liberation Serif, legend below the x axis. | Sonnet, medium |
 | M11 | Paper | LaTeX manuscript for ATiGB 2027: IEEEtran conference class, A4, at most 6 pages with references, build script | `paper/` | M09, M10 | PDF builds and has at most 6 pages. No semicolons. Sentence-length report under the limits. All acronyms defined. | Opus, high (claims check at xhigh) |
 
@@ -51,12 +53,14 @@ Every child prompt repeats the parts it needs. A child may add functions, but ne
 | `pixi.toml`, `pixi.lock`, `pyproject.toml` | Environment and the `nmu` package | M01 |
 | `src/nmu/paths.py` | Paths from `NM_DATA_ROOT` | M01 |
 | `src/nmu/data/voc.py` | VOC download, conversion, splits | M02 |
-| `src/nmu/flips.py`, `src/nmu/views.py` | Bad labels and dataset views | M03 |
+| `src/nmu/views.py` | Dataset views | M02 |
+| `src/nmu/flips.py` | Bad labels, forget, retain and control sets | M03 |
 | `src/nmu/train.py`, `src/nmu/runlog.py` | Training and run logs | M04 |
 | `src/nmu/eval/` | Metrics | M05 |
-| `src/nmu/compress/` | Merging, pruning, quantization | M06 |
+| `src/nmu/compress/` | Merging, pruning, quantization | M06a, M06b |
 | `src/nmu/unlearn/` | Unlearning methods | M07 |
 | `src/nmu/queue/`, `scripts/run_queue.sh` | Run queue | M08 |
+| `src/nmu/pipelines/` | Experiment blocks A to D and L | M08b |
 | `src/nmu/analysis/` | Statistics | M09 |
 | `scripts/` | One thin command-line script per task | all |
 | `configs/recipe.yaml`, `configs/experiments/*.yaml` | Training recipe, experiment blocks | M04, M08 |
@@ -90,7 +94,7 @@ Every child prompt repeats the parts it needs. A child may add functions, but ne
 | Class index | Ultralytics VOC order, 0 = aeroplane … 19 = tvmonitor | |
 | Flip set | `<type>_r<rate in %, 2 digits>_s<seed>` | `confusion_r10_s0`, `uniform_r05_s2` |
 | View | `clean`, `<flip set>` (original-model training data), `retain_r<rate>_s<seed>`, `val`, `test`, `forget_bad_<flip set>`, `forget_true_<flip set>`, `control_<type>_s<seed>` | `retain_r10_s0` |
-| Training run | `T-<model>-<view>-e<epochs>` | `T-yolov8n-confusion_r10_s0-e100` |
+| Training run | `T-<model>-<view>-e<epochs>`. Clean runs share the view `clean`, so their view part is `clean_s<seed>`. | `T-yolov8n-confusion_r10_s0-e100`, `T-yolov8n-clean_s1-e100` |
 | Other runs | `<block>-<model>-<flip set>-<method>-<setting>` | `A-yolo11n-confusion_r10_s3-scrub-c2` |
 
 **Fixed function signatures**
@@ -100,16 +104,16 @@ Every child prompt repeats the parts it needs. A child may add functions, but ne
 | `nmu.paths` | `data_root() -> Path`, `repo_root() -> Path`, `voc_dir() -> Path`, `views_dir() -> Path`, `runs_dir() -> Path`, `ckpt_dir() -> Path`, `weights_dir() -> Path`, `release_dir() -> Path`, `setup_ultralytics() -> None` (project-local Ultralytics settings), `pretrained(name: str) -> Path` (official weights, stored under the data root) |
 | `nmu.data.voc` | `CLASS_NAMES: list[str]`, `prepare(force: bool = False) -> None`, `split_ids(name: str) -> list[str]` (name is `train`, `val` or `test`), `image_path(image_id: str) -> Path`, `read_labels(image_id: str) -> np.ndarray` (rows: class, x, y, w, h, normalised) |
 | `nmu.flips` | `FlipSet` (flip_type, rate, seed, forget_ids, bad_labels table), `make_flipset(flip_type, rate, seed, partner_map=None) -> FlipSet`, `make_control(flip_type, seed, partner_map=None) -> FlipSet`, `build_partner_map(confusion: np.ndarray) -> dict[int, int]`, `write_release(fs, out_dir) -> None`, `load_flipset(flip_id: str) -> FlipSet` |
-| `nmu.views` | `make_view(view_id: str, image_ids: list[str], labels: dict[str, np.ndarray] | None = None) -> Path` (returns the dataset YAML) |
-| `nmu.train` | `train(run_id: str, model: str, data: Path, seed: int, epochs: int, **overrides) -> Path` (run folder, resumable), `train_module(run_id: str, model: nn.Module, data: Path, seed: int, epochs: int, **overrides) -> nn.Module` |
+| `nmu.views` | `make_view(view_id: str, image_ids: list[str], labels: dict[str, np.ndarray] | None = None, val_view: str = "val") -> Path` (returns the dataset YAML), `link_mode() -> str` |
+| `nmu.train` | `train(run_id: str, model: str, data: Path, seed: int, epochs: int, **overrides) -> Path` (run folder, resumable), `train_module(run_id: str, model: nn.Module, data: Path, seed: int, epochs: int, **overrides) -> nn.Module` `train_module` returns the trainer's in-memory EMA model in FP32 and also saves `weights/last_fp32.pt`. |
 | `nmu.runlog` | `RunLog(run_dir: Path, config: dict)`, a context manager that writes `run_log.json` (config, seed, git commit and dirty flag, GPU name, driver, package versions, start, end, wall-clock seconds, GPU energy in kWh) |
 | `nmu.eval` | `evaluate(model, flip_id: str | None, ref_model=None, parts=("test", "forget", "control", "agreement")) -> dict[str, float]`, `efficiency(model) -> dict`, `latency(model, device: str) -> dict` |
-| `nmu.compress` | `compress(model, method: str, p: float, repair: str, calib_ids: list[str] | None = None, region: str = "all", group_design: dict | None = None) -> nn.Module`, `save_model(model, path: Path) -> None`, `load_model(path: Path) -> nn.Module` |
+| `nmu.compress` | `compress(model, method: str, p: float, repair: str, calib_ids: list[str] | None = None, region: str = "all", group_design: dict | None = None, seed: int = 0) -> tuple[nn.Module, dict]` (the dict is a per-group report), `register(name, plan_fn)`, `save_model(model, path: Path, report: dict | None = None) -> None`, `load_model(path: Path) -> nn.Module`. Every compressed model stays FP32. |
 | `nmu.unlearn` | `unlearn(model, method: str, flip_id: str, hparams: dict, seed: int) -> tuple[nn.Module, dict]` (the dict holds wall-clock time and energy) |
 
 **Model choice rule.** If a cheaper child fails the same module twice, the next attempt moves up one level (Haiku to Sonnet, Sonnet to Opus).
 
-**Parallel work.** Training (block T) needs only M01 to M04 and M08. So the queue can start early, and M05, M06 and M07 are built while the GPU trains. Children that test on the GPU during training must use tiny models and small batches.
+**Build order.** M01, M02, M03, M04, M08, then the first experiments (E0 to E3) start on the GPU. While block T trains, M05, M07, M06a, M06b and M08b are built. Then M09, M10 and M11. Children that test on the GPU during training must use tiny models and small batches.
 
 ## 4. How each module is checked (Phase 3)
 
@@ -125,17 +129,17 @@ Every child prompt repeats the parts it needs. A child may add functions, but ne
 | Step | Experiment | Needs | GPU-hours (estimate) | Done means |
 |---|---|---|---|---|
 | E0 | Smoke test and throughput test (both models) | M04 | 2 | Real speed measured. GPU-hours in this table updated. The team is told if the plan no longer fits. |
-| E1 | Clean YOLOv8n, seed 0, once with 100 epochs and once with 50 epochs | E0 | 5.3 | Epoch rule applied (spec 9.1). Partner map built from the validation confusion matrix of the 100-epoch model. |
+| E1 | Clean YOLOv8n, seed 0, once with 100 epochs (`T-yolov8n-clean_s0-e100`, reused by block T) and once with 50 epochs (`T-yolov8n-clean_s0-e50`) | E0 | 5.3 | Epoch rule applied (spec 9.1). Partner map built from the validation confusion matrix of the 100-epoch model. |
 | E2 | Generate all bad labels (CPU only) | E1, M03 | 0 | Release files and checksums written. |
-| E3 | Block T: all 68 trainings, headline setting first | E2, M08 | 238 | All original, retraining and clean models trained and logged. |
-| E4 | Block A: unlearning tuning (seed 0, 10%), then all 160 unlearning runs | E3 (partly), M05, M07 | 56 (+8 evaluation) | All unlearned models evaluated. |
-| E5 | Block B: compression sweeps and ablations, then the mild and strong ratio choice on validation | E3, M05, M06 | 25 | Ratio choice logged. Compression results logged. |
-| E6 | Block C: order pipelines | E4, E5 | 51 | All pipelines logged. |
+| E3 | Block T: all 68 trainings, headline setting first. Added to the queue only after the class-confusion views exist. | E2, M08 | 238 | All original, retraining and clean models trained and logged. |
+| E4 | Block A: unlearning tuning (seed 0, 10%), then all 160 unlearning runs | E3 (partly), M08b | 56 (+10 evaluation) | All unlearned models evaluated. |
+| E5 | Block B: compression sweeps and ablations, then the mild and strong ratio choice on validation | E3, M08b | 25 | Ratio choice logged. Compression results logged. |
+| E6 | Block C: order pipelines | E4, E5, M08b | 51 | All pipelines logged. |
 | E7 | Block D: relapse sweeps and the mechanism measures | E6 | 23 | Relapse results logged. |
 | E8 | Block L: efficiency and latency | E5 | 2 | Table of parameters, FLOPs, size and latency. |
 | E9 | Optional blocks O1 to O8, by priority: O1, O3, O2, O8, O4, O6, O7, O5 | team decision | up to about 410 | As each block |
 
-**Core total:** about 407 GPU-hours, plus 15% contingency, so about 468 GPU-hours (about 19.5 days of continuous GPU time). With 50 epochs per training it is about 330 GPU-hours.
+**Core total:** about 409 GPU-hours, plus 15% contingency, so about 470 GPU-hours (about 19.5 days of continuous GPU time). With 50 epochs per training it is about 330 GPU-hours.
 
 **Priority inside block T.** 1. Original and retraining models at class-confusion 10% for seed 0 (both models). 2. Seeds 1 to 4 of that setting. 3. Uniform 10%. 4. Rates 5% and 20%. 5. The remaining clean models. This way the headline results come first, and E4 can start on seed 0 while the rest of block T trains.
 

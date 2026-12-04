@@ -223,7 +223,8 @@ The class-confusion design follows the interclass confusion test for classifiers
 | Seed | s, with `deterministic=True` |
 | Validation | Our validation split, every epoch, for monitoring only |
 | Checkpoint used | `last.pt` for every model. `best.pt` is never used, because picking the best epoch on clean validation labels can stop training before the bad labels are learned, which would bias the comparison. |
-| Other | Ultralytics defaults (optimiser rule, augmentation, `close_mosaic`), recorded in each run log |
+| Optimiser | SGD, lr0 0.01, lrf 0.01, momentum 0.937, weight decay 5e-4, set explicitly. Ultralytics' `auto` rule would pick AdamW for short runs, so later fine-tunes would silently change optimiser. |
+| Other | Ultralytics defaults (augmentation, `close_mosaic`), all in `configs/recipe.yaml` and in each run log |
 
 **Epoch rule (decided before main runs, on validation data only).** Train the clean YOLOv8n (seed 0) twice: once with E = 100 and once with E = 50, each with its own full schedule. If the final validation mAP50-95 of the 50-epoch run is within 0.5 points of the 100-epoch run, use E = 50 for all runs. Otherwise keep E = 100. The extra run costs about 1.75 GPU-hours and can save about 119.
 
@@ -429,7 +430,7 @@ Power is limited with 3 to 5 seeds. The paper says so and leans on paired differ
 
 ## 14. Compute budget on one RTX 4060
 
-**Assumptions (estimates until the smoke test measures them).** Training throughput about 170 images per second for an "n" model at 640 × 640 with mixed precision. Per epoch: 14,896 / 170 ≈ 88 seconds, plus about 8 seconds of validation, so about 1.6 minutes. 100 epochs take about 2.7 hours. We plan with **3.5 hours per training** (30% margin for caching, the first epoch and disk reads). An evaluation of one model on test, validation, forget and control images takes about 1.5 minutes.
+**Assumptions (estimates until the smoke test measures them).** Training throughput about 170 images per second for an "n" model at 640 × 640 with mixed precision. Per epoch: 14,896 / 170 ≈ 88 seconds, plus about 8 seconds of validation, so about 1.6 minutes. 100 epochs take about 2.7 hours. We plan with **3.5 hours per training** (30% margin for caching, the first epoch and disk reads). An evaluation of one model on test, validation, forget and control images takes about 2 minutes (two passes on the test split).
 
 | Block | Arithmetic | GPU-hours |
 |---|---|---|
@@ -440,14 +441,14 @@ Power is limited with 3 to 5 seeds. The paper says so and leans on paired differ
 | T: original models | 40 × 3.5 | 140 |
 | A: unlearning tuning | 64 runs × 0.25 h (average method cost about 7% of a training) | 16 |
 | A: unlearning, all | 160 runs × 0.25 h | 40 |
-| Evaluation of trained and unlearned models | about 300 × 1.5 min | 8 |
+| Evaluation of trained and unlearned models | about 300 × 2 min | 10 |
 | B: compression sweeps, ablations, recovery fine-tunes | sweeps about 8 h, recovery fine-tunes 72 × 0.17 h = 12 h, ablations about 5 h | 25 |
 | C: order pipelines | 10 units × (unlearning on merged models 1.6 h + merges, recovery fine-tunes and evaluations 2.5 h) + NM-SiLU 10 h | 51 |
 | D: relapse sweeps and rates | about 23 h of compress-and-evaluate | 23 |
 | L: efficiency and latency | about 25 architectures | 2 |
-| **Subtotal** | | **407** |
+| **Subtotal** | | **409** |
 | Contingency, 15% | | 61 |
-| **Core total** | | **about 468 GPU-hours, about 19.5 days of continuous GPU time** |
+| **Core total** | | **about 470 GPU-hours, about 19.5 days of continuous GPU time** |
 
 If the epoch rule picks E = 50, training drops by about 119 hours and the core total falls to about 330 GPU-hours (about 14 days).
 

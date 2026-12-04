@@ -8,8 +8,8 @@ Last update: 4 December 2026.
 
 - **Phase:** 3 (build). Phase 1 and Phase 2 are done.
 - **Running:** nothing on the GPU.
-- **Next module:** M01 (repository and environment). Its child prompt is `docs/modules/M01_prompt.md`.
-- **Waiting for:** the team to run the M01 child session and say "done".
+- **Next module:** M02 (PASCAL VOC data and views). Its child prompt is `docs/modules/M02_prompt.md`.
+- **Waiting for:** the team to run the M02 child session and say "done".
 
 ## Done
 
@@ -19,19 +19,22 @@ Last update: 4 December 2026.
 | 4 Dec 2026 | Plan with the final module list and shared interfaces | `docs/PLAN.md` |
 | 4 Dec 2026 | Literature review on neuron merging (before this session) | `docs/literature-review/` |
 | 4 Dec 2026 | Public GitHub repository created, first push of the docs | `main` |
+| 4 Dec 2026 | M01 repository and environment: checked by the parent (all acceptance tests re-run and passed, weights download to the data disk confirmed), pushed | `main` at `cbad74f` |
+| 4 Dec 2026 | Plan update: M06 split into M06a and M06b, new module M08b (experiment pipelines), shared interfaces made precise (views, FP32 weights, compress report) | `docs/PLAN.md` |
 
 ## Next
 
-1. M01: the team runs the child session. The parent checks it and pushes it.
-2. M02, M03, M04, M08 in that order. Then the smoke test (E0) and the first training (E1).
-3. M05, M06, M07 while block T trains.
+1. M02: the team runs the child session. The parent checks it and pushes it.
+2. M03, M04, M08 in that order. Then the smoke test (E0) and the first training (E1).
+3. M05, M07, M06a, M06b, M08b while block T trains.
 
 ## Module status
 
 | Module | Status | Parent check | Pushed |
 |---|---|---|---|
-| M01 | prompt written | | |
-| M02 to M11 | not started | | |
+| M01 | done | passed, 4 Dec 2026 | yes |
+| M02 | prompt written | | |
+| M03 to M11 (with M06a, M06b, M08b) | not started | | |
 
 ## Experiment status
 
