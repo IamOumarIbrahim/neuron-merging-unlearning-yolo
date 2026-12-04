@@ -1,0 +1,50 @@
+# Block T: all trainings of the original, retraining and clean models (68 jobs).
+# Read by src/nmu/queue/blocks.py. Add to the queue with:
+#   pixi run python scripts/queue.py add configs/experiments/T.yaml
+block: T
+epochs: 100        # one field: set 50 here to switch the whole block (run ids end in -e50)
+est_hours: 3.5     # per training, for the queue's time estimate
+models: [yolov8n, yolo11n]
+
+# Views to train on. Priority: lower runs first. The training seed is the s<N> of the view.
+views:
+  - priority: 1    # headline setting, seed 0
+    names: [confusion_r10_s0, retain_r10_s0]
+  - priority: 2    # class-confusion 10%, seeds 1 to 4, and their retraining views
+    names:
+      - confusion_r10_s1
+      - confusion_r10_s2
+      - confusion_r10_s3
+      - confusion_r10_s4
+      - retain_r10_s1
+      - retain_r10_s2
+      - retain_r10_s3
+      - retain_r10_s4
+  - priority: 3    # uniform 10%
+    names: [uniform_r10_s0, uniform_r10_s1, uniform_r10_s2]
+  - priority: 4    # rates 5% and 20%
+    names:
+      - confusion_r05_s0
+      - confusion_r05_s1
+      - confusion_r05_s2
+      - uniform_r05_s0
+      - uniform_r05_s1
+      - uniform_r05_s2
+      - retain_r05_s0
+      - retain_r05_s1
+      - retain_r05_s2
+      - confusion_r20_s0
+      - confusion_r20_s1
+      - confusion_r20_s2
+      - uniform_r20_s0
+      - uniform_r20_s1
+      - uniform_r20_s2
+      - retain_r20_s0
+      - retain_r20_s1
+      - retain_r20_s2
+
+# Clean models: one view (clean.yaml), three seeds. Run ids use clean_s<seed>.
+clean:
+  priority: 5
+  view: clean
+  seeds: [0, 1, 2]

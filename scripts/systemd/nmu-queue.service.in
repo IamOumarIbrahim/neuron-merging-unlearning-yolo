@@ -1,0 +1,14 @@
+[Unit]
+Description=Neuron merging run queue (one GPU job at a time)
+StartLimitIntervalSec=0
+
+[Service]
+Type=simple
+ExecStart=@REPO@/scripts/run_queue.sh
+Restart=on-failure
+RestartSec=60
+# On stop, give the running job time to leave its checkpoint before systemd kills it.
+TimeoutStopSec=120
+
+[Install]
+WantedBy=default.target
