@@ -206,12 +206,16 @@ def _ref_dets(ref_model, view_id: str, batch: int) -> list[np.ndarray]:
     }  # fmt: skip
     tag = hashlib.sha256(json.dumps(settings, sort_keys=True).encode()).hexdigest()[:16]
     path = ref_cache_dir() / f"{key}-{tag}.npz"
-    if path.is_file():
-        with np.load(path) as f:
-            if f["image_ids"].tolist() == ids:
-                off = f["off"]
-                return [f["dets"][off[k] : off[k + 1]] for k in range(len(ids))]
+    cached = _load_dets(path, ids) if path.is_file() else None
+    if cached is not None:
+        return cached
     _, dets = _raw_pass(run.as_module(ref_model), ids, None, batch, want_dets=True)
+    _save_dets(path, ids, dets)
+    return dets
+
+
+def _save_dets(path: Path, ids: list[str], dets: list[np.ndarray]) -> None:
+    """Detections of all images as one array plus offsets, written atomically."""
     path.parent.mkdir(parents=True, exist_ok=True)
     tmp = path.with_name(path.stem + ".partial.npz")
     np.savez_compressed(
@@ -221,7 +225,15 @@ def _ref_dets(ref_model, view_id: str, batch: int) -> list[np.ndarray]:
         off=np.r_[0, np.cumsum([len(d) for d in dets])].astype(np.int64),
     )
     tmp.replace(path)
-    return dets
+
+
+def _load_dets(path: Path, ids: list[str]) -> list[np.ndarray] | None:
+    """The cached detections per image, or None if the file holds other images."""
+    with np.load(path) as f:
+        if f["image_ids"].tolist() != ids:
+            return None
+        dets, off = f["dets"], f["off"]  # each f[...] access decompresses: read once
+    return [dets[off[k] : off[k + 1]] for k in range(len(ids))]
 
 
 # ---------------------------------------------------------------------------

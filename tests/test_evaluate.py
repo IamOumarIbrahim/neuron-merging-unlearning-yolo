@@ -69,6 +69,22 @@ def test_parts_from_text():
         ne.parse_parts("test,nope")
 
 
+def test_dets_cache_round_trip_is_fast(tmp_path):
+    """The cache holds one array for all images; loading must not re-read it per image."""
+    import time
+
+    rng = np.random.default_rng(0)
+    ids = [f"img{i:05d}" for i in range(5000)]
+    dets = [rng.random((int(rng.integers(0, 6)), 6), dtype=np.float32) for _ in ids]
+    path = tmp_path / "c.npz"
+    ne._save_dets(path, ids, dets)
+    t = time.perf_counter()
+    back = ne._load_dets(path, ids)
+    assert time.perf_counter() - t < 1.0
+    assert len(back) == len(ids) and all(np.array_equal(a, b) for a, b in zip(dets, back))
+    assert ne._load_dets(path, ids[:-1]) is None  # other images: not this cache
+
+
 def test_save_metrics_keeps_nan(tmp_path):
     path = tmp_path / "m.json"
     ne.save_metrics({"forget_blp": float("nan"), "lat_gpu_busy": True, "params": 3}, path)

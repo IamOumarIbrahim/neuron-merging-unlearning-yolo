@@ -285,15 +285,60 @@ def view_labels(view_id: str, image_id: str) -> np.ndarray:
     return np.array(text, dtype=np.float64).reshape(-1, 5)
 
 
-def _loss_targets(labels: np.ndarray, lb: Letterbox, dev: torch.device) -> dict:
-    """One image's labels as an Ultralytics loss batch (boxes normalised to the letterbox)."""
-    xyxy = gt_to_letterbox(labels[:, 1:], lb)
-    xywhn = np.c_[(xyxy[:, :2] + xyxy[:, 2:]) / 2, xyxy[:, 2:] - xyxy[:, :2]] / lb.imgsz
-    return {
-        "batch_idx": torch.zeros(len(labels), device=dev),
-        "cls": torch.as_tensor(labels[:, 0], dtype=torch.float32, device=dev),
-        "bboxes": torch.as_tensor(xywhn, dtype=torch.float32, device=dev),
-    }
+def _loss_targets(labels: list[np.ndarray], lbs: list[Letterbox], dev: torch.device) -> dict:
+    """Labels of a batch of images as an Ultralytics loss batch (boxes normalised to the letterbox)."""
+    rows = []
+    for k, (lab, lb) in enumerate(zip(labels, lbs, strict=True)):
+        xyxy = gt_to_letterbox(lab[:, 1:], lb)
+        xywhn = np.c_[(xyxy[:, :2] + xyxy[:, 2:]) / 2, xyxy[:, 2:] - xyxy[:, :2]] / lb.imgsz
+        rows.append(np.c_[np.full(len(lab), k), lab[:, :1], xywhn])
+    t = torch.as_tensor(np.concatenate(rows).reshape(-1, 6), dtype=torch.float32, device=dev)
+    return {"batch_idx": t[:, 0], "cls": t[:, 1], "bboxes": t[:, 2:]}
+
+
+def _batch_losses(criterion, preds: dict, targets: dict) -> torch.Tensor:
+    """Per-image loss of a batch: Ultralytics ``v8DetectionLoss``, but each image normalised
+    by its own target-score sum, as if it were alone.
+
+    The body follows ``v8DetectionLoss.get_assigned_targets_and_loss`` (Ultralytics
+    8.4.226). The task-aligned assignment works per image, so one batched call gives
+    each image's own targets. The sums run over dense (image, anchor) arrays, never
+    with atomic adds, so the result is repeatable bit for bit.
+    """
+    from ultralytics.utils.metrics import bbox_iou
+    from ultralytics.utils.tal import bbox2dist, make_anchors
+
+    pred_distri = preds["boxes"].permute(0, 2, 1).contiguous()
+    pred_scores = preds["scores"].permute(0, 2, 1).contiguous()
+    anchor_points, stride_tensor = make_anchors(preds["feats"], criterion.stride, 0.5)
+    dtype, n = pred_scores.dtype, pred_scores.shape[0]
+    imgsz = torch.tensor(preds["feats"][0].shape[2:], device=criterion.device, dtype=dtype)
+    imgsz = imgsz * criterion.stride[0]
+    gt = torch.cat((targets["batch_idx"][:, None], targets["cls"][:, None], targets["bboxes"]), 1)
+    gt = criterion.preprocess(gt, n, scale_tensor=imgsz[[1, 0, 1, 0]])
+    gt_labels, gt_bboxes = gt.split((1, 4), 2)
+    mask_gt = gt_bboxes.sum(2, keepdim=True).gt_(0.0)
+    pred_bboxes = criterion.bbox_decode(anchor_points, pred_distri)
+    _, target_bboxes, target_scores, fg_mask, _ = criterion.assigner(
+        pred_scores.detach().sigmoid(),
+        (pred_bboxes.detach() * stride_tensor).type(gt_bboxes.dtype),
+        anchor_points * stride_tensor,
+        gt_labels,
+        gt_bboxes,
+        mask_gt,
+    )
+    score_sum = target_scores.sum((1, 2)).clamp(min=1)  # per image
+    cls = criterion.bce(pred_scores, target_scores.to(dtype)).sum((1, 2)) / score_sum
+    target_bboxes = target_bboxes / stride_tensor
+    weight = target_scores.sum(-1)  # (n, anchors)
+    iou = bbox_iou(pred_bboxes, target_bboxes, xywh=False, CIoU=True).squeeze(-1)
+    box = torch.where(fg_mask, (1.0 - iou) * weight, 0.0).sum(1) / score_sum
+    dfl_loss = criterion.bbox_loss.dfl_loss
+    target_ltrb = bbox2dist(anchor_points, target_bboxes, dfl_loss.reg_max - 1)
+    dfl = dfl_loss(pred_distri.reshape(-1, dfl_loss.reg_max), target_ltrb.reshape(-1, 4))
+    dfl = torch.where(fg_mask, dfl.view(n, -1) * weight, 0.0).sum(1) / score_sum
+    hyp = criterion.hyp
+    return box * hyp.box + cls * hyp.cls + dfl * hyp.dfl
 
 
 def per_image_losses(model, view_id: str, batch: int = 32) -> np.ndarray:
@@ -313,17 +358,14 @@ def per_image_losses(model, view_id: str, batch: int = 32) -> np.ndarray:
         _detect_head(net)
         net.args = SimpleNamespace(**LOSS_GAINS)  # the copy only
         criterion = v8DetectionLoss(net)
+        if not criterion.use_dfl or criterion.class_weights is not None:
+            raise NotImplementedError("Only the DFL head without class weights is supported.")
         for start, x, lbs in _batches(ids, batch):
             with torch.no_grad():
                 _, preds = net(x.to(dev).float() / 255)
-                for k, lb in enumerate(lbs):
-                    one = {
-                        "boxes": preds["boxes"][k : k + 1],
-                        "scores": preds["scores"][k : k + 1],
-                        "feats": [f[k : k + 1] for f in preds["feats"]],
-                    }
-                    loss, _ = criterion(one, _loss_targets(labels[start + k], lb, dev))
-                    losses[start + k] = float(loss.sum())
+                targets = _loss_targets(labels[start : start + len(lbs)], lbs, dev)
+                out = _batch_losses(criterion, preds, targets)
+            losses[start : start + len(lbs)] = out.double().cpu().numpy()
     return losses
 
 
