@@ -1,0 +1,18 @@
+# Shared training recipe (docs/STUDY_SPEC.md 9.1). Every run reads this file and
+# stores the merged settings in its run_log.json. Change a value only with the parent.
+epochs: 100         # the parent may switch to 50 by the epoch rule
+imgsz: 640
+batch: 16
+workers: 8          # the CPU has 6 cores and 12 threads
+optimizer: SGD      # fixed on purpose: Ultralytics "auto" would pick AdamW for short runs
+lr0: 0.01
+lrf: 0.01
+momentum: 0.937
+weight_decay: 0.0005
+warmup_epochs: 3.0
+close_mosaic: 10
+amp: true
+deterministic: true
+cache: false        # the speed test reports whether ram or disk is better
+plots: false
+val: true           # validation on the val view each epoch, for monitoring only
