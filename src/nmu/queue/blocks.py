@@ -41,34 +41,18 @@ def block_T(cfg: dict) -> list[Job]:
     block, epochs, est = cfg["block"], int(cfg["epochs"]), float(cfg["est_hours"])
     jobs: list[Job] = []
     for group in cfg["views"]:
+        priority = int(group["priority"])
         for view in group["names"]:
             for model in cfg["models"]:
-                jobs.append(
-                    _train_job(
-                        block,
-                        model,
-                        view,
-                        view,
-                        _seed_of(view),
-                        epochs,
-                        est,
-                        int(group["priority"]),
-                    )  # fmt: skip
-                )
+                seed = _seed_of(view)
+                jobs.append(_train_job(block, model, view, view, seed, epochs, est, priority))
     clean = cfg["clean"]
+    priority = int(clean["priority"])
     for seed in clean["seeds"]:
         for model in cfg["models"]:
+            run_view = f"clean_s{seed}"
             jobs.append(
-                _train_job(
-                    block,
-                    model,
-                    f"clean_s{seed}",
-                    clean["view"],
-                    int(seed),
-                    epochs,
-                    est,
-                    int(clean["priority"]),
-                )  # fmt: skip
+                _train_job(block, model, run_view, clean["view"], int(seed), epochs, est, priority)
             )
     ids = [j.id for j in jobs]
     duplicates = sorted({i for i in ids if ids.count(i) > 1})
