@@ -29,7 +29,7 @@ from typing import Self
 from nmu import paths
 
 _J_PER_KWH = 3.6e6
-_HEARTBEAT_S = 10.0
+_HEARTBEAT_S = 2.0
 _TRANSFER = re.compile(r"Transferred (\d+)/(\d+) items")
 _nvml_ready: bool | None = None
 
