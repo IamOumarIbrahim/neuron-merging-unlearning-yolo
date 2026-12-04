@@ -1,0 +1,5 @@
+model,cache,batch,epoch,seconds,images_per_second,peak_gpu_mem_gb
+yolov8n,False,16,2,125.011,119.16,2.664
+yolov8n,False,16,3,93.783,158.84,2.664
+yolo11n,False,16,2,128.275,116.13,3.551
+yolo11n,False,16,3,79.994,186.21,3.551

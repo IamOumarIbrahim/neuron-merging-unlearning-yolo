@@ -181,7 +181,7 @@ Why images: unlearning removes training samples, and in detection a sample is an
 | Selection | Draw round(r × N_train) images uniformly at random without replacement, using seed s. |
 | Flip type "uniform" | Each box gets a class drawn uniformly from the 19 other classes, independently per box, using seed s. |
 | Flip type "class-confusion" | Each box of class c gets the class partner(c). The partner map is a fixed set of 10 disjoint class pairs (swaps). |
-| Partner map | Built once from the clean YOLOv8n model (seed 0) on the validation split. Compute the class confusion counts between matched detections (confidence at least 0.25, the usual deployment threshold) and ground truth, make the matrix symmetric, and pick the 10 pairs with the largest total confusion by maximum-weight perfect matching. Released as `partner_map.json`, with the validation settings used. |
+| Partner map | Built once from the clean YOLOv8n model (seed 0, 100 epochs) on the validation split. Result (4 Dec 2026): aeroplane–bird, bicycle–motorbike, boat–train, bottle–diningtable, bus–car, cat–dog, chair–sofa, cow–horse, person–sheep, pottedplant–tvmonitor. Six pairs are each other's most-confused class. The other four rest on at most one confusion: the perfect matching forces every class into a pair. The analysis reports results for the six "natural" pairs and the four "forced" pairs separately. Built Compute the class confusion counts between matched detections (confidence at least 0.25, the usual deployment threshold) and ground truth, make the matrix symmetric, and pick the 10 pairs with the largest total confusion by maximum-weight perfect matching. Released as `partner_map.json`, with the validation settings used. |
 | Rates r | 5%, 10%, 20% (core). 1% (optional). |
 | Seeds s | 0, 1, 2 for all settings. Seeds 3 and 4 are added for the headline setting (class-confusion, 10%). |
 | Same images for both flip types | For a given (r, s), both flip types use the same chosen images. So the forget set images are the same, and one retraining serves both flip types. |
@@ -430,7 +430,7 @@ Power is limited with 3 to 5 seeds. The paper says so and leans on paired differ
 
 ## 14. Compute budget on one RTX 4060
 
-**Assumptions (estimates until the smoke test measures them).** Training throughput about 170 images per second for an "n" model at 640 × 640 with mixed precision. Per epoch: 14,896 / 170 ≈ 88 seconds, plus about 8 seconds of validation, so about 1.6 minutes. 100 epochs take about 2.7 hours. We plan with **3.5 hours per training** (30% margin for caching, the first epoch and disk reads). An evaluation of one model on test, validation, forget and control images takes about 2 minutes (two passes on the test split).
+**Measured (E0 and E1, 4 Dec 2026).** The first clean YOLOv8n trained 100 epochs in 1.83 hours (about 66 seconds per epoch, validation included) and used about 0.20 kWh of GPU energy. The 50-epoch run took 0.98 hours. A 3-epoch speed test gave 80 to 94 seconds per steady-state epoch, and peak GPU memory of 2.7 GB (YOLOv8n) and 3.6 GB (YOLO11n). Image caching stays off. The plan below was made with 3.5 hours per training, so it is about twice too long for block T. Updated total: see the end of this section. An evaluation of one model on test, validation, forget and control images takes about 2 minutes (two passes on the test split).
 
 | Block | Arithmetic | GPU-hours |
 |---|---|---|
@@ -450,7 +450,9 @@ Power is limited with 3 to 5 seeds. The paper says so and leans on paired differ
 | Contingency, 15% | | 61 |
 | **Core total** | | **about 470 GPU-hours, about 19.5 days of continuous GPU time** |
 
-If the epoch rule picks E = 50, training drops by about 119 hours and the core total falls to about 330 GPU-hours (about 14 days).
+The epoch rule kept E = 100: the 50-epoch model reached validation mAP50-95 0.596 against 0.608 for 100 epochs, a gap of 1.2 points (the rule allows 0.5).
+
+**Updated core total (after E1).** Block T: 68 trainings × about 1.75 hours ≈ 119 GPU-hours (measured speed, smaller retain sets train a little faster). Unlearning and recovery fine-tunes scale with the same speed. Evaluation and relapse sweeps are not yet measured. New estimate: about 234 GPU-hours, plus 15%, so **about 270 GPU-hours, about 11 days** of continuous GPU time.
 
 **Optional work (runs only if time remains, or on the second machine if it returns).**
 
@@ -472,7 +474,7 @@ If the epoch rule picks E = 50, training drops by about 119 hours and the core t
 
 | Threat | Size of the effect | Cheapest fix or mitigation |
 |---|---|---|
-| Injected flips may not look like real label errors | Unknown. It changes realism, not internal validity. | Two flip models, one of them built from real model confusions. Real VOC label errors exist (U15) but are equal across all our models. |
+| Injected flips may not look like real label errors | Unknown. It changes realism, not internal validity. | Two flip models, one of them built from real model confusions. Real VOC label errors exist (U15) but are equal across all our models. Four of the ten class-confusion pairs are forced by the matching and are not natural confusions. Results are split by natural and forced pairs. |
 | One dataset, two "n" models, one model family | Limits generality | Claims are limited to YOLO detectors on VOC. The "s" size and YOLO26n are optional checks. |
 | COCO pretraining | Every model starts from it, retraining included | Section 8 argument. Optional random-initialisation check (O5). |
 | The forget set is assumed fully known | Real audits find only part of the bad data (U6) | Stated. Partial identification is optional (O6). |

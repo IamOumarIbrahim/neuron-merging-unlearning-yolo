@@ -3,7 +3,7 @@
 #   pixi run python scripts/jobqueue.py add configs/experiments/T.yaml
 block: T
 epochs: 100        # one field: set 50 here to switch the whole block (run ids end in -e50)
-est_hours: 3.5     # per training, for the queue's time estimate
+est_hours: 1.9     # per training, for the queue's time estimate (measured in E1: 1.83 h for 100 epochs)
 models: [yolov8n, yolo11n]
 
 # Views to train on. Priority: lower runs first. The training seed is the s<N> of the view.

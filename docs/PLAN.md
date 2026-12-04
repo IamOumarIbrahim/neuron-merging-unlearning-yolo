@@ -128,10 +128,10 @@ Every child prompt repeats the parts it needs. A child may add functions, but ne
 
 | Step | Experiment | Needs | GPU-hours (estimate) | Done means |
 |---|---|---|---|---|
-| E0 | Smoke test and throughput test (both models) | M04 | 2 | Real speed measured. GPU-hours in this table updated. The team is told if the plan no longer fits. |
-| E1 | Clean YOLOv8n, seed 0, once with 100 epochs (`T-yolov8n-clean_s0-e100`, reused by block T) and once with 50 epochs (`T-yolov8n-clean_s0-e50`) | E0 | 5.3 | Epoch rule applied (spec 9.1). Partner map built from the validation confusion matrix of the 100-epoch model. |
-| E2 | Generate all bad labels (CPU only) | E1, M03 | 0 | Release files and checksums written. |
-| E3 | Block T: all 68 trainings, headline setting first. Added to the queue only after the class-confusion views exist. | E2, M08 | 238 | All original, retraining and clean models trained and logged. |
+| E0 | Smoke test and throughput test (both models) | M04 | 2 | Done 4 Dec 2026: 80 to 94 s per steady epoch, image cache off. |
+| E1 | Clean YOLOv8n, seed 0, once with 100 epochs (`T-yolov8n-clean_s0-e100`, reused by block T) and once with 50 epochs (`T-yolov8n-clean_s0-e50`) | E0 | 2.8 (measured) | Done 4 Dec 2026. Epoch rule: keep 100. Partner map built at confidence 0.25. |
+| E2 | Generate all bad labels (CPU only) | E1, M03 | 0 | Done 4 Dec 2026 (all 20 study sets, 10 controls). |
+| E3 | Block T: all 68 trainings, headline setting first. Added to the queue only after the class-confusion views exist. | E2, M08 | about 119 (measured speed) | All original, retraining and clean models trained and logged. |
 | E4 | Block A: unlearning tuning (seed 0, 10%), then all 160 unlearning runs | E3 (partly), M08b | 56 (+10 evaluation) | All unlearned models evaluated. |
 | E5 | Block B: compression sweeps and ablations, then the mild and strong ratio choice on validation | E3, M08b | 25 | Ratio choice logged. Compression results logged. |
 | E6 | Block C: order pipelines | E4, E5, M08b | 51 | All pipelines logged. |
@@ -139,7 +139,7 @@ Every child prompt repeats the parts it needs. A child may add functions, but ne
 | E8 | Block L: efficiency and latency | E5 | 2 | Table of parameters, FLOPs, size and latency. |
 | E9 | Optional blocks O1 to O8, by priority: O1, O3, O2, O8, O4, O6, O7, O5 | team decision | up to about 410 | As each block |
 
-**Core total:** about 409 GPU-hours, plus 15% contingency, so about 470 GPU-hours (about 19.5 days of continuous GPU time). With 50 epochs per training it is about 330 GPU-hours.
+**Core total:** first estimate 470 GPU-hours. After measuring the real speed in E1: **about 270 GPU-hours (about 11 days)**. See spec Section 14.
 
 **Priority inside block T.** 1. Original and retraining models at class-confusion 10% for seed 0 (both models). 2. Seeds 1 to 4 of that setting. 3. Uniform 10%. 4. Rates 5% and 20%. 5. The remaining clean models. This way the headline results come first, and E4 can start on seed 0 while the rest of block T trains.
 
