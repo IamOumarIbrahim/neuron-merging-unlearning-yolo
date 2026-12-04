@@ -8,8 +8,8 @@ Last update: 4 December 2026.
 
 - **Phase:** 3 (build). Phase 1 and Phase 2 are done.
 - **Running:** nothing on the GPU.
-- **Next module:** M02 (PASCAL VOC data and views). Its child prompt is `docs/modules/M02_prompt.md`.
-- **Waiting for:** the team to run the M02 child session and say "done".
+- **Next module:** M03 (bad-label generator). Its child prompt is `docs/modules/M03_prompt.md`.
+- **Waiting for:** the team to run the M03 child session and say "done".
 
 ## Done
 
@@ -21,11 +21,12 @@ Last update: 4 December 2026.
 | 4 Dec 2026 | Public GitHub repository created, first push of the docs | `main` |
 | 4 Dec 2026 | M01 repository and environment: checked by the parent (all acceptance tests re-run and passed, weights download to the data disk confirmed), pushed | `main` at `cbad74f` |
 | 4 Dec 2026 | Plan update: M06 split into M06a and M06b, new module M08b (experiment pipelines), shared interfaces made precise (views, FP32 weights, compress report) | `docs/PLAN.md` |
+| 4 Dec 2026 | M02 VOC data and views: checked by the parent (all acceptance tests re-run and passed, three labels re-converted by hand and matched, links checked), pushed. Counts: training 14,896 images, validation 1,655, test 4,952. Boxes without difficult ones: 36,033, 4,025 and 12,032, which match the official VOC object counts. | `main` at `e5115d5` |
 
 ## Next
 
-1. M02: the team runs the child session. The parent checks it and pushes it.
-2. M03, M04, M08 in that order. Then the smoke test (E0) and the first training (E1).
+1. M03: the team runs the child session. The parent checks it and pushes it.
+2. M04, M08 in that order. Then the smoke test (E0) and the first training (E1).
 3. M05, M07, M06a, M06b, M08b while block T trains.
 
 ## Module status
@@ -33,8 +34,9 @@ Last update: 4 December 2026.
 | Module | Status | Parent check | Pushed |
 |---|---|---|---|
 | M01 | done | passed, 4 Dec 2026 | yes |
-| M02 | prompt written | | |
-| M03 to M11 (with M06a, M06b, M08b) | not started | | |
+| M02 | done | passed, 4 Dec 2026 | yes |
+| M03 | prompt written | | |
+| M04 to M11 (with M06a, M06b, M08b) | not started | | |
 
 ## Experiment status
 
