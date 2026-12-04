@@ -11,8 +11,10 @@ from __future__ import annotations
 import csv
 import json
 import shutil
+from copy import deepcopy
 from pathlib import Path
 
+import torch
 import yaml
 
 from nmu import paths
@@ -138,6 +140,85 @@ def train(
             YOLO(paths.pretrained(f"{model}.pt")).train(**_ultralytics_args(cfg, folder))
         _finish(folder)
     return folder
+
+
+def _module_trainer_class():
+    """``DetectionTrainer`` that trains the module it is given and never rebuilds it."""
+    from ultralytics.models.yolo.detect import DetectionTrainer
+
+    class ModuleTrainer(DetectionTrainer):
+        def __init__(self, module: torch.nn.Module, overrides: dict):
+            self._given_module = module
+            super().__init__(overrides=overrides)
+
+        def setup_model(self):
+            # The stock trainer builds a new model from its YAML, which would give a merged
+            # model its old widths back. Use the given module as it is.
+            self.model = self._given_module
+
+        def get_model(self, cfg=None, weights=None, verbose=True):
+            return self._given_module
+
+    return ModuleTrainer
+
+
+def _save_fp32(trainer, path: Path) -> torch.nn.Module:
+    """The trainer's EMA model in FP32, saved as ``{"model": ...}`` that ``YOLO()`` loads.
+
+    ``last.pt`` is half precision. Half precision would erase the small weight
+    changes that unlearning makes, so later steps start from this file.
+    """
+    ema = trainer.ema.ema
+    snapshot = deepcopy(ema).float()
+    if hasattr(snapshot, "criterion"):
+        snapshot.criterion = None
+    torch.save(
+        {"epoch": -1, "model": snapshot, "train_args": vars(trainer.args), "ema": None}, path
+    )
+    return ema
+
+
+def train_module(
+    run_id: str,
+    model: torch.nn.Module,
+    data: Path,
+    seed: int,
+    epochs: int,
+    block: str,
+    **overrides,
+) -> torch.nn.Module:
+    """Train ``model`` itself (for example a merged model) with the shared recipe.
+
+    The module is trained in place and moved to the GPU. The returned module is
+    the trainer's EMA copy in FP32 (not read back from ``last.pt``, which is FP16).
+    It is also saved as ``weights/last_fp32.pt``. A short job that crashed starts
+    again from the beginning. A finished run is not trained again: its
+    ``last_fp32.pt`` is loaded and returned.
+    """
+    folder = run_dir(block, run_id)
+    fp32 = folder / "weights" / "last_fp32.pt"
+    paths.setup_ultralytics()
+    if (folder / "DONE").is_file() and fp32.is_file():
+        from ultralytics import YOLO
+
+        return YOLO(fp32).model.float()
+
+    cfg = _merged_config(run_id, "module", data, seed, epochs, block, overrides)
+    cfg["model_name"] = type(model).__name__
+    with RunLog(folder, cfg):
+        shutil.rmtree(folder / "weights", ignore_errors=True)  # a crashed earlier start
+        for name in ("results.csv", "metrics.json", "DONE"):
+            (folder / name).unlink(missing_ok=True)
+        args = _ultralytics_args(cfg, folder)
+        args["model"] = "in-memory-module"  # a label only: the trainer never loads it
+        trainer = _module_trainer_class()(model, args)
+        classes = len(trainer.data["names"])
+        if getattr(model, "nc", classes) != classes:
+            raise ValueError(f"The model has {model.nc} classes but the data has {classes} classes.")
+        trainer.train()
+        trained = _save_fp32(trainer, fp32)
+        _finish(folder)
+    return trained
 
 
 def smoke_views() -> tuple[Path, Path]:
