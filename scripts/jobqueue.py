@@ -1,7 +1,7 @@
 """Run queue: add jobs, run them one by one, pause, resume, show the state.
 
 Usage:
-  pixi run python scripts/jobqueue.py add configs/experiments/T.yaml
+  pixi run python scripts/jobqueue.py add configs/experiments/T.yaml [--dry-run]
   pixi run python scripts/jobqueue.py add-cmd --id ID --block B --est-hours H [--priority P] \
       [--deps A,B] -- <command ...>
   pixi run python scripts/jobqueue.py run [--exit-when-idle]
@@ -13,6 +13,7 @@ Usage:
 The queue lives in $NM_DATA_ROOT/queue/queue.sqlite. STATE.md is rewritten at every change
 (results/STATE.md, or the file in NMU_STATE_FILE). NMU_POLL_SECONDS (default 60) is how often
 an idle runner looks for new jobs.
+`add --dry-run` prints the jobs per group and the estimated GPU-hours, and adds nothing.
 Exit codes: 0 ok, 1 error, 2 data disk missing, 3 another runner already holds the lock.
 """
 
@@ -25,10 +26,36 @@ from nmu.queue import lock, proc, runner, state
 from nmu.queue.store import Job
 
 
+def dry_run_report(store, jobs: list[Job]) -> str:
+    """Jobs and estimated GPU-hours per group, and how many are already in the queue."""
+    from nmu.queue.blocks import group_of
+
+    groups: dict[str, list[Job]] = {}
+    for job in jobs:
+        groups.setdefault(group_of(job.block, job.id), []).append(job)
+    blocks = ", ".join(sorted({j.block for j in jobs})) or "-"
+    total = sum(j.est_hours for j in jobs)
+    lines = [f"Block {blocks}: {len(jobs)} jobs, {total:.2f} GPU-hours (estimated)"]
+    width = max((len(g) for g in groups), default=0)
+    for name, members in groups.items():
+        hours = sum(j.est_hours for j in members)
+        lines.append(f"  {name:<{width}}  {len(members):>4} jobs  {hours:8.2f} GPU-hours")
+    present = {row["id"] for row in store.list()}
+    already = sum(j.id in present for j in jobs)
+    lines.append(
+        f"Would add {len(jobs) - already} jobs ({already} already in the queue). "
+        "Nothing was added (dry run)."
+    )
+    return "\n".join(lines)
+
+
 def cmd_add(store, args) -> int:
     from nmu.queue.blocks import load_block
 
     jobs = load_block(Path(args.block_yaml))
+    if args.dry_run:
+        print(dry_run_report(store, jobs))
+        return 0
     added = store.add(jobs)
     print(f"Added {added} of {len(jobs)} jobs ({len(jobs) - added} already in the queue).")
     return 0
@@ -103,6 +130,8 @@ def build_parser() -> argparse.ArgumentParser:
     sub = parser.add_subparsers(dest="command_name", required=True)
     p = sub.add_parser("add", help="add the jobs of a block file")
     p.add_argument("block_yaml")
+    p.add_argument("--dry-run", action="store_true",
+                   help="print the jobs per group and the GPU-hours, add nothing")  # fmt: skip
     p.set_defaults(func=cmd_add)
     p = sub.add_parser("add-cmd", help="add one custom job; the command follows after --")
     p.add_argument("--id", required=True)
@@ -145,7 +174,7 @@ def main(argv: list[str]) -> int:
         return 2
     try:
         code = args.func(store, args)
-        if args.command_name != "run":
+        if args.command_name != "run" and not getattr(args, "dry_run", False):
             state.write_state(store, runner.default_state_path())
         if args.command_name == "status":
             print(status_line(store))

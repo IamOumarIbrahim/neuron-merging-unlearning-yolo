@@ -61,7 +61,27 @@ def block_T(cfg: dict) -> list[Job]:
     return jobs
 
 
-BLOCKS = {"T": block_T}
+def block_A(cfg: dict) -> list[Job]:
+    """Block A lives in ``nmu.pipelines.blocks``. Imported here on use: no circular import."""
+    from nmu.pipelines.blocks import block_A as build
+
+    return build(cfg)
+
+
+BLOCKS = {"T": block_T, "A": block_A}
+
+
+def group_of(block: str, job_id: str) -> str:
+    """A short group name of a job, for ``jobqueue.py add --dry-run``."""
+    if block == "A":
+        from nmu.pipelines.blocks import group_of as group_A
+
+        return group_A(job_id)
+    if block == "T":
+        view = re.fullmatch(r"T-[A-Za-z0-9]+-(.+)-e\d+", job_id)
+        kind = view[1].split("_")[0] if view else "other"
+        return {"clean": "clean", "retain": "retrain"}.get(kind, "original")
+    return block
 
 
 def load_block(path: Path) -> list[Job]:

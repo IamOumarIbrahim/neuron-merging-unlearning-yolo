@@ -1,0 +1,50 @@
+# Block A: unlearning tuning, unlearning runs, the FT budget ablation and the
+# evaluation of every block T model (286 jobs).
+# Read by src/nmu/pipelines/blocks.py. Check, then add to the queue with:
+#   pixi run python scripts/jobqueue.py add configs/experiments/A.yaml --dry-run
+#   pixi run python scripts/jobqueue.py add configs/experiments/A.yaml
+# Every command names models by run ID and holds no path, so the running queue
+# runner (which fills in only {views_dir}) can start it.
+block: A
+train_epochs: 100      # epochs of the block T runs that block A reads (run ids end in -e100)
+models: [yolov8n, yolo11n]
+
+# The 20 flip sets: every type x rate (percent) x seed, plus the extra headline seeds.
+flip_types: [confusion, uniform]
+rates: [5, 10, 20]
+seeds: [0, 1, 2]
+extra_flip_ids: [confusion_r10_s3, confusion_r10_s4]
+clean_seeds: [0, 1, 2]
+
+methods: [ft, neggrad_plus, scrub, ssd]
+tune_flip: r10_s0      # each method is tuned on <type>_r10_s0, once per model and type
+headline: confusion_r10_s0
+
+# FT budget ablation (spec Section 13): the tuned FT setting with these epochs.
+ablation:
+  flip_type: confusion
+  rate: 10
+  seeds: [0, 1, 2]
+  epochs: [1, 2, 5, 10]
+
+# Evaluation parts per model kind (nmu.eval.evaluate).
+eval_parts:
+  original: [test, forget, control, agreement]
+  retrain: [test, forget, control]
+  clean: [test]
+
+# Priority: lower runs first. Block T uses 1 to 5, so block T always finishes first.
+priority:
+  eval: 6
+  tune: 6
+  run_headline: 7      # unlearning runs on the headline flip set
+  run: 8               # all other unlearning runs
+  ablation: 9
+
+# Estimated GPU-hours per job, for the queue's time estimate (spec Section 14 and
+# the M05 check). The parent corrects them after the first real jobs.
+est_hours:
+  eval: 0.07
+  tune: 1.0            # four settings plus their validation
+  run: 0.3             # evaluation included
+  ablation: 0.3
