@@ -163,5 +163,5 @@ You are done only when every test passes. Run them all and paste the full output
 
 1. Write `docs/modules/M06a_report.md`: what you built, the number of groups per model and per region, how each group kind is handled, the full output of every acceptance test, and open issues.
 2. Commit it.
-3. Send the parent session one line with the last commit hash and the test result.
+3. Do not message the parent session at the end. It is told automatically when you finish.
 4. Tell the team lead: "M06a is done. Go back to the parent session and say done."
