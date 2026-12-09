@@ -70,13 +70,23 @@ def resolve_model(arg: str | Path) -> tuple[Path, str | None]:
     return last, name
 
 
+# (depth, width) multiples of the YOLOv8 sizes, as in the old-style YAML of yolov8n.pt.
+_V8_SIZES = {(0.33, 0.25): "n", (0.33, 0.5): "s", (0.67, 0.75): "m", (1.0, 1.0): "l",
+             (1.0, 1.25): "x"}  # fmt: skip
+
+
 def model_name_of(module: torch.nn.Module) -> str:
-    """``yolov8n``, ``yolo11n``, ... from the model's own YAML file name."""
-    yaml_file = (getattr(module, "yaml", None) or {}).get("yaml_file", "")
-    name = Path(str(yaml_file)).stem
-    if not name:
-        raise ValueError("Cannot tell the model name from the checkpoint: give --model-name.")
-    return name
+    """``yolov8n``, ``yolo11n``, ... from the model's YAML file name or, for checkpoints
+    built from the old-style YOLOv8 YAML (no file name), from its blocks and multiples."""
+    cfg = getattr(module, "yaml", None) or {}
+    name = Path(str(cfg.get("yaml_file", ""))).stem
+    if name:
+        return name
+    blocks = {type(m).__name__ for m in module.modules()}
+    size = _V8_SIZES.get((cfg.get("depth_multiple"), cfg.get("width_multiple")))
+    if "C2f" in blocks and "C3k2" not in blocks and size:
+        return f"yolov8{size}"
+    raise ValueError("Cannot tell the model name from the checkpoint: give --model-name.")
 
 
 def describe(arg: str | Path | None) -> str | None:

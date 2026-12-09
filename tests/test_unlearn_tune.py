@@ -159,6 +159,18 @@ def test_resolve_model_run_ids(tmp_path, monkeypatch):
     assert jobs.model_name_from_run_id("T-yolo11n-clean_s1-e100") == "yolo11n"
 
 
+def test_model_name_of():
+    from test_unlearn_losses import random_yolov8n
+
+    model = random_yolov8n()
+    assert jobs.model_name_of(model) == "yolov8n"  # new-style YAML: its file name
+    model.yaml = {"nc": 20, "depth_multiple": 0.33, "width_multiple": 0.25}  # as in yolov8n.pt
+    assert jobs.model_name_of(model) == "yolov8n"
+    model.yaml = {"nc": 20}
+    with pytest.raises(ValueError, match="model-name"):
+        jobs.model_name_of(model)
+
+
 def test_eval_parts():
     assert jobs.eval_parts(None) == ("test", "forget", "control")
     assert jobs.eval_parts("ref.pt") == ("test", "forget", "control", "agreement")
