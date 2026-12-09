@@ -128,7 +128,7 @@ def fake_raw(kind: str, flip_id: str):
     """
     true_view, bad_view = f"forget_true_{flip_id}", f"forget_bad_{flip_id}"
 
-    def raw_predictions(model, image_ids, batch=32):
+    def raw_predictions(model, image_ids, batch=32, imgsz=run.IMGSZ):
         out = []
         for image_id in image_ids:
             true = run.view_labels(true_view, image_id)

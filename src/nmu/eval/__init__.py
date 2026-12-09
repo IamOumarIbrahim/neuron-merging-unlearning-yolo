@@ -156,21 +156,25 @@ def _nms(boxes: np.ndarray, scores: np.ndarray) -> np.ndarray:
     return out[:, :6].numpy().astype(np.float32)
 
 
-def _raw_pass(net, image_ids: list[str], gt: dict | None, batch: int, want_dets: bool):
+def _raw_pass(
+    net, image_ids: list[str], gt: dict | None, batch: int, want_dets: bool,
+    imgsz: int = run.IMGSZ,
+):  # fmt: skip
     """Raw predictions in chunks. Returns (matched scores per box, NMS detections per image).
 
     ``gt[image_id]`` holds normalised ``x y w h`` boxes. Each box gets the scores of
     its matched prediction, or a NaN row when nothing overlaps it at IoU >= 0.5.
+    ``imgsz`` is for models trained at another size (tests); the metrics use 640.
     """
     rows, dets = [], []
     for start in range(0, len(image_ids), RAW_CHUNK):
         chunk = image_ids[start : start + RAW_CHUNK]
-        raw = run.raw_predictions(net, chunk, batch=batch)
+        raw = run.raw_predictions(net, chunk, batch=batch, imgsz=imgsz)
         if len(raw) != len(chunk):
             raise RuntimeError(f"raw_predictions gave {len(raw)} results for {len(chunk)} images.")
         for image_id, (boxes, scores) in zip(chunk, raw, strict=True):
             if gt is not None:
-                lbox = run.gt_to_letterbox(gt[image_id], run.image_letterbox(image_id))
+                lbox = run.gt_to_letterbox(gt[image_id], run.image_letterbox(image_id, imgsz))
                 idx = core.match_boxes(lbox, boxes, scores, iou_thr=MATCH_IOU)
                 matched = np.full((len(idx), scores.shape[1]), np.nan, dtype=np.float32)
                 matched[idx >= 0] = scores[idx[idx >= 0]]

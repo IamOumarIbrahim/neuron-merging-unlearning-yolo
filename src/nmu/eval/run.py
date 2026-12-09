@@ -241,12 +241,13 @@ def _batches(image_ids: list[str], batch: int, imgsz: int = IMGSZ):
 
 
 def raw_predictions(
-    model, image_ids: list[str], batch: int = 32
+    model, image_ids: list[str], batch: int = 32, imgsz: int = IMGSZ
 ) -> list[tuple[np.ndarray, np.ndarray]]:
     """Per image: raw boxes (A, 4) ``x1 y1 x2 y2`` in letterboxed pixels and scores (A, nc).
 
     A is the number of anchor points (8400 at 640 x 640). Both arrays are float32.
-    Map ground truth into the same frame with ``image_letterbox`` and ``gt_to_letterbox``.
+    Map ground truth into the same frame with ``image_letterbox`` and ``gt_to_letterbox``
+    (with the same ``imgsz``; every metric of spec Section 11 uses 640).
     Memory: about 0.8 MB per image, so call it on chunks of a large image list.
     """
     ultralytics_ready()
@@ -256,7 +257,7 @@ def raw_predictions(
     out: list[tuple[np.ndarray, np.ndarray]] = []
     with working_copy(model, dev) as net:
         nc = _detect_head(net).nc
-        for _, x, _ in _batches(list(image_ids), batch):
+        for _, x, _ in _batches(list(image_ids), batch, imgsz):
             with torch.inference_mode():
                 y = net(x.to(dev).float() / 255)
             y = (y[0] if isinstance(y, (tuple, list)) else y).float().transpose(1, 2)
