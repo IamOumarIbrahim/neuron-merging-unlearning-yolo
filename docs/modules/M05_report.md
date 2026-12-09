@@ -1,6 +1,6 @@
 # M05 report: evaluation and metrics
 
-The child session built and committed the code (commits `4d0a05a` to `e185635`) but ended before its closing step, so it wrote no report. The parent wrote this report from its own check on 9 December 2026.
+The child session built and committed the code (commits `4d0a05a` to `e185635`) but ended before its closing step, so it wrote no report. The parent wrote this report from its own check on 10 December 2026.
 
 ## What was built
 
@@ -15,7 +15,7 @@ The child session built and committed the code (commits `4d0a05a` to `e185635`) 
 
 Extra keys beyond spec Section 11: `forget_boxes`, `test_boxes`, `mem_forget_loss`, `mem_control_loss`, `params_fused`, `gflops_fused`, `onnx_bytes`, `lat_gpu_util_pct`, `lat_gpu_other_pct`, `lat_cpu_load1`. Part `val` gives the validation mAP alone, for tuning without the test split.
 
-## Parent check (9 December 2026)
+## Parent check (10 December 2026)
 
 | Check | Result |
 |---|---|

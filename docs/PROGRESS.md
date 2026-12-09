@@ -2,14 +2,14 @@
 
 Read this file first after any restart. It says what is done, what is running, what comes next, and what is blocked.
 
-Last update: 4 December 2026.
+Last update: 10 December 2026.
 
 ## Now
 
 - **Phase:** 3 (build) and 4 (experiments) in parallel.
-- **Running:** block T (E3) in the run queue, as a systemd user service. 68 trainings, about 5 days (from 4 Dec 2026, evening). Check with `pixi run python scripts/jobqueue.py status` or `results/STATE.md`.
-- **Next module:** M05 (evaluation and metrics). Its child prompt is `docs/modules/M05_prompt.md`.
-- **Waiting for:** the team to run the next child session.
+- **Running:** block T (E3) in the run queue, as a systemd user service. On 9 Dec 2026, 22:13 UTC: 56 of 68 trainings done, 1 running, 11 waiting, 0 failed, about 22 GPU-hours left. Expected end: about 20:30 UTC on 10 Dec 2026. Check with `pixi run python scripts/jobqueue.py status` or `results/STATE.md`.
+- **Next module:** M07 (unlearning methods). Its child prompt is `docs/modules/M07_prompt.md`. Then M08b-1 (block A jobs), so block A can start when block T ends.
+- **Waiting for:** the team to run the M07 child session.
 
 ## Done
 
@@ -26,12 +26,14 @@ Last update: 4 December 2026.
 | 4 Dec 2026 | M04 training wrapper and run logs: checked by the parent (all acceptance tests re-run and passed, smoke runs reproduced to the last digit), pushed | `main` at `4bd1173` |
 | 4 Dec 2026 | M08 run queue: first check failed (`scripts/queue.py` hid Python's `queue` module, so every training script failed to start; the parent's prompt chose that name). Fixed by M08 fix 1 (renamed to `scripts/jobqueue.py`, `results/STATE.md` ignored, new test that every script starts). Re-checked by the parent, pushed. | `main` at `a417b7f` |
 | 4 Dec 2026 | E0 speed test, E1 first clean model and epoch rule, partner map, E2 all bad-label sets (see Results) | `results/throughput.csv`, `release/` |
+| 10 Dec 2026 | M05 evaluation and metrics: the child ended before its closing step (no report). Checked by the parent (all acceptance tests re-run and passed, diff read), report written by the parent, pushed. | `main` at `80dfccd` |
+| 10 Dec 2026 | Plan update: M08b split into M08b-1 (block A jobs) and M08b-2 (blocks B, C, D, L), so block A can follow block T on the GPU | `docs/PLAN.md` |
 
 ## Next
 
-1. Block T trains (about 5 days). The parent watches it and reports.
-2. Meanwhile: M05, M07, M06a, M06b, M08b (child sessions), each checked and pushed by the parent.
-3. Then blocks A to D and L through M08b.
+1. Block T trains until about 20:30 UTC on 10 Dec 2026. The parent watches it and reports.
+2. Meanwhile: M07, then M08b-1 (child sessions), each checked and pushed by the parent. Then block A goes into the queue after the team's "yes".
+3. While block A runs: M06a, M06b, M08b-2. Then blocks B, C, D and L.
 
 ## Module status
 
@@ -42,7 +44,10 @@ Last update: 4 December 2026.
 | M03 | done | passed, 4 Dec 2026 | yes |
 | M04 | done | passed, 4 Dec 2026 | yes |
 | M08 | done (with fix 1) | passed, 4 Dec 2026 | yes |
-| M05 to M07, M06a, M06b, M08b, M09 to M11 | not started (prompts drafted) | | |
+| M05 | done (report by the parent) | passed, 10 Dec 2026 | yes |
+| M07 | prompt ready | | |
+| M06a, M06b, M08b-1, M08b-2, M09, M10 | not started (prompts drafted, M08b-1 and M08b-2 to be cut from the M08b draft) | | |
+| M11 | not started (prompt not drafted) | | |
 
 ## Experiment status
 
@@ -51,7 +56,7 @@ Last update: 4 December 2026.
 | E0 speed test | done | 0.3 | Steady state: YOLOv8n 94 s per epoch, YOLO11n 80 s (3-epoch test). Image cache off. |
 | E1 first clean model | done | 2.8 | Epoch rule: keep 100 epochs. Partner map built. |
 | E2 bad-label sets | done | 0 | 20 study sets and 10 control sets, all views built |
-| E3 block T | running | | 68 jobs in the queue (1 already done in E1) |
+| E3 block T | running | 108.8 so far (wall time of the 58 finished runs in `runs/T`, the two E1 runs included). GPU energy 11.45 kWh. | 56 of 68 done on 9 Dec 2026, 22:13 UTC. 0 failed. |
 | E4 to E9 | not started | 0 | |
 
 ## Decisions log
@@ -71,6 +76,7 @@ Last update: 4 December 2026.
 | 4 Dec 2026 | Epoch rule applied: keep 100 epochs (gap of 1.2 points on validation, above the 0.5 limit) | Rule in spec 9.1 |
 | 4 Dec 2026 | Partner map kept at confidence 0.25 after a check at 0.001 (same problem, and it loses the natural aeroplane–bird pair). Six pairs are natural confusions, four are forced by the matching. Results will be split by natural and forced pairs. | Parent |
 | 4 Dec 2026 | Block T may run as a systemd user service, about 5 days | Team |
+| 10 Dec 2026 | Split M08b into M08b-1 (block A) and M08b-2 (blocks B, C, D, L), to keep the GPU busy after block T | Team |
 | 4 Dec 2026 | Partner map built at confidence 0.25 (`scripts/build_partner_map.py --conf 0.25`), not the Ultralytics validation default of 0.001, so only confident detections define the class pairs | Parent |
 
 ## Open questions for the team (not blocking now)
@@ -80,6 +86,8 @@ Last update: 4 December 2026.
 
 ## Problems
 
+- One full evaluation of a model takes about 4 minutes, not the planned 2 (measured on 10 Dec 2026 while block T shared the GPU). Block A needs about 250 evaluations, so about 16 GPU-hours of evaluation instead of 10.
+- The M05 child session ended before writing its report. The parent wrote it from its own check.
 - The official ATiGB site has a broken certificate chain, so its page could not be read automatically. The dates were confirmed on the official EasyChair call instead. The page limit comes from the team's own notes and must be re-checked before writing.
 
 ## Results
@@ -103,3 +111,22 @@ Every number here comes from a logged run (`run_log.json`, `metrics.json` under 
 In plain words: training is about twice as fast as planned, so the core experiments need about 11 days of GPU, not 20. 100 epochs stay, because 50 epochs lose 1.2 points.
 
 **Partner map** (`release/partner_map.json`): aeroplane–bird, bicycle–motorbike, boat–train, bottle–diningtable, bus–car, cat–dog, chair–sofa, cow–horse, person–sheep, pottedplant–tvmonitor. At confidence 0.25 the clean model made 133 class confusions on the validation split (against 3,158 correct matches). Cat–dog (19) and chair–sofa (14) are the strongest pairs.
+
+**Block T so far** (validation split, last epoch, mean over the seeds finished on 9 Dec 2026, 22:13 UTC, from `runs/T/*/metrics.json` under the data root). These are validation scores from the training logs, not final test scores.
+
+| Model | Training data | 5% bad | 10% bad | 20% bad | Seeds |
+|---|---|---|---|---|---|
+| YOLOv8n | class-confusion labels | 0.599 | 0.590 | 0.576 | 3, 5, 3 |
+| YOLOv8n | uniform labels | 0.597 | 0.591 | 0.579 | 3 |
+| YOLOv8n | retraining (bad images removed) | 0.605 | 0.600 | running | 3, 5 |
+| YOLO11n | class-confusion labels | 0.610 | 0.603 | 0.586 | 3, 5, 3 |
+| YOLO11n | uniform labels | 0.612 | 0.607 | 0.596 | 3 |
+| YOLO11n | retraining (bad images removed) | 0.618 | 0.611 | waiting | 3, 5 |
+
+Clean YOLOv8n (seed 0 only): 0.608. The other clean models are still waiting. Seed spread (standard deviation): 0.0003 to 0.0044.
+
+In plain words:
+- More wrong labels cost more accuracy. For YOLOv8n, against the clean model: about 1 point at 5% and about 3 points at 20%.
+- Retraining without the bad images gains back about 1 point at 10% (YOLOv8n 0.590 to 0.600, YOLO11n 0.603 to 0.611).
+- YOLO11n is 1 to 2 points better than YOLOv8n in every setting.
+- For YOLO11n, class-confusion labels hurt more than uniform labels. For YOLOv8n the two are about equal.

@@ -37,8 +37,9 @@ Each module is built by a child session. Each module has acceptance tests: exact
 | M06b | Merging methods | Fold (AR, calibration, naive), NM-SiLU, NM-vanilla, group-size designs G1 and G2, projection report for H3.3 | `src/nmu/compress/` (methods part), `scripts/projection_report.py` | M06a | Duplicates merge exactly. `p = 0` is the identity. Fold-AR is data-free and fixes variance. The SiLU coefficient matches Monte Carlo. Designs give the right cluster sizes. | Opus, max |
 | M07 | Unlearning methods | FT, NegGrad+, SCRUB and SSD for YOLOv8 and YOLO11, timing, tuning grid | `src/nmu/unlearn/`, `scripts/unlearn.py` | M03, M04, M05 | On a tiny case, each method lowers the bad-class score on forget boxes. Losses stay finite. SSD changes only the dampened weights. Time is logged. | Opus, xhigh |
 | M08 | Run queue and reboot recovery | Job registry from YAML, queue state file, restart after reboot, waiting for the data disk, block T definition | `src/nmu/queue/`, `configs/experiments/T.yaml`, `scripts/run_queue.sh`, `results/STATE.md`, systemd user unit | M04 | Dummy jobs: a killed queue resumes the unfinished job and skips finished ones. The queue waits for a missing data root. The state file stays correct. Block T has 68 jobs. | Sonnet, high |
-| M08b | Experiment pipelines | Job generators and pipeline scripts for blocks A, B, C, D and L: unlearning tuning and runs, compression sweeps, the mild and strong ratio rule, the order pipelines, relapse sweeps, latency | `src/nmu/pipelines/`, `configs/experiments/{A,B,C,D,L}.yaml`, `scripts/pipeline_*.py` | M05, M06b, M07, M08 | Each block builds the right number of jobs. Each pipeline runs end to end on a smoke model. The ratio rule picks the right ratios on hand-made numbers. | Opus, high |
-| M09 | Analysis and statistics | Tidy result tables, paired statistics, intervals, TOST, Holm, trends, relapse and mechanism measures | `src/nmu/analysis/`, `results/*.csv` | M08b | Synthetic data with known answers gives the right numbers. | Opus, high |
+| M08b-1 | Block A pipeline | Job generator for block A: 16 tuning jobs, 160 unlearning runs, the FT budget ablation, and the evaluation of every block T model. Registered in the M08 queue, idempotent jobs, no data path in any command. | `src/nmu/pipelines/`, `configs/experiments/A.yaml` | M05, M07, M08 | Block A builds the right number of jobs with the right dependencies. A dry run adds nothing. Each job type runs end to end on a smoke model. | Opus, high |
+| M08b-2 | Pipelines for blocks B, C, D and L | Job generators and pipeline scripts: compression sweeps, the mild and strong ratio rule, the order pipelines, relapse sweeps, latency | `src/nmu/pipelines/`, `configs/experiments/{B,C,D,L}.yaml`, `scripts/pipeline_*.py` | M06b, M08b-1 | Each block builds the right number of jobs. Each pipeline runs end to end on a smoke model. The ratio rule picks the right ratios on hand-made numbers. | Opus, high |
+| M09 | Analysis and statistics | Tidy result tables, paired statistics, intervals, TOST, Holm, trends, relapse and mechanism measures | `src/nmu/analysis/`, `results/*.csv` | M08b-2 | Synthetic data with known answers gives the right numbers. | Opus, high |
 | M10 | R figures | All paper figures from the CSV files | `figures/*.R`, PDF figures | M09 | Each script runs and writes its figure. Okabe-Ito colours, Liberation Serif, legend below the x axis. | Sonnet, medium |
 | M11 | Paper | LaTeX manuscript for ATiGB 2027: IEEEtran conference class, A4, at most 6 pages with references, build script | `paper/` | M09, M10 | PDF builds and has at most 6 pages. No semicolons. Sentence-length report under the limits. All acronyms defined. | Opus, high (claims check at xhigh) |
 
@@ -60,7 +61,7 @@ Every child prompt repeats the parts it needs. A child may add functions, but ne
 | `src/nmu/compress/` | Merging, pruning, quantization | M06a, M06b |
 | `src/nmu/unlearn/` | Unlearning methods | M07 |
 | `src/nmu/queue/`, `scripts/run_queue.sh` | Run queue | M08 |
-| `src/nmu/pipelines/` | Experiment blocks A to D and L | M08b |
+| `src/nmu/pipelines/` | Experiment blocks A to D and L | M08b-1, M08b-2 |
 | `src/nmu/analysis/` | Statistics | M09 |
 | `scripts/` | One thin command-line script per task | all |
 | `configs/recipe.yaml`, `configs/experiments/*.yaml` | Training recipe, experiment blocks | M04, M08 |
@@ -113,7 +114,7 @@ Every child prompt repeats the parts it needs. A child may add functions, but ne
 
 **Model choice rule.** If a cheaper child fails the same module twice, the next attempt moves up one level (Haiku to Sonnet, Sonnet to Opus).
 
-**Build order.** M01, M02, M03, M04, M08, then the first experiments (E0 to E3) start on the GPU. While block T trains, M05, M07, M06a, M06b and M08b are built. Then M09, M10 and M11. Children that test on the GPU during training must use tiny models and small batches.
+**Build order.** M01, M02, M03, M04, M08, then the first experiments (E0 to E3) start on the GPU. While block T trains, M05, M07 and M08b-1 are built, so block A can follow block T on the GPU without a gap. Then M06a, M06b and M08b-2 while block A runs. Then M09, M10 and M11. (M08b was split into M08b-1 and M08b-2 on 10 December 2026, team decision.) Children that test on the GPU during training must use tiny models and small batches.
 
 ## 4. How each module is checked (Phase 3)
 
@@ -132,9 +133,9 @@ Every child prompt repeats the parts it needs. A child may add functions, but ne
 | E1 | Clean YOLOv8n, seed 0, once with 100 epochs (`T-yolov8n-clean_s0-e100`, reused by block T) and once with 50 epochs (`T-yolov8n-clean_s0-e50`) | E0 | 2.8 (measured) | Done 4 Dec 2026. Epoch rule: keep 100. Partner map built at confidence 0.25. |
 | E2 | Generate all bad labels (CPU only) | E1, M03 | 0 | Done 4 Dec 2026 (all 20 study sets, 10 controls). |
 | E3 | Block T: all 68 trainings, headline setting first. Added to the queue only after the class-confusion views exist. | E2, M08 | about 119 (measured speed) | All original, retraining and clean models trained and logged. |
-| E4 | Block A: unlearning tuning (seed 0, 10%), then all 160 unlearning runs | E3 (partly), M08b | 56 (+10 evaluation) | All unlearned models evaluated. |
-| E5 | Block B: compression sweeps and ablations, then the mild and strong ratio choice on validation | E3, M08b | 25 | Ratio choice logged. Compression results logged. |
-| E6 | Block C: order pipelines | E4, E5, M08b | 51 | All pipelines logged. |
+| E4 | Block A: unlearning tuning (seed 0, 10%), then all 160 unlearning runs | E3 (partly), M08b-1 | 56 (+10 evaluation) | All unlearned models evaluated. |
+| E5 | Block B: compression sweeps and ablations, then the mild and strong ratio choice on validation | E3, M08b-2 | 25 | Ratio choice logged. Compression results logged. |
+| E6 | Block C: order pipelines | E4, E5, M08b-2 | 51 | All pipelines logged. |
 | E7 | Block D: relapse sweeps and the mechanism measures | E6 | 23 | Relapse results logged. |
 | E8 | Block L: efficiency and latency | E5 | 2 | Table of parameters, FLOPs, size and latency. |
 | E9 | Optional blocks O1 to O8, by priority: O1, O3, O2, O8, O4, O6, O7, O5 | team decision | up to about 410 | As each block |
