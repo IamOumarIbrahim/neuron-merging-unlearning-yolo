@@ -8,8 +8,7 @@ Last update: 10 December 2026.
 
 - **Phase:** 3 (build) and 4 (experiments) in parallel.
 - **Running:** block T (E3) in the run queue, as a systemd user service. On 9 Dec 2026, 22:13 UTC: 56 of 68 trainings done, 1 running, 11 waiting, 0 failed, about 22 GPU-hours left. Expected end: about 20:30 UTC on 10 Dec 2026. Check with `pixi run python scripts/jobqueue.py status` or `results/STATE.md`.
-- **Next module:** M07 (unlearning methods). Its child prompt is `docs/modules/M07_prompt.md`. Then M08b-1 (block A jobs), so block A can start when block T ends.
-- **Waiting for:** the team to run the M07 child session.
+- **Building:** M08b-1 (block A jobs), prompt `docs/modules/M08b-1_prompt.md`. The parent starts each child session itself, checks it and pushes it (team decision, 10 Dec 2026). When M08b-1 passes, block A goes into the queue behind block T.
 
 ## Done
 
@@ -27,6 +26,7 @@ Last update: 10 December 2026.
 | 4 Dec 2026 | M08 run queue: first check failed (`scripts/queue.py` hid Python's `queue` module, so every training script failed to start; the parent's prompt chose that name). Fixed by M08 fix 1 (renamed to `scripts/jobqueue.py`, `results/STATE.md` ignored, new test that every script starts). Re-checked by the parent, pushed. | `main` at `a417b7f` |
 | 4 Dec 2026 | E0 speed test, E1 first clean model and epoch rule, partner map, E2 all bad-label sets (see Results) | `results/throughput.csv`, `release/` |
 | 10 Dec 2026 | M05 evaluation and metrics: the child ended before its closing step (no report). Checked by the parent (all acceptance tests re-run and passed, diff read), report written by the parent, pushed. | `main` at `80dfccd` |
+| 10 Dec 2026 | M07 unlearning methods (FT, NegGrad+, SCRUB, SSD, tuning, scripts): checked by the parent (all acceptance tests and the M05 slow tests re-run and passed, diff read), pushed | `main` at `ee74b7d` |
 | 10 Dec 2026 | Plan update: M08b split into M08b-1 (block A jobs) and M08b-2 (blocks B, C, D, L), so block A can follow block T on the GPU | `docs/PLAN.md` |
 
 ## Next
@@ -45,8 +45,9 @@ Last update: 10 December 2026.
 | M04 | done | passed, 4 Dec 2026 | yes |
 | M08 | done (with fix 1) | passed, 4 Dec 2026 | yes |
 | M05 | done (report by the parent) | passed, 10 Dec 2026 | yes |
-| M07 | prompt ready | | |
-| M06a, M06b, M08b-1, M08b-2, M09, M10 | not started (prompts drafted, M08b-1 and M08b-2 to be cut from the M08b draft) | | |
+| M07 | done | passed, 10 Dec 2026 | yes |
+| M08b-1 | building | | |
+| M06a, M06b, M08b-2, M09, M10 | not started (prompts drafted, M08b-2 to be cut from the M08b draft) | | |
 | M11 | not started (prompt not drafted) | | |
 
 ## Experiment status
@@ -76,6 +77,7 @@ Last update: 10 December 2026.
 | 4 Dec 2026 | Epoch rule applied: keep 100 epochs (gap of 1.2 points on validation, above the 0.5 limit) | Rule in spec 9.1 |
 | 4 Dec 2026 | Partner map kept at confidence 0.25 after a check at 0.001 (same problem, and it loses the natural aeroplane–bird pair). Six pairs are natural confusions, four are forced by the matching. Results will be split by natural and forced pairs. | Parent |
 | 4 Dec 2026 | Block T may run as a systemd user service, about 5 days | Team |
+| 10 Dec 2026 | The parent starts the child sessions itself, queues GPU blocks without asking first, and may download what the project needs. The team adds the author list by hand. | Team |
 | 10 Dec 2026 | Split M08b into M08b-1 (block A) and M08b-2 (blocks B, C, D, L), to keep the GPU busy after block T | Team |
 | 4 Dec 2026 | Partner map built at confidence 0.25 (`scripts/build_partner_map.py --conf 0.25`), not the Ultralytics validation default of 0.001, so only confident detections define the class pairs | Parent |
 
@@ -87,6 +89,7 @@ Last update: 10 December 2026.
 ## Problems
 
 - One full evaluation of a model takes about 4 minutes, not the planned 2 (measured on 10 Dec 2026 while block T shared the GPU). Block A needs about 250 evaluations, so about 16 GPU-hours of evaluation instead of 10.
+- SSD at its strongest grid setting removed most of the accuracy in a quick M07 check on one real model (300 general images, not 2,000). The tuning rule rejects settings that lose more than 1 point. Check the SSD tuning rows before the block A runs.
 - The M05 child session ended before writing its report. The parent wrote it from its own check.
 - The official ATiGB site has a broken certificate chain, so its page could not be read automatically. The dates were confirmed on the official EasyChair call instead. The page limit comes from the team's own notes and must be re-checked before writing.
 
