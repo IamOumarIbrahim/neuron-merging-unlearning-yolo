@@ -8,7 +8,8 @@ Last update: 10 December 2026.
 
 - **Phase:** 3 (build) and 4 (experiments) in parallel.
 - **Running:** block T (E3) in the run queue, as a systemd user service. On 9 Dec 2026, 22:13 UTC: 56 of 68 trainings done, 1 running, 11 waiting, 0 failed, about 22 GPU-hours left. Expected end: about 20:30 UTC on 10 Dec 2026. Check with `pixi run python scripts/jobqueue.py status` or `results/STATE.md`.
-- **Building:** M08b-1 (block A jobs), prompt `docs/modules/M08b-1_prompt.md`. The parent starts each child session itself, checks it and pushes it (team decision, 10 Dec 2026). When M08b-1 passes, block A goes into the queue behind block T.
+- **Queued:** block A (E4), 286 jobs, about 77 GPU-hours (estimate), added on 9 Dec 2026, 23:56 UTC behind block T. It starts by itself when block T ends: first the evaluations of the trained models and the tuning, then the 160 unlearning runs, then the FT budget ablation.
+- **Building next:** M06a (compression machinery). The parent starts each child session itself, checks it and pushes it (team decision, 10 Dec 2026).
 
 ## Done
 
@@ -27,6 +28,7 @@ Last update: 10 December 2026.
 | 4 Dec 2026 | E0 speed test, E1 first clean model and epoch rule, partner map, E2 all bad-label sets (see Results) | `results/throughput.csv`, `release/` |
 | 10 Dec 2026 | M05 evaluation and metrics: the child ended before its closing step (no report). Checked by the parent (all acceptance tests re-run and passed, diff read), report written by the parent, pushed. | `main` at `80dfccd` |
 | 10 Dec 2026 | M07 unlearning methods (FT, NegGrad+, SCRUB, SSD, tuning, scripts): checked by the parent (all acceptance tests and the M05 slow tests re-run and passed, diff read), pushed | `main` at `ee74b7d` |
+| 10 Dec 2026 | M08b-1 block A jobs (286 jobs, `scripts/pipeline_eval.py`, `jobqueue.py add --dry-run`): checked by the parent (all acceptance tests re-run and passed, generator read), pushed. Block A added to the queue. | `main` at `e46a36c` |
 | 10 Dec 2026 | Plan update: M08b split into M08b-1 (block A jobs) and M08b-2 (blocks B, C, D, L), so block A can follow block T on the GPU | `docs/PLAN.md` |
 
 ## Next
@@ -46,7 +48,7 @@ Last update: 10 December 2026.
 | M08 | done (with fix 1) | passed, 4 Dec 2026 | yes |
 | M05 | done (report by the parent) | passed, 10 Dec 2026 | yes |
 | M07 | done | passed, 10 Dec 2026 | yes |
-| M08b-1 | building | | |
+| M08b-1 | done | passed, 10 Dec 2026 | yes |
 | M06a, M06b, M08b-2, M09, M10 | not started (prompts drafted, M08b-2 to be cut from the M08b draft) | | |
 | M11 | not started (prompt not drafted) | | |
 
@@ -58,7 +60,8 @@ Last update: 10 December 2026.
 | E1 first clean model | done | 2.8 | Epoch rule: keep 100 epochs. Partner map built. |
 | E2 bad-label sets | done | 0 | 20 study sets and 10 control sets, all views built |
 | E3 block T | running | 108.8 so far (wall time of the 58 finished runs in `runs/T`, the two E1 runs included). GPU energy 11.45 kWh. | 56 of 68 done on 9 Dec 2026, 22:13 UTC. 0 failed. |
-| E4 to E9 | not started | 0 | |
+| E4 block A | queued behind block T | 0 | 286 jobs, about 77 GPU-hours (estimate). Tuning writes `configs/unlearn/*.yaml`, which the parent commits after tuning. |
+| E5 to E9 | not started | 0 | |
 
 ## Decisions log
 
