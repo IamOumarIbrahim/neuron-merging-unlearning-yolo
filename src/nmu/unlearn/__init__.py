@@ -16,7 +16,8 @@ their bad labels, never the true labels.
 
 Modules: ``losses`` (detection loss with the anchor assignment), ``loaders``
 (retain and forget loaders), ``common`` (the shared optimiser loop), one module
-per method, ``tune`` (the tuning protocol).
+per method, ``tune`` (the tuning protocol), ``jobs`` (one run of
+``scripts/unlearn.py``: settings, model files, the run folder).
 """
 
 from __future__ import annotations
@@ -70,10 +71,11 @@ def resolve_hparams(method: str, hparams: dict) -> dict:
     unknown = sorted(set(hparams) - allowed)
     if unknown:
         raise ValueError(f"{method} has no setting {unknown}. Settings: {sorted(allowed)}.")
-    out = {**mod.DEFAULTS, **hparams}
-    missing = [k for k in mod.REQUIRED if k not in out]
+    missing = [k for k in mod.REQUIRED if k not in hparams]
     if missing:
         raise ValueError(f"{method} needs the settings {missing}.")
+    out = {k: hparams[k] for k in mod.REQUIRED}  # grid settings first, then the fixed ones
+    out.update({k: hparams.get(k, v) for k, v in mod.DEFAULTS.items()})
     return out
 
 

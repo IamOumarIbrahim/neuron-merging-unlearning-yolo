@@ -146,3 +146,11 @@ def test_ssd_deterministic(original, data):
     sa, sb = a.state_dict(), b.state_dict()
     assert all(torch.equal(sa[k], sb[k]) for k in sa)
     assert info_a["n_dampened"] == info_b["n_dampened"]
+
+
+def test_half_input_gives_fp32(data):
+    """The study's original models are saved in FP16. They are edited and returned in FP32."""
+    half = run.as_module(case.original_model()).half()
+    model, _ = unlearn(half, "ssd", None, dict(GRIDS["ssd"][0]), 0, data=data, **case.KW)
+    assert all(t.dtype == torch.float32 for t in model.state_dict().values() if t.is_floating_point())
+    assert next(half.parameters()).dtype == torch.float16  # the input is not changed
