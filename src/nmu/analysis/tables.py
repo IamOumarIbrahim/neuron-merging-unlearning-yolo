@@ -204,9 +204,12 @@ class Ctx:
             order = self._orders.get(("blp", key))
             order, num, den = S.blp_counts(folder / "boxes.npz", order)
             self._orders[("blp", key)] = order
-            idx = self._index("blp", key, len(order))
-            weights = np.stack([np.bincount(r, minlength=len(order)) for r in idx])
-            out = 100.0 * S.share_pool(num, den, weights)
+            if self._orders.get("weights_key") != key:  # keep one seed's weights only
+                idx = self._index("blp", key, len(order))
+                self._orders["weights"] = np.stack([np.bincount(r, minlength=len(order))
+                                                    for r in idx])  # fmt: skip
+                self._orders["weights_key"] = key
+            out = 100.0 * S.share_pool(num, den, self._orders["weights"])
         elif kind == "map":
             stats = folder / "test_stats.npz"
             order = self._orders.get(("map", key))
