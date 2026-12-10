@@ -9,7 +9,7 @@ Last update: 10 December 2026.
 - **Phase:** 3 (build) and 4 (experiments) in parallel.
 - **Running:** block T (E3) in the run queue, as a systemd user service. On 9 Dec 2026, 22:13 UTC: 56 of 68 trainings done, 1 running, 11 waiting, 0 failed, about 22 GPU-hours left. Expected end: about 20:30 UTC on 10 Dec 2026. Check with `pixi run python scripts/jobqueue.py status` or `results/STATE.md`.
 - **Queued:** block A (E4), 286 jobs, about 77 GPU-hours (estimate), added on 9 Dec 2026, 23:56 UTC behind block T. It starts by itself when block T ends: first the evaluations of the trained models and the tuning, then the 160 unlearning runs, then the FT budget ablation.
-- **Building next:** M06b (merging methods). The parent starts each child session itself, checks it and pushes it (team decision, 10 Dec 2026).
+- **Building next:** M06b fix 1 (NM-SiLU with an intercept, if the team agrees), then M08b-2 (blocks B, C, D, L). The parent starts each child session itself, checks it and pushes it (team decision, 10 Dec 2026).
 
 ## Done
 
@@ -30,6 +30,7 @@ Last update: 10 December 2026.
 | 10 Dec 2026 | M07 unlearning methods (FT, NegGrad+, SCRUB, SSD, tuning, scripts): checked by the parent (all acceptance tests and the M05 slow tests re-run and passed, diff read), pushed | `main` at `ee74b7d` |
 | 10 Dec 2026 | M08b-1 block A jobs (286 jobs, `scripts/pipeline_eval.py`, `jobqueue.py add --dry-run`): checked by the parent (all acceptance tests re-run and passed, generator read), pushed. Block A added to the queue. | `main` at `e46a36c` |
 | 10 Dec 2026 | M06a compression machinery (split-free C2f and C3k2, coupled channel groups, merge-plan engine, BN-scale pruning, INT8 and INT4, BatchNorm recalibration, save and load, recovery): checked by the parent (all acceptance tests re-run and passed). Extra parent check: a pruned model equals the original with the removed channels zeroed, to 1e-12, for both models. Pushed. | `main` at `38203d3` |
+| 10 Dec 2026 | M06b merging methods (Fold with AR, calib and none repairs, NM-SiLU, NM-vanilla, G1 and G2 group-size designs, projection report): checked by the parent (all acceptance tests re-run and passed). Extra parent checks: Fold-none equals the full-size model with every cluster member set to the cluster mean (to 3e-5 on outputs of about 650, float32 rounding), and the NM-SiLU coefficient matches Monte Carlo to 1e-4. Pushed. | `main` at `5f75f19` |
 | 10 Dec 2026 | Plan update: M08b split into M08b-1 (block A jobs) and M08b-2 (blocks B, C, D, L), so block A can follow block T on the GPU | `docs/PLAN.md` |
 
 ## Next
@@ -51,7 +52,7 @@ Last update: 10 December 2026.
 | M07 | done | passed, 10 Dec 2026 | yes |
 | M08b-1 | done | passed, 10 Dec 2026 | yes |
 | M06a | done | passed, 10 Dec 2026 | yes |
-| M06b | building | | |
+| M06b | done (NM-SiLU fix pending a team decision) | passed, 10 Dec 2026 | yes |
 | M08b-2, M09, M10 | not started (prompts drafted, M08b-2 to be cut from the M08b draft) | | |
 | M11 | not started (prompt not drafted) | | |
 
@@ -95,6 +96,14 @@ Last update: 10 December 2026.
 ## Problems
 
 - One full evaluation of a model takes about 4 minutes, not the planned 2 (measured on 10 Dec 2026 while block T shared the GPU). Block A needs about 250 evaluations, so about 16 GPU-hours of evaluation instead of 10.
+- NM-SiLU as specified (coefficient fit without an intercept) is worse than NM-vanilla. Parent check on the block T models (class-confusion 10%, seed 0), test mAP50-95 on the 32-image smoke view, no recovery fine-tune:
+
+  | Model | Original | Head p = 0.3: NM-vanilla | NM-SiLU | Fold-AR | Fold-none | All p = 0.1: NM (both) | Fold-AR | Fold-none |
+  |---|---:|---:|---:|---:|---:|---:|---:|---:|
+  | YOLOv8n | 0.558 | 0.394 | 0.336 | 0.494 | 0.498 | 0.000 | 0.228 | 0.185 |
+  | YOLO11n | 0.475 | 0.295 | 0.257 | 0.405 | 0.390 | 0.000 | 0.215 | 0.128 |
+
+  Proposed fix, waiting for the team: fit with an intercept, and move the constant into the next layer.
 - BN-scale pruning without a recovery fine-tune collapses the smoke models (mAP50-95 near 0 already at p = 0.05). The engine is exact, so this is the method: the models are not trained for sparsity. Expect this baseline to depend on the recovery fine-tune.
 - SSD at its strongest grid setting removed most of the accuracy in a quick M07 check on one real model (300 general images, not 2,000). The tuning rule rejects settings that lose more than 1 point. Check the SSD tuning rows before the block A runs.
 - The M05 child session ended before writing its report. The parent wrote it from its own check.
