@@ -1,0 +1,4 @@
+model,flip_type,rate,method,variant,p,ratio_label,metric,mean,ci_low,ci_high,n
+yolov8n,confusion,10,ft,fold-ar,0.5,strong,relapse,2.345,0.5,4.19,5
+yolov8n,confusion,10,ft,fold-ar,0.3,mild,relapse,1.0,0.1,1.9,5
+yolov8n,uniform,10,scrub,fold-ar,0.5,strong,relapse,9.9,9,10,3

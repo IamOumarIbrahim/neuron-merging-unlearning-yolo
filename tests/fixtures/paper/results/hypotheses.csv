@@ -1,0 +1,7 @@
+hypothesis,level,family,model,method,setting,metric,estimate,ci_low,ci_high,hb_low,hb_high,n_pairs,n_planned,test,statistic,p_value,p_holm,margin,margin_rule,extra,decision,note
+H1.1,hypothesis,RQ1,yolo11n,ft,"rule: any per model, then all models",test_map_pts,,,,,,5,5,TOST ±1,,,0.0004,1,fixed,,supported,
+H1.1,component,RQ1,yolov8n,ft,"headline, A sel vs retraining",test_map_pts,-0.32,-0.81,0.17,,,5,5,TOST ±1,1.2,0.0123,0.0369,1,fixed,,supported,
+H1.3,component,RQ1,yolov8n,,"p=0.2, no fine-tune, fold-ar vs bn_prune-calib",test_map_pts,12.34,10.1,14.6,,,3,3,one-sided t,4.2,0.02,0.04,1,fixed,,supported,
+H1.3,component,RQ1,yolov8n,,"strong, recovery fine-tune, fold-ar vs bn_prune-calib",test_map_pts,,,,,,0,3,TOST ±1,,,,1,fixed,,inconclusive,
+H3.3,hypothesis,trend,yolov8n,,rule: all components (per model),"spearman(relapse, share)",,,,,,0,5,seed-level bootstrap interval,,,,,,,inconclusive,
+H3.3,component,trend,yolov8n,,"removed-update share vs relapse, fold-ar, all p","spearman(relapse, share)",0.4123,0.1,0.7,,,5,5,seed-level bootstrap interval,,,,,,,supported,

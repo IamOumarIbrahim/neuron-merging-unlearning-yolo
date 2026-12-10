@@ -1,0 +1,3 @@
+\newcommand{\nmuMissing}[1]{\textbf{[?]}}
+\newcommand{\nmuTodo}[2][2\baselineskip]{\fbox{\parbox[c][#1][c]{0.9\linewidth}{[TODO] #2}}}
+\newcommand{\nmuGraphic}[3]{\IfFileExists{../figures/#1.pdf}{\includegraphics[width=#2]{../figures/#1.pdf}}{\fbox{\parbox[c][#3][c]{#2}{figure pending: \detokenize{#1}}}}}

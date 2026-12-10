@@ -1,0 +1,21 @@
+% Placeholder abstract for the checks.
+\begin{abstract}
+Object detectors are often trained on images with wrong class labels.
+They also often need to be made smaller before they are used.
+Full retraining fixes the labels, but it is slow and costs energy.
+We ask whether a trained YOLO detector can be fixed and shrunk without retraining.
+We change the class of selected boxes in PASCAL VOC at fixed rates.
+We then train two small YOLO detectors on these labels.
+Four cheap unlearning methods are compared with retraining on the same models.
+The main measure is the bad-label preference (BLP) on the changed boxes.
+We also shrink each network by merging similar channels.
+Merging is compared with channel pruning and with weight quantization.
+The two steps then run in both orders.
+We test whether merging brings back the effect of the wrong labels.
+This effect would undo the work of unlearning.
+A low BLP after merging would show that the two steps can be combined.
+We release the code, the label changes and the image lists.
+New methods can then be tested on the same benchmark.
+This short text only fills the abstract while the results are missing.
+It keeps the length of the final abstract for the page count.
+\end{abstract}

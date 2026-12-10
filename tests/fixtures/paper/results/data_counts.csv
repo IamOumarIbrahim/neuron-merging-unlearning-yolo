@@ -1,0 +1,4 @@
+split,images,boxes,difficult_boxes
+train,14896,36033,6450
+val,1655,4025,715
+test,4952,12032,2944

@@ -1,0 +1,5 @@
+id,block,kind,model,role,wall_s,energy_kwh
+T-yolov8n-retain_r10_s0-e100,T,T,yolov8n,retrain,6300,0.19
+T-yolov8n-retain_r10_s1-e100,T,T,yolov8n,retrain,6500,0.21
+T-yolov8n-clean_s0-e50,T,T,yolov8n,clean,3600,0.1
+T-yolov8n-confusion_r10_s0-e100,T,T,yolov8n,original,6600,0.2
