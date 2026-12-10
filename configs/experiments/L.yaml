@@ -1,0 +1,28 @@
+# Block L: efficiency (spec Section 11). One job per distinct architecture: each model x
+# each width setting, plus the unmerged models. All methods give the same widths at the
+# same p, so Fold-AR on the seed 0 class-confusion 10% original stands for all of them.
+# Read by src/nmu/pipelines/bcdl.py. Check, then add to the queue with:
+#   pixi run python scripts/jobqueue.py add configs/experiments/L.yaml --dry-run
+#   pixi run python scripts/jobqueue.py add configs/experiments/L.yaml
+block: L
+train_epochs: 100
+models: [yolov8n, yolo11n]
+flip: confusion_r10_s0
+variant: fold-ar
+ratios: [0.1, 0.2, 0.3, 0.5, 0.7]
+designs:                 # at the strong ratio
+  G1: [2, 5, 10, 20, 50]
+  G2: [2, 5, 10, 20, 50]
+regions: [backbone, neck, head]
+quant: [int8, int4]      # simulated: parameters, FLOPs and size only, no latency
+
+# Latency: if another process uses the GPU, wait and retry, then fail.
+busy_retries: 10
+busy_wait_s: 60
+
+priority:
+  main: 14
+
+est_hours:
+  latency: 0.03          # ONNX export, 350 GPU runs, 350 CPU runs, parameters and FLOPs
+  efficiency: 0.01

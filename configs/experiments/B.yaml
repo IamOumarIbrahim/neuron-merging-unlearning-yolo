@@ -1,0 +1,69 @@
+# Block B: RQ1 compression (spec Sections 10.2 and 13). Ratio rule, ratio sweeps of the
+# original models, the retraining references, ablations and recovery fine-tunes.
+# Read by src/nmu/pipelines/bcdl.py. Check, then add to the queue with:
+#   pixi run python scripts/jobqueue.py add configs/experiments/B.yaml --dry-run
+#   pixi run python scripts/jobqueue.py add configs/experiments/B.yaml
+# Every command names models by ID and holds no path. Mild and strong are read at run
+# time from configs/experiments/ratios.yaml, which the ratio-rule jobs write.
+block: B
+train_epochs: 100
+models: [yolov8n, yolo11n]
+ratios: [0.1, 0.2, 0.3, 0.5, 0.7]
+
+# Ratio rule (spec 9.7): R->M with recovery on the retain view, seed 0, class-confusion
+# 10%. Mild = largest p with a validation mAP50-95 drop of at most mild_drop points from
+# the retraining model, strong = the same with strong_drop. None qualifies: 0.1.
+ratio_rule:
+  flip: confusion_r10_s0
+  variant: fold-ar
+  mild_drop: 1.0
+  strong_drop: 5.0
+
+# Sweeps: the 12 original models at 10%, every variant at every ratio (quantization has
+# no ratio), no fine-tune. NM-SiLU and BN-scale pruning use the calibration repair (Fold-AR
+# exists only for fold). Originals of cref_flip_types also get the compressed retraining
+# model as an agreement reference at mild and strong (shared with block D), so the
+# retraining models of those flips are swept too (group "ref").
+sweep:
+  flip_types: [confusion, uniform]
+  rate: 10
+  seeds: [0, 1, 2]
+  variants: [fold-ar, fold-calib, nm_silu-calib, bn_prune-calib, int8, int4]
+  cref_flip_types: [confusion]
+
+# Ablations (spec 13) at class-confusion 10%: data-free versus calibration (fold-none),
+# the SiLU fix (nm_vanilla, nm_silu_noshift), group-size designs and regions (Fold-AR at
+# the strong ratio).
+ablation:
+  flip_type: confusion
+  rate: 10
+  seeds: [0, 1, 2]
+  variants: [fold-none, nm_vanilla-calib, nm_silu_noshift-calib]
+  designs:
+    G1: [2, 5, 10, 20, 50]
+    G2: [2, 5, 10, 20, 50]
+  regions: [backbone, neck, head]
+
+# Recovery fine-tune at mild and strong on the model's own training view (bad labels
+# included): the owner in RQ1 does not know about the bad data. 72 runs.
+recovery:
+  variants: [fold-ar, nm_silu-calib, bn_prune-calib]
+  ratios: [mild, strong]
+
+# Priority: lower runs first. Block A uses 6 to 9. The ratio rule runs first.
+priority:
+  ratio_rule: 10
+  main: 11
+
+# Estimated GPU-hours per unit of work (spec Section 14 and measurements next to the
+# block A queue). A job's estimate is the sum over its points.
+est_hours:
+  ratio_rule: 1.0        # 5 x (compress, recovery 0.17 h, validation), plus the retraining model
+  compress: 0.01         # plan methods on the CPU (Fold about 10 to 30 s)
+  quant: 0.003
+  calib: 0.005           # BatchNorm recalibration on 512 retain images
+  recover: 0.17          # 5-epoch recovery fine-tune
+  eval_full: 0.07        # test (two passes), forget, control, agreement: about 4 min
+  eval_agree: 0.01       # the extra agreement pass with the compressed retraining model
+  eval_forget: 0.015     # forget part only: 50 s measured next to block A
+  eval_test_forget: 0.06

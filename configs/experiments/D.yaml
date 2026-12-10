@@ -1,0 +1,59 @@
+# Block D: RQ3 relapse (spec Sections 9.8 and 13). Sweeps, designs and regions, rates
+# and the projection report on the 6 models of every unit.
+# Read by src/nmu/pipelines/bcdl.py. Check, then add to the queue with:
+#   pixi run python scripts/jobqueue.py add configs/experiments/D.yaml --dry-run
+#   pixi run python scripts/jobqueue.py add configs/experiments/D.yaml
+# The 6 models of a unit: the 4 unlearned models of block A, the retraining model and
+# the original model. Mild and strong are read at run time from ratios.yaml.
+block: D
+train_epochs: 100
+models: [yolov8n, yolo11n]
+ratios: [0.1, 0.2, 0.3, 0.5, 0.7]
+methods: [ft, neggrad_plus, scrub, ssd]
+
+# The 10 units of block C.
+units:
+  flip_type: confusion
+  rate: 10
+  seeds: [0, 1, 2, 3, 4]
+
+# The original models of these seeds are block B's: their sweep and design jobs are the
+# same jobs as in block B (full evaluation at every point). Keep equal to B.yaml.
+shared_with_B:
+  seeds: [0, 1, 2]
+
+# No recovery. Points at mild and strong: full evaluation with two references (the
+# compressed retraining model of the same setting and the plain retraining model).
+# Other points: forget part only. Keep equal to the sweep variants of B.yaml.
+variants: [fold-ar, fold-calib, nm_silu-calib, bn_prune-calib, int8, int4]
+
+# Fold-AR at the strong ratio. Forget part only, plus test for the retraining model.
+designs:
+  G1: [2, 5, 10, 20, 50]
+  G2: [2, 5, 10, 20, 50]
+regions: [backbone, neck, head]
+
+# Rates 5% and 20%: Fold-AR at mild and strong, full evaluation.
+rates:
+  flip_type: confusion
+  rates: [5, 20]
+  seeds: [0, 1, 2]
+  variant: fold-ar
+
+# One CPU job per unit: projection_report(original, unlearned, p, seed, repair).
+projection:
+  repair: ar
+
+priority:
+  main: 13
+
+est_hours:
+  compress: 0.01
+  quant: 0.003
+  calib: 0.005
+  recover: 0.17
+  eval_full: 0.07
+  eval_agree: 0.01
+  eval_forget: 0.015
+  eval_test_forget: 0.06
+  projection: 0.3        # 40 Fold clusterings on the CPU per unit

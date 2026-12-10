@@ -1,0 +1,39 @@
+# Block C: RQ2 order (spec Section 9.7). Per unit: R->M, U->M, M->U and O->M.
+# Read by src/nmu/pipelines/bcdl.py. Check, then add to the queue with:
+#   pixi run python scripts/jobqueue.py add configs/experiments/C.yaml --dry-run
+#   pixi run python scripts/jobqueue.py add configs/experiments/C.yaml
+# Recovery fine-tunes use the retain view retain_r<rate>_s<seed>. Mild and strong are
+# read at run time from configs/experiments/ratios.yaml.
+block: C
+train_epochs: 100
+models: [yolov8n, yolo11n]
+
+# 10 units: class-confusion 10%, seeds 0 to 4, both models.
+units:
+  flip_type: confusion
+  rate: 10
+  seeds: [0, 1, 2, 3, 4]
+
+methods: [ft, neggrad_plus, scrub, ssd]   # block A unlearning methods (tuned setting)
+
+# Compression settings. Each gives 1 + 4 + 4 + 1 = 10 pipelines per unit, ratio and
+# recovery choice. NM-SiLU runs with recovery only: without it, Neuron Merging drops the
+# models to near zero mAP (M06b report).
+settings:
+  - variant: fold-ar
+    ratios: [mild, strong]
+    recover: [false, true]
+  - variant: nm_silu-calib
+    ratios: [strong]
+    recover: [true]
+
+priority:
+  main: 12
+
+est_hours:
+  compress: 0.01
+  calib: 0.005
+  recover: 0.17
+  unlearn: 0.3           # one block A unlearning run on the compressed model
+  eval_full: 0.07
+  eval_agree: 0.01       # agreement with the plain retraining model as well

@@ -68,7 +68,21 @@ def block_A(cfg: dict) -> list[Job]:
     return build(cfg)
 
 
-BLOCKS = {"T": block_T, "A": block_A}
+def _bcdl(name: str):
+    """Blocks B, C, D and L live in ``nmu.pipelines.bcdl``, imported on use."""
+
+    def build(cfg: dict) -> list[Job]:
+        from nmu.pipelines import bcdl
+
+        return getattr(bcdl, f"block_{name}")(cfg)
+
+    build.__name__ = f"block_{name}"
+    return build
+
+
+block_B, block_C, block_D, block_L = (_bcdl(n) for n in "BCDL")
+
+BLOCKS = {"T": block_T, "A": block_A, "B": block_B, "C": block_C, "D": block_D, "L": block_L}
 
 
 def group_of(block: str, job_id: str) -> str:
@@ -81,6 +95,10 @@ def group_of(block: str, job_id: str) -> str:
         view = re.fullmatch(r"T-[A-Za-z0-9]+-(.+)-e\d+", job_id)
         kind = view[1].split("_")[0] if view else "other"
         return {"clean": "clean", "retain": "retrain"}.get(kind, "original")
+    if block in ("B", "C", "D", "L"):
+        from nmu.pipelines.bcdl import group_of as group_bcdl
+
+        return group_bcdl(block, job_id)
     return block
 
 

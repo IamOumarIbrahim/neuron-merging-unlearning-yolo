@@ -155,3 +155,12 @@ def block_A(cfg: dict) -> list[Job]:
     for j in jobs:
         group_of(j.id)  # every ID belongs to exactly one known group
     return jobs
+
+
+def __getattr__(name: str):
+    """``block_B``, ``block_C``, ``block_D`` and ``block_L`` live in ``nmu.pipelines.bcdl``."""
+    if name in ("block_B", "block_C", "block_D", "block_L"):
+        from nmu.pipelines import bcdl
+
+        return getattr(bcdl, name)
+    raise AttributeError(name)
