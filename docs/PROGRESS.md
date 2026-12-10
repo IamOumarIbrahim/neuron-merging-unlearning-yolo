@@ -9,7 +9,7 @@ Last update: 10 December 2026.
 - **Phase:** 3 (build) and 4 (experiments) in parallel.
 - **Running:** block T (E3) in the run queue, as a systemd user service. On 9 Dec 2026, 22:13 UTC: 56 of 68 trainings done, 1 running, 11 waiting, 0 failed, about 22 GPU-hours left. Expected end: about 20:30 UTC on 10 Dec 2026. Check with `pixi run python scripts/jobqueue.py status` or `results/STATE.md`.
 - **Queued:** block A (E4), 286 jobs, about 77 GPU-hours (estimate), added on 9 Dec 2026, 23:56 UTC behind block T. It starts by itself when block T ends: first the evaluations of the trained models and the tuning, then the 160 unlearning runs, then the FT budget ablation.
-- **Building next:** M06a (compression machinery). The parent starts each child session itself, checks it and pushes it (team decision, 10 Dec 2026).
+- **Building next:** M06b (merging methods). The parent starts each child session itself, checks it and pushes it (team decision, 10 Dec 2026).
 
 ## Done
 
@@ -29,6 +29,7 @@ Last update: 10 December 2026.
 | 10 Dec 2026 | M05 evaluation and metrics: the child ended before its closing step (no report). Checked by the parent (all acceptance tests re-run and passed, diff read), report written by the parent, pushed. | `main` at `80dfccd` |
 | 10 Dec 2026 | M07 unlearning methods (FT, NegGrad+, SCRUB, SSD, tuning, scripts): checked by the parent (all acceptance tests and the M05 slow tests re-run and passed, diff read), pushed | `main` at `ee74b7d` |
 | 10 Dec 2026 | M08b-1 block A jobs (286 jobs, `scripts/pipeline_eval.py`, `jobqueue.py add --dry-run`): checked by the parent (all acceptance tests re-run and passed, generator read), pushed. Block A added to the queue. | `main` at `e46a36c` |
+| 10 Dec 2026 | M06a compression machinery (split-free C2f and C3k2, coupled channel groups, merge-plan engine, BN-scale pruning, INT8 and INT4, BatchNorm recalibration, save and load, recovery): checked by the parent (all acceptance tests re-run and passed). Extra parent check: a pruned model equals the original with the removed channels zeroed, to 1e-12, for both models. Pushed. | `main` at `38203d3` |
 | 10 Dec 2026 | Plan update: M08b split into M08b-1 (block A jobs) and M08b-2 (blocks B, C, D, L), so block A can follow block T on the GPU | `docs/PLAN.md` |
 
 ## Next
@@ -49,7 +50,9 @@ Last update: 10 December 2026.
 | M05 | done (report by the parent) | passed, 10 Dec 2026 | yes |
 | M07 | done | passed, 10 Dec 2026 | yes |
 | M08b-1 | done | passed, 10 Dec 2026 | yes |
-| M06a, M06b, M08b-2, M09, M10 | not started (prompts drafted, M08b-2 to be cut from the M08b draft) | | |
+| M06a | done | passed, 10 Dec 2026 | yes |
+| M06b | building | | |
+| M08b-2, M09, M10 | not started (prompts drafted, M08b-2 to be cut from the M08b draft) | | |
 | M11 | not started (prompt not drafted) | | |
 
 ## Experiment status
@@ -92,6 +95,7 @@ Last update: 10 December 2026.
 ## Problems
 
 - One full evaluation of a model takes about 4 minutes, not the planned 2 (measured on 10 Dec 2026 while block T shared the GPU). Block A needs about 250 evaluations, so about 16 GPU-hours of evaluation instead of 10.
+- BN-scale pruning without a recovery fine-tune collapses the smoke models (mAP50-95 near 0 already at p = 0.05). The engine is exact, so this is the method: the models are not trained for sparsity. Expect this baseline to depend on the recovery fine-tune.
 - SSD at its strongest grid setting removed most of the accuracy in a quick M07 check on one real model (300 general images, not 2,000). The tuning rule rejects settings that lose more than 1 point. Check the SSD tuning rows before the block A runs.
 - The M05 child session ended before writing its report. The parent wrote it from its own check.
 - The official ATiGB site has a broken certificate chain, so its page could not be read automatically. The dates were confirmed on the official EasyChair call instead. The page limit comes from the team's own notes and must be re-checked before writing.
