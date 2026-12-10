@@ -9,7 +9,8 @@ Last update: 10 December 2026.
 - **Phase:** 3 (build) and 4 (experiments) in parallel.
 - **Running:** block T (E3) in the run queue, as a systemd user service. On 9 Dec 2026, 22:13 UTC: 56 of 68 trainings done, 1 running, 11 waiting, 0 failed, about 22 GPU-hours left. Expected end: about 20:30 UTC on 10 Dec 2026. Check with `pixi run python scripts/jobqueue.py status` or `results/STATE.md`.
 - **Queued:** block A (E4), 286 jobs, about 77 GPU-hours (estimate), added on 9 Dec 2026, 23:56 UTC behind block T. It starts by itself when block T ends: first the evaluations of the trained models and the tuning, then the 160 unlearning runs, then the FT budget ablation.
-- **Building next:** M08b-2 (pipelines for blocks B, C, D, L). The parent starts each child session itself, checks it and pushes it (team decision, 10 Dec 2026).
+- **Also queued:** blocks B, C, D and L (E5 to E8), 1,172 jobs, about 260 GPU-hours (estimate), added on 10 Dec 2026, 12:24 UTC behind block A (priorities 10 to 14). Whole queue then: 1,461 jobs left, about 341 GPU-hours, so the core experiments should end around 24 Dec 2026 (the spec timeline allows until 20 Jan 2027).
+- **Building next:** M09 (statistics and tables). The parent starts each child session itself, checks it and pushes it (team decision, 10 Dec 2026).
 
 ## Done
 
@@ -32,13 +33,13 @@ Last update: 10 December 2026.
 | 10 Dec 2026 | M06a compression machinery (split-free C2f and C3k2, coupled channel groups, merge-plan engine, BN-scale pruning, INT8 and INT4, BatchNorm recalibration, save and load, recovery): checked by the parent (all acceptance tests re-run and passed). Extra parent check: a pruned model equals the original with the removed channels zeroed, to 1e-12, for both models. Pushed. | `main` at `38203d3` |
 | 10 Dec 2026 | M06b merging methods (Fold with AR, calib and none repairs, NM-SiLU, NM-vanilla, G1 and G2 group-size designs, projection report): checked by the parent (all acceptance tests re-run and passed). Extra parent checks: Fold-none equals the full-size model with every cluster member set to the cluster mean (to 3e-5 on outputs of about 650, float32 rounding), and the NM-SiLU coefficient matches Monte Carlo to 1e-4. Pushed. | `main` at `5f75f19` |
 | 10 Dec 2026 | M06b fix 1 (NM-SiLU with an intercept, the old fit kept as NM-SiLU-noshift): checked by the parent (all acceptance tests re-run and passed). Pushed. | `main` at `063142a` |
+| 10 Dec 2026 | M08b-2 jobs for blocks B, C, D, L (canonical compressed-model IDs, pipeline steps and scripts, ratio rule): checked by the parent (all acceptance tests re-run and passed, dry runs added nothing). Pushed. Blocks B, C, D and L added to the queue. | `main` at `c09e8a3` |
 | 10 Dec 2026 | Plan update: M08b split into M08b-1 (block A jobs) and M08b-2 (blocks B, C, D, L), so block A can follow block T on the GPU | `docs/PLAN.md` |
 
 ## Next
 
-1. Block T trains until about 20:30 UTC on 10 Dec 2026. The parent watches it and reports.
-2. Meanwhile: M07, then M08b-1 (child sessions), each checked and pushed by the parent. Then block A goes into the queue after the team's "yes".
-3. While block A runs: M06a, M06b, M08b-2. Then blocks B, C, D and L.
+1. The queue runs block T, then A, then B, C, D and L by itself. The parent watches it, commits `configs/unlearn/*.yaml` after tuning and `configs/experiments/ratios.yaml` after the ratio rule, and fixes failed jobs.
+2. Meanwhile: M09 (statistics), M10 (figures), then M11 (paper), each as a child session checked and pushed by the parent.
 
 ## Module status
 
@@ -54,7 +55,8 @@ Last update: 10 December 2026.
 | M08b-1 | done | passed, 10 Dec 2026 | yes |
 | M06a | done | passed, 10 Dec 2026 | yes |
 | M06b | done (with fix 1) | passed, 10 Dec 2026 | yes |
-| M08b-2, M09, M10 | not started (prompts drafted, M08b-2 to be cut from the M08b draft) | | |
+| M08b-2 | done | passed, 10 Dec 2026 | yes |
+| M09, M10 | not started (prompts drafted) | | |
 | M11 | not started (prompt not drafted) | | |
 
 ## Experiment status
@@ -66,7 +68,8 @@ Last update: 10 December 2026.
 | E2 bad-label sets | done | 0 | 20 study sets and 10 control sets, all views built |
 | E3 block T | running | 108.8 so far (wall time of the 58 finished runs in `runs/T`, the two E1 runs included). GPU energy 11.45 kWh. | 56 of 68 done on 9 Dec 2026, 22:13 UTC. 0 failed. |
 | E4 block A | queued behind block T | 0 | 286 jobs, about 77 GPU-hours (estimate). Tuning writes `configs/unlearn/*.yaml`, which the parent commits after tuning. |
-| E5 to E9 | not started | 0 | |
+| E5 to E8 blocks B, C, D, L | queued behind block A | 0 | 206 + 500 + 424 (78 more shared with B) + 42 jobs, about 58 + 131 + 70 + 1 GPU-hours (estimate). The ratio rule runs first and writes `configs/experiments/ratios.yaml`, which the parent commits. |
+| E9 optional blocks | not started | 0 | |
 
 ## Decisions log
 
@@ -97,6 +100,7 @@ Last update: 10 December 2026.
 
 ## Problems
 
+- Blocks B, C, D and L need about 260 GPU-hours, 2.5 times the spec plan (101). Causes: full evaluation takes 4 minutes, 200 unlearning runs on compressed models (block C, M→U), 262 recovery fine-tunes. NM-SiLU and BN-scale pruning use BatchNorm recalibration on 512 retain images (without it every method collapses). No cut: the timeline has room.
 - One full evaluation of a model takes about 4 minutes, not the planned 2 (measured on 10 Dec 2026 while block T shared the GPU). Block A needs about 250 evaluations, so about 16 GPU-hours of evaluation instead of 10.
 - NM-SiLU as specified (coefficient fit without an intercept) is worse than NM-vanilla. Parent check on the block T models (class-confusion 10%, seed 0), test mAP50-95 on the 32-image smoke view, no recovery fine-tune:
 
