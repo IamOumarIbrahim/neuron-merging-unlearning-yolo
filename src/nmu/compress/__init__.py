@@ -2,7 +2,7 @@
 BN-scale pruning, weight quantization, BatchNorm repair, save and load.
 
 ``compress`` is the one entry point. Plan-based methods (``bn_prune`` here, ``fold``,
-``nm_silu`` and ``nm_vanilla`` from M06b) are registered with ``register(name,
+``nm_silu``, ``nm_silu_noshift`` and ``nm_vanilla`` from M06b) are registered with ``register(name,
 plan_fn)``. A plan function is called once per group that is compressed::
 
     plan_fn(model, group, k, ctx) -> MergePlan
@@ -97,6 +97,7 @@ def _repair_calib(model: nn.Module, ctx: dict) -> None:
 register("bn_prune", bn_prune_plan)
 register("fold", fold.plan)
 register("nm_silu", nm.plan)
+register("nm_silu_noshift", nm.plan)
 register("nm_vanilla", nm.plan)
 register_repair("none", _repair_none)
 register_repair("calib", _repair_calib)
@@ -181,7 +182,7 @@ def compress(
     with ``n <= 8`` is skipped. Quantization methods (``int8``, ``int4``) ignore ``p``
     and ``region`` and allow only ``repair="none"``. ``group_design`` (``fold`` only,
     see ``nmu.compress.designs``) sets ``k`` per group instead of ``p``. ``t`` is the
-    cosine threshold of ``nm_silu`` and ``nm_vanilla`` (default 0.1).
+    cosine threshold of the NM methods (default 0.1).
     """
     from nmu.eval import run
 

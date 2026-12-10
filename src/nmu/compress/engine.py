@@ -11,6 +11,15 @@ A plan says, for one group of ``n`` channels (root indices ``0 .. n-1``):
 * ``consumer_coef``: for each cluster and member, the factor that multiplies that
   member's outgoing weights before they are added to the kept channel's outgoing
   weights. The kept channel's own factor is 1. ``None`` means 1 for every member.
+* ``consumer_shift`` (optional): for each cluster and member, a constant ``delta`` that
+  the removed member's activation is assumed to carry on top of ``factor x`` the kept
+  channel's activation. Removing the member loses the input ``delta`` in every
+  consumer, so the engine puts it back: consumer output channel ``o`` gains
+  ``delta x (sum of the kernel values of every copy of the member in o)``. If the
+  consumer convolution is followed by a BatchNorm this is subtracted from the
+  BatchNorm's running mean, otherwise it is added to the convolution bias. The kept
+  channel's own shift must be 0. ``None`` means no shift. Zero padding makes the shift
+  inexact at image borders (the lost input there was partly padding).
 
 ``apply_plan`` writes the producers, adds the scaled outgoing weights in every
 consumer (in every copy, for a concat or SPPF consumer), then removes the other
@@ -47,6 +56,7 @@ class MergePlan:
     members: list[list[int]]
     producer_rows: dict | None = None
     consumer_coef: list[list[float]] | None = None
+    consumer_shift: list[list[float]] | None = None
 
     @classmethod
     def prune(cls, keep: list[int]) -> MergePlan:
@@ -80,6 +90,14 @@ class MergePlan:
             or any(len(c) != len(m) for c, m in zip(cc, self.members, strict=True))
         ):
             raise ValueError("consumer_coef must have one factor per cluster member.")
+        cs = self.consumer_shift
+        if cs is not None:
+            if len(cs) != len(self.members) or any(
+                len(c) != len(m) for c, m in zip(cs, self.members, strict=True)
+            ):
+                raise ValueError("consumer_shift must have one value per cluster member.")
+            if any(c[0] != 0.0 for c in cs):
+                raise ValueError("The kept channel of a cluster cannot carry a shift.")
 
 
 # ---------------------------------------------------------------------------
@@ -171,9 +189,21 @@ def _write_producers(model: nn.Module, group: ChannelGroup, plan: MergePlan) -> 
                          rows["bias"][sel], bn_values or None)  # fmt: skip
 
 
+def consumer_bn(model: nn.Module, conv_name: str) -> nn.BatchNorm2d | None:
+    """The BatchNorm that follows a consumer convolution in its Ultralytics Conv block."""
+    if not conv_name.endswith(".conv"):
+        return None
+    try:
+        bn = model.get_submodule(conv_name[: -len("conv")] + "bn")
+    except AttributeError:
+        return None
+    return bn if isinstance(bn, nn.BatchNorm2d) else None
+
+
 @torch.no_grad()
 def _add_consumers(model: nn.Module, group: ChannelGroup, plan: MergePlan) -> None:
     coefs = plan.consumer_coef or [[1.0] * len(m) for m in plan.members]
+    shifts = plan.consumer_shift
     for name, imap in group.consumers:
         conv = model.get_submodule(name)
         w = conv.weight
@@ -185,6 +215,26 @@ def _add_consumers(model: nn.Module, group: ChannelGroup, plan: MergePlan) -> No
                     continue
                 for lq, lm in zip(imap[q], imap[m], strict=True):
                     w[:, lq] += a * src[:, lm]
+        if shifts is None:
+            continue
+        cols, vals = [], []
+        for mem, sh in zip(plan.members, shifts, strict=True):
+            for m, d in zip(mem[1:], sh[1:], strict=True):
+                if d != 0.0:
+                    cols += imap[m]
+                    vals += [float(d)] * len(imap[m])
+        if not cols:
+            continue
+        idx = torch.as_tensor(cols, dtype=torch.long, device=w.device)
+        delta = torch.as_tensor(vals, dtype=w.dtype, device=w.device)
+        add = (src[:, idx].sum(dim=(2, 3)) * delta).sum(dim=1)  # per output channel
+        bn = consumer_bn(model, name)
+        if bn is not None:
+            bn.running_mean -= add.to(bn.running_mean)
+        elif conv.bias is not None:
+            conv.bias += add.to(conv.bias)
+        else:
+            raise ValueError(f"Consumer {name} has no BatchNorm and no bias for the shift.")
 
 
 def apply_plan(model: nn.Module, group: ChannelGroup, plan: MergePlan) -> None:

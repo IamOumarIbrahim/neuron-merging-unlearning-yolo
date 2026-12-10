@@ -5,9 +5,11 @@ Usage:
       --repair calib --out <compressed .pt> [--region all] [--seed 0] [--calib-view VIEW] \
       [--t 0.1] [--design G1:5]
 
-Methods: bn_prune, fold, nm_silu, nm_vanilla, int8, int4.
+Methods: bn_prune, fold, nm_silu, nm_silu_noshift, nm_vanilla, int8, int4.
 Repair: none, calib, or ar (Fold-AR, data-free, fold only). --t is the cosine
-threshold of nm_silu and nm_vanilla (default 0.1). --design (fold only) is a group-size
+threshold of nm_silu, nm_silu_noshift and nm_vanilla (default 0.1). nm_silu fits
+SiLU(S z + B) ~ alpha SiLU(z) + delta and moves delta into the next layer, nm_silu_noshift
+is the M06b ablation without delta. --design (fold only) is a group-size
 design: G1:g (clusters of about g channels, --p ignored) or G2:g (groups of exactly g
 channels, the number set by --p). calib recomputes the BatchNorm statistics on 512 images of
 --calib-view. Without --calib-view, the retain view of the model's flip set is used
