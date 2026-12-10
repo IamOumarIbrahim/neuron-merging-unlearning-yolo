@@ -1,0 +1,1460 @@
+job_id,block,group,queue_status,attempts,outputs_done,outputs_total,first_missing,reason,est_hours
+T-yolo11n-clean_s2-e100,T,clean,running,1,0,1,runs/T/T-yolo11n-clean_s2-e100/DONE,output not finished,1.9
+A-yolov8n-confusion_r05_s0-eval-orig,A,eval-orig,waiting,0,0,1,runs/T/T-yolov8n-confusion_r05_s0-e100/eval-confusion_r05_s0/DONE,output not finished,0.07
+A-yolov8n-confusion_r05_s1-eval-orig,A,eval-orig,waiting,0,0,1,runs/T/T-yolov8n-confusion_r05_s1-e100/eval-confusion_r05_s1/DONE,output not finished,0.07
+A-yolov8n-confusion_r05_s2-eval-orig,A,eval-orig,waiting,0,0,1,runs/T/T-yolov8n-confusion_r05_s2-e100/eval-confusion_r05_s2/DONE,output not finished,0.07
+A-yolov8n-confusion_r10_s0-eval-orig,A,eval-orig,waiting,0,0,1,runs/T/T-yolov8n-confusion_r10_s0-e100/eval-confusion_r10_s0/DONE,output not finished,0.07
+A-yolov8n-confusion_r10_s1-eval-orig,A,eval-orig,waiting,0,0,1,runs/T/T-yolov8n-confusion_r10_s1-e100/eval-confusion_r10_s1/DONE,output not finished,0.07
+A-yolov8n-confusion_r10_s2-eval-orig,A,eval-orig,waiting,0,0,1,runs/T/T-yolov8n-confusion_r10_s2-e100/eval-confusion_r10_s2/DONE,output not finished,0.07
+A-yolov8n-confusion_r20_s0-eval-orig,A,eval-orig,waiting,0,0,1,runs/T/T-yolov8n-confusion_r20_s0-e100/eval-confusion_r20_s0/DONE,output not finished,0.07
+A-yolov8n-confusion_r20_s1-eval-orig,A,eval-orig,waiting,0,0,1,runs/T/T-yolov8n-confusion_r20_s1-e100/eval-confusion_r20_s1/DONE,output not finished,0.07
+A-yolov8n-confusion_r20_s2-eval-orig,A,eval-orig,waiting,0,0,1,runs/T/T-yolov8n-confusion_r20_s2-e100/eval-confusion_r20_s2/DONE,output not finished,0.07
+A-yolov8n-uniform_r05_s0-eval-orig,A,eval-orig,waiting,0,0,1,runs/T/T-yolov8n-uniform_r05_s0-e100/eval-uniform_r05_s0/DONE,output not finished,0.07
+A-yolov8n-uniform_r05_s1-eval-orig,A,eval-orig,waiting,0,0,1,runs/T/T-yolov8n-uniform_r05_s1-e100/eval-uniform_r05_s1/DONE,output not finished,0.07
+A-yolov8n-uniform_r05_s2-eval-orig,A,eval-orig,waiting,0,0,1,runs/T/T-yolov8n-uniform_r05_s2-e100/eval-uniform_r05_s2/DONE,output not finished,0.07
+A-yolov8n-uniform_r10_s0-eval-orig,A,eval-orig,waiting,0,0,1,runs/T/T-yolov8n-uniform_r10_s0-e100/eval-uniform_r10_s0/DONE,output not finished,0.07
+A-yolov8n-uniform_r10_s1-eval-orig,A,eval-orig,waiting,0,0,1,runs/T/T-yolov8n-uniform_r10_s1-e100/eval-uniform_r10_s1/DONE,output not finished,0.07
+A-yolov8n-uniform_r10_s2-eval-orig,A,eval-orig,waiting,0,0,1,runs/T/T-yolov8n-uniform_r10_s2-e100/eval-uniform_r10_s2/DONE,output not finished,0.07
+A-yolov8n-uniform_r20_s0-eval-orig,A,eval-orig,waiting,0,0,1,runs/T/T-yolov8n-uniform_r20_s0-e100/eval-uniform_r20_s0/DONE,output not finished,0.07
+A-yolov8n-uniform_r20_s1-eval-orig,A,eval-orig,waiting,0,0,1,runs/T/T-yolov8n-uniform_r20_s1-e100/eval-uniform_r20_s1/DONE,output not finished,0.07
+A-yolov8n-uniform_r20_s2-eval-orig,A,eval-orig,waiting,0,0,1,runs/T/T-yolov8n-uniform_r20_s2-e100/eval-uniform_r20_s2/DONE,output not finished,0.07
+A-yolov8n-confusion_r10_s3-eval-orig,A,eval-orig,waiting,0,0,1,runs/T/T-yolov8n-confusion_r10_s3-e100/eval-confusion_r10_s3/DONE,output not finished,0.07
+A-yolov8n-confusion_r10_s4-eval-orig,A,eval-orig,waiting,0,0,1,runs/T/T-yolov8n-confusion_r10_s4-e100/eval-confusion_r10_s4/DONE,output not finished,0.07
+A-yolov8n-confusion_r05_s0-eval-retrain,A,eval-retrain,waiting,0,0,1,runs/T/T-yolov8n-retain_r05_s0-e100/eval-confusion_r05_s0/DONE,output not finished,0.07
+A-yolov8n-confusion_r05_s1-eval-retrain,A,eval-retrain,waiting,0,0,1,runs/T/T-yolov8n-retain_r05_s1-e100/eval-confusion_r05_s1/DONE,output not finished,0.07
+A-yolov8n-confusion_r05_s2-eval-retrain,A,eval-retrain,waiting,0,0,1,runs/T/T-yolov8n-retain_r05_s2-e100/eval-confusion_r05_s2/DONE,output not finished,0.07
+A-yolov8n-confusion_r10_s0-eval-retrain,A,eval-retrain,waiting,0,0,1,runs/T/T-yolov8n-retain_r10_s0-e100/eval-confusion_r10_s0/DONE,output not finished,0.07
+A-yolov8n-confusion_r10_s1-eval-retrain,A,eval-retrain,waiting,0,0,1,runs/T/T-yolov8n-retain_r10_s1-e100/eval-confusion_r10_s1/DONE,output not finished,0.07
+A-yolov8n-confusion_r10_s2-eval-retrain,A,eval-retrain,waiting,0,0,1,runs/T/T-yolov8n-retain_r10_s2-e100/eval-confusion_r10_s2/DONE,output not finished,0.07
+A-yolov8n-confusion_r20_s0-eval-retrain,A,eval-retrain,waiting,0,0,1,runs/T/T-yolov8n-retain_r20_s0-e100/eval-confusion_r20_s0/DONE,output not finished,0.07
+A-yolov8n-confusion_r20_s1-eval-retrain,A,eval-retrain,waiting,0,0,1,runs/T/T-yolov8n-retain_r20_s1-e100/eval-confusion_r20_s1/DONE,output not finished,0.07
+A-yolov8n-confusion_r20_s2-eval-retrain,A,eval-retrain,waiting,0,0,1,runs/T/T-yolov8n-retain_r20_s2-e100/eval-confusion_r20_s2/DONE,output not finished,0.07
+A-yolov8n-uniform_r05_s0-eval-retrain,A,eval-retrain,waiting,0,0,1,runs/T/T-yolov8n-retain_r05_s0-e100/eval-uniform_r05_s0/DONE,output not finished,0.07
+A-yolov8n-uniform_r05_s1-eval-retrain,A,eval-retrain,waiting,0,0,1,runs/T/T-yolov8n-retain_r05_s1-e100/eval-uniform_r05_s1/DONE,output not finished,0.07
+A-yolov8n-uniform_r05_s2-eval-retrain,A,eval-retrain,waiting,0,0,1,runs/T/T-yolov8n-retain_r05_s2-e100/eval-uniform_r05_s2/DONE,output not finished,0.07
+A-yolov8n-uniform_r10_s0-eval-retrain,A,eval-retrain,waiting,0,0,1,runs/T/T-yolov8n-retain_r10_s0-e100/eval-uniform_r10_s0/DONE,output not finished,0.07
+A-yolov8n-uniform_r10_s1-eval-retrain,A,eval-retrain,waiting,0,0,1,runs/T/T-yolov8n-retain_r10_s1-e100/eval-uniform_r10_s1/DONE,output not finished,0.07
+A-yolov8n-uniform_r10_s2-eval-retrain,A,eval-retrain,waiting,0,0,1,runs/T/T-yolov8n-retain_r10_s2-e100/eval-uniform_r10_s2/DONE,output not finished,0.07
+A-yolov8n-uniform_r20_s0-eval-retrain,A,eval-retrain,waiting,0,0,1,runs/T/T-yolov8n-retain_r20_s0-e100/eval-uniform_r20_s0/DONE,output not finished,0.07
+A-yolov8n-uniform_r20_s1-eval-retrain,A,eval-retrain,waiting,0,0,1,runs/T/T-yolov8n-retain_r20_s1-e100/eval-uniform_r20_s1/DONE,output not finished,0.07
+A-yolov8n-uniform_r20_s2-eval-retrain,A,eval-retrain,waiting,0,0,1,runs/T/T-yolov8n-retain_r20_s2-e100/eval-uniform_r20_s2/DONE,output not finished,0.07
+A-yolov8n-confusion_r10_s3-eval-retrain,A,eval-retrain,waiting,0,0,1,runs/T/T-yolov8n-retain_r10_s3-e100/eval-confusion_r10_s3/DONE,output not finished,0.07
+A-yolov8n-confusion_r10_s4-eval-retrain,A,eval-retrain,waiting,0,0,1,runs/T/T-yolov8n-retain_r10_s4-e100/eval-confusion_r10_s4/DONE,output not finished,0.07
+A-yolov8n-clean_s0-eval,A,eval-clean,waiting,0,0,1,runs/T/T-yolov8n-clean_s0-e100/eval-clean/DONE,output not finished,0.07
+A-yolov8n-clean_s1-eval,A,eval-clean,waiting,0,0,1,runs/T/T-yolov8n-clean_s1-e100/eval-clean/DONE,output not finished,0.07
+A-yolov8n-clean_s2-eval,A,eval-clean,waiting,0,0,1,runs/T/T-yolov8n-clean_s2-e100/eval-clean/DONE,output not finished,0.07
+A-yolo11n-confusion_r05_s0-eval-orig,A,eval-orig,waiting,0,0,1,runs/T/T-yolo11n-confusion_r05_s0-e100/eval-confusion_r05_s0/DONE,output not finished,0.07
+A-yolo11n-confusion_r05_s1-eval-orig,A,eval-orig,waiting,0,0,1,runs/T/T-yolo11n-confusion_r05_s1-e100/eval-confusion_r05_s1/DONE,output not finished,0.07
+A-yolo11n-confusion_r05_s2-eval-orig,A,eval-orig,waiting,0,0,1,runs/T/T-yolo11n-confusion_r05_s2-e100/eval-confusion_r05_s2/DONE,output not finished,0.07
+A-yolo11n-confusion_r10_s0-eval-orig,A,eval-orig,waiting,0,0,1,runs/T/T-yolo11n-confusion_r10_s0-e100/eval-confusion_r10_s0/DONE,output not finished,0.07
+A-yolo11n-confusion_r10_s1-eval-orig,A,eval-orig,waiting,0,0,1,runs/T/T-yolo11n-confusion_r10_s1-e100/eval-confusion_r10_s1/DONE,output not finished,0.07
+A-yolo11n-confusion_r10_s2-eval-orig,A,eval-orig,waiting,0,0,1,runs/T/T-yolo11n-confusion_r10_s2-e100/eval-confusion_r10_s2/DONE,output not finished,0.07
+A-yolo11n-confusion_r20_s0-eval-orig,A,eval-orig,waiting,0,0,1,runs/T/T-yolo11n-confusion_r20_s0-e100/eval-confusion_r20_s0/DONE,output not finished,0.07
+A-yolo11n-confusion_r20_s1-eval-orig,A,eval-orig,waiting,0,0,1,runs/T/T-yolo11n-confusion_r20_s1-e100/eval-confusion_r20_s1/DONE,output not finished,0.07
+A-yolo11n-confusion_r20_s2-eval-orig,A,eval-orig,waiting,0,0,1,runs/T/T-yolo11n-confusion_r20_s2-e100/eval-confusion_r20_s2/DONE,output not finished,0.07
+A-yolo11n-uniform_r05_s0-eval-orig,A,eval-orig,waiting,0,0,1,runs/T/T-yolo11n-uniform_r05_s0-e100/eval-uniform_r05_s0/DONE,output not finished,0.07
+A-yolo11n-uniform_r05_s1-eval-orig,A,eval-orig,waiting,0,0,1,runs/T/T-yolo11n-uniform_r05_s1-e100/eval-uniform_r05_s1/DONE,output not finished,0.07
+A-yolo11n-uniform_r05_s2-eval-orig,A,eval-orig,waiting,0,0,1,runs/T/T-yolo11n-uniform_r05_s2-e100/eval-uniform_r05_s2/DONE,output not finished,0.07
+A-yolo11n-uniform_r10_s0-eval-orig,A,eval-orig,waiting,0,0,1,runs/T/T-yolo11n-uniform_r10_s0-e100/eval-uniform_r10_s0/DONE,output not finished,0.07
+A-yolo11n-uniform_r10_s1-eval-orig,A,eval-orig,waiting,0,0,1,runs/T/T-yolo11n-uniform_r10_s1-e100/eval-uniform_r10_s1/DONE,output not finished,0.07
+A-yolo11n-uniform_r10_s2-eval-orig,A,eval-orig,waiting,0,0,1,runs/T/T-yolo11n-uniform_r10_s2-e100/eval-uniform_r10_s2/DONE,output not finished,0.07
+A-yolo11n-uniform_r20_s0-eval-orig,A,eval-orig,waiting,0,0,1,runs/T/T-yolo11n-uniform_r20_s0-e100/eval-uniform_r20_s0/DONE,output not finished,0.07
+A-yolo11n-uniform_r20_s1-eval-orig,A,eval-orig,waiting,0,0,1,runs/T/T-yolo11n-uniform_r20_s1-e100/eval-uniform_r20_s1/DONE,output not finished,0.07
+A-yolo11n-uniform_r20_s2-eval-orig,A,eval-orig,waiting,0,0,1,runs/T/T-yolo11n-uniform_r20_s2-e100/eval-uniform_r20_s2/DONE,output not finished,0.07
+A-yolo11n-confusion_r10_s3-eval-orig,A,eval-orig,waiting,0,0,1,runs/T/T-yolo11n-confusion_r10_s3-e100/eval-confusion_r10_s3/DONE,output not finished,0.07
+A-yolo11n-confusion_r10_s4-eval-orig,A,eval-orig,waiting,0,0,1,runs/T/T-yolo11n-confusion_r10_s4-e100/eval-confusion_r10_s4/DONE,output not finished,0.07
+A-yolo11n-confusion_r05_s0-eval-retrain,A,eval-retrain,waiting,0,0,1,runs/T/T-yolo11n-retain_r05_s0-e100/eval-confusion_r05_s0/DONE,output not finished,0.07
+A-yolo11n-confusion_r05_s1-eval-retrain,A,eval-retrain,waiting,0,0,1,runs/T/T-yolo11n-retain_r05_s1-e100/eval-confusion_r05_s1/DONE,output not finished,0.07
+A-yolo11n-confusion_r05_s2-eval-retrain,A,eval-retrain,waiting,0,0,1,runs/T/T-yolo11n-retain_r05_s2-e100/eval-confusion_r05_s2/DONE,output not finished,0.07
+A-yolo11n-confusion_r10_s0-eval-retrain,A,eval-retrain,waiting,0,0,1,runs/T/T-yolo11n-retain_r10_s0-e100/eval-confusion_r10_s0/DONE,output not finished,0.07
+A-yolo11n-confusion_r10_s1-eval-retrain,A,eval-retrain,waiting,0,0,1,runs/T/T-yolo11n-retain_r10_s1-e100/eval-confusion_r10_s1/DONE,output not finished,0.07
+A-yolo11n-confusion_r10_s2-eval-retrain,A,eval-retrain,waiting,0,0,1,runs/T/T-yolo11n-retain_r10_s2-e100/eval-confusion_r10_s2/DONE,output not finished,0.07
+A-yolo11n-confusion_r20_s0-eval-retrain,A,eval-retrain,waiting,0,0,1,runs/T/T-yolo11n-retain_r20_s0-e100/eval-confusion_r20_s0/DONE,output not finished,0.07
+A-yolo11n-confusion_r20_s1-eval-retrain,A,eval-retrain,waiting,0,0,1,runs/T/T-yolo11n-retain_r20_s1-e100/eval-confusion_r20_s1/DONE,output not finished,0.07
+A-yolo11n-confusion_r20_s2-eval-retrain,A,eval-retrain,waiting,0,0,1,runs/T/T-yolo11n-retain_r20_s2-e100/eval-confusion_r20_s2/DONE,output not finished,0.07
+A-yolo11n-uniform_r05_s0-eval-retrain,A,eval-retrain,waiting,0,0,1,runs/T/T-yolo11n-retain_r05_s0-e100/eval-uniform_r05_s0/DONE,output not finished,0.07
+A-yolo11n-uniform_r05_s1-eval-retrain,A,eval-retrain,waiting,0,0,1,runs/T/T-yolo11n-retain_r05_s1-e100/eval-uniform_r05_s1/DONE,output not finished,0.07
+A-yolo11n-uniform_r05_s2-eval-retrain,A,eval-retrain,waiting,0,0,1,runs/T/T-yolo11n-retain_r05_s2-e100/eval-uniform_r05_s2/DONE,output not finished,0.07
+A-yolo11n-uniform_r10_s0-eval-retrain,A,eval-retrain,waiting,0,0,1,runs/T/T-yolo11n-retain_r10_s0-e100/eval-uniform_r10_s0/DONE,output not finished,0.07
+A-yolo11n-uniform_r10_s1-eval-retrain,A,eval-retrain,waiting,0,0,1,runs/T/T-yolo11n-retain_r10_s1-e100/eval-uniform_r10_s1/DONE,output not finished,0.07
+A-yolo11n-uniform_r10_s2-eval-retrain,A,eval-retrain,waiting,0,0,1,runs/T/T-yolo11n-retain_r10_s2-e100/eval-uniform_r10_s2/DONE,output not finished,0.07
+A-yolo11n-uniform_r20_s0-eval-retrain,A,eval-retrain,waiting,0,0,1,runs/T/T-yolo11n-retain_r20_s0-e100/eval-uniform_r20_s0/DONE,output not finished,0.07
+A-yolo11n-uniform_r20_s1-eval-retrain,A,eval-retrain,waiting,0,0,1,runs/T/T-yolo11n-retain_r20_s1-e100/eval-uniform_r20_s1/DONE,output not finished,0.07
+A-yolo11n-uniform_r20_s2-eval-retrain,A,eval-retrain,waiting,0,0,1,runs/T/T-yolo11n-retain_r20_s2-e100/eval-uniform_r20_s2/DONE,output not finished,0.07
+A-yolo11n-confusion_r10_s3-eval-retrain,A,eval-retrain,waiting,0,0,1,runs/T/T-yolo11n-retain_r10_s3-e100/eval-confusion_r10_s3/DONE,output not finished,0.07
+A-yolo11n-confusion_r10_s4-eval-retrain,A,eval-retrain,waiting,0,0,1,runs/T/T-yolo11n-retain_r10_s4-e100/eval-confusion_r10_s4/DONE,output not finished,0.07
+A-yolo11n-clean_s0-eval,A,eval-clean,waiting,0,0,1,runs/T/T-yolo11n-clean_s0-e100/eval-clean/DONE,output not finished,0.07
+A-yolo11n-clean_s1-eval,A,eval-clean,waiting,0,0,1,runs/T/T-yolo11n-clean_s1-e100/eval-clean/DONE,output not finished,0.07
+A-yolo11n-clean_s2-eval,A,eval-clean,waiting,0,0,1,runs/T/T-yolo11n-clean_s2-e100/eval-clean/DONE,output not finished,0.07
+A-yolov8n-confusion-tune-ft,A,tune,waiting,0,0,1,configs/unlearn/yolov8n-confusion.yaml#ft,output not finished,1
+A-yolov8n-confusion-tune-neggrad_plus,A,tune,waiting,0,0,1,configs/unlearn/yolov8n-confusion.yaml#neggrad_plus,output not finished,1
+A-yolov8n-confusion-tune-scrub,A,tune,waiting,0,0,1,configs/unlearn/yolov8n-confusion.yaml#scrub,output not finished,1
+A-yolov8n-confusion-tune-ssd,A,tune,waiting,0,0,1,configs/unlearn/yolov8n-confusion.yaml#ssd,output not finished,1
+A-yolov8n-uniform-tune-ft,A,tune,waiting,0,0,1,configs/unlearn/yolov8n-uniform.yaml#ft,output not finished,1
+A-yolov8n-uniform-tune-neggrad_plus,A,tune,waiting,0,0,1,configs/unlearn/yolov8n-uniform.yaml#neggrad_plus,output not finished,1
+A-yolov8n-uniform-tune-scrub,A,tune,waiting,0,0,1,configs/unlearn/yolov8n-uniform.yaml#scrub,output not finished,1
+A-yolov8n-uniform-tune-ssd,A,tune,waiting,0,0,1,configs/unlearn/yolov8n-uniform.yaml#ssd,output not finished,1
+A-yolo11n-confusion-tune-ft,A,tune,waiting,0,0,1,configs/unlearn/yolo11n-confusion.yaml#ft,output not finished,1
+A-yolo11n-confusion-tune-neggrad_plus,A,tune,waiting,0,0,1,configs/unlearn/yolo11n-confusion.yaml#neggrad_plus,output not finished,1
+A-yolo11n-confusion-tune-scrub,A,tune,waiting,0,0,1,configs/unlearn/yolo11n-confusion.yaml#scrub,output not finished,1
+A-yolo11n-confusion-tune-ssd,A,tune,waiting,0,0,1,configs/unlearn/yolo11n-confusion.yaml#ssd,output not finished,1
+A-yolo11n-uniform-tune-ft,A,tune,waiting,0,0,1,configs/unlearn/yolo11n-uniform.yaml#ft,output not finished,1
+A-yolo11n-uniform-tune-neggrad_plus,A,tune,waiting,0,0,1,configs/unlearn/yolo11n-uniform.yaml#neggrad_plus,output not finished,1
+A-yolo11n-uniform-tune-scrub,A,tune,waiting,0,0,1,configs/unlearn/yolo11n-uniform.yaml#scrub,output not finished,1
+A-yolo11n-uniform-tune-ssd,A,tune,waiting,0,0,1,configs/unlearn/yolo11n-uniform.yaml#ssd,output not finished,1
+A-yolov8n-confusion_r05_s0-ft-sel,A,run,waiting,0,0,1,checkpoints/A/A-yolov8n-confusion_r05_s0-ft-sel/DONE,output not finished,0.3
+A-yolov8n-confusion_r05_s0-neggrad_plus-sel,A,run,waiting,0,0,1,checkpoints/A/A-yolov8n-confusion_r05_s0-neggrad_plus-sel/DONE,output not finished,0.3
+A-yolov8n-confusion_r05_s0-scrub-sel,A,run,waiting,0,0,1,checkpoints/A/A-yolov8n-confusion_r05_s0-scrub-sel/DONE,output not finished,0.3
+A-yolov8n-confusion_r05_s0-ssd-sel,A,run,waiting,0,0,1,checkpoints/A/A-yolov8n-confusion_r05_s0-ssd-sel/DONE,output not finished,0.3
+A-yolov8n-confusion_r05_s1-ft-sel,A,run,waiting,0,0,1,checkpoints/A/A-yolov8n-confusion_r05_s1-ft-sel/DONE,output not finished,0.3
+A-yolov8n-confusion_r05_s1-neggrad_plus-sel,A,run,waiting,0,0,1,checkpoints/A/A-yolov8n-confusion_r05_s1-neggrad_plus-sel/DONE,output not finished,0.3
+A-yolov8n-confusion_r05_s1-scrub-sel,A,run,waiting,0,0,1,checkpoints/A/A-yolov8n-confusion_r05_s1-scrub-sel/DONE,output not finished,0.3
+A-yolov8n-confusion_r05_s1-ssd-sel,A,run,waiting,0,0,1,checkpoints/A/A-yolov8n-confusion_r05_s1-ssd-sel/DONE,output not finished,0.3
+A-yolov8n-confusion_r05_s2-ft-sel,A,run,waiting,0,0,1,checkpoints/A/A-yolov8n-confusion_r05_s2-ft-sel/DONE,output not finished,0.3
+A-yolov8n-confusion_r05_s2-neggrad_plus-sel,A,run,waiting,0,0,1,checkpoints/A/A-yolov8n-confusion_r05_s2-neggrad_plus-sel/DONE,output not finished,0.3
+A-yolov8n-confusion_r05_s2-scrub-sel,A,run,waiting,0,0,1,checkpoints/A/A-yolov8n-confusion_r05_s2-scrub-sel/DONE,output not finished,0.3
+A-yolov8n-confusion_r05_s2-ssd-sel,A,run,waiting,0,0,1,checkpoints/A/A-yolov8n-confusion_r05_s2-ssd-sel/DONE,output not finished,0.3
+A-yolov8n-confusion_r10_s0-ft-sel,A,run,waiting,0,0,1,checkpoints/A/A-yolov8n-confusion_r10_s0-ft-sel/DONE,output not finished,0.3
+A-yolov8n-confusion_r10_s0-neggrad_plus-sel,A,run,waiting,0,0,1,checkpoints/A/A-yolov8n-confusion_r10_s0-neggrad_plus-sel/DONE,output not finished,0.3
+A-yolov8n-confusion_r10_s0-scrub-sel,A,run,waiting,0,0,1,checkpoints/A/A-yolov8n-confusion_r10_s0-scrub-sel/DONE,output not finished,0.3
+A-yolov8n-confusion_r10_s0-ssd-sel,A,run,waiting,0,0,1,checkpoints/A/A-yolov8n-confusion_r10_s0-ssd-sel/DONE,output not finished,0.3
+A-yolov8n-confusion_r10_s1-ft-sel,A,run,waiting,0,0,1,checkpoints/A/A-yolov8n-confusion_r10_s1-ft-sel/DONE,output not finished,0.3
+A-yolov8n-confusion_r10_s1-neggrad_plus-sel,A,run,waiting,0,0,1,checkpoints/A/A-yolov8n-confusion_r10_s1-neggrad_plus-sel/DONE,output not finished,0.3
+A-yolov8n-confusion_r10_s1-scrub-sel,A,run,waiting,0,0,1,checkpoints/A/A-yolov8n-confusion_r10_s1-scrub-sel/DONE,output not finished,0.3
+A-yolov8n-confusion_r10_s1-ssd-sel,A,run,waiting,0,0,1,checkpoints/A/A-yolov8n-confusion_r10_s1-ssd-sel/DONE,output not finished,0.3
+A-yolov8n-confusion_r10_s2-ft-sel,A,run,waiting,0,0,1,checkpoints/A/A-yolov8n-confusion_r10_s2-ft-sel/DONE,output not finished,0.3
+A-yolov8n-confusion_r10_s2-neggrad_plus-sel,A,run,waiting,0,0,1,checkpoints/A/A-yolov8n-confusion_r10_s2-neggrad_plus-sel/DONE,output not finished,0.3
+A-yolov8n-confusion_r10_s2-scrub-sel,A,run,waiting,0,0,1,checkpoints/A/A-yolov8n-confusion_r10_s2-scrub-sel/DONE,output not finished,0.3
+A-yolov8n-confusion_r10_s2-ssd-sel,A,run,waiting,0,0,1,checkpoints/A/A-yolov8n-confusion_r10_s2-ssd-sel/DONE,output not finished,0.3
+A-yolov8n-confusion_r20_s0-ft-sel,A,run,waiting,0,0,1,checkpoints/A/A-yolov8n-confusion_r20_s0-ft-sel/DONE,output not finished,0.3
+A-yolov8n-confusion_r20_s0-neggrad_plus-sel,A,run,waiting,0,0,1,checkpoints/A/A-yolov8n-confusion_r20_s0-neggrad_plus-sel/DONE,output not finished,0.3
+A-yolov8n-confusion_r20_s0-scrub-sel,A,run,waiting,0,0,1,checkpoints/A/A-yolov8n-confusion_r20_s0-scrub-sel/DONE,output not finished,0.3
+A-yolov8n-confusion_r20_s0-ssd-sel,A,run,waiting,0,0,1,checkpoints/A/A-yolov8n-confusion_r20_s0-ssd-sel/DONE,output not finished,0.3
+A-yolov8n-confusion_r20_s1-ft-sel,A,run,waiting,0,0,1,checkpoints/A/A-yolov8n-confusion_r20_s1-ft-sel/DONE,output not finished,0.3
+A-yolov8n-confusion_r20_s1-neggrad_plus-sel,A,run,waiting,0,0,1,checkpoints/A/A-yolov8n-confusion_r20_s1-neggrad_plus-sel/DONE,output not finished,0.3
+A-yolov8n-confusion_r20_s1-scrub-sel,A,run,waiting,0,0,1,checkpoints/A/A-yolov8n-confusion_r20_s1-scrub-sel/DONE,output not finished,0.3
+A-yolov8n-confusion_r20_s1-ssd-sel,A,run,waiting,0,0,1,checkpoints/A/A-yolov8n-confusion_r20_s1-ssd-sel/DONE,output not finished,0.3
+A-yolov8n-confusion_r20_s2-ft-sel,A,run,waiting,0,0,1,checkpoints/A/A-yolov8n-confusion_r20_s2-ft-sel/DONE,output not finished,0.3
+A-yolov8n-confusion_r20_s2-neggrad_plus-sel,A,run,waiting,0,0,1,checkpoints/A/A-yolov8n-confusion_r20_s2-neggrad_plus-sel/DONE,output not finished,0.3
+A-yolov8n-confusion_r20_s2-scrub-sel,A,run,waiting,0,0,1,checkpoints/A/A-yolov8n-confusion_r20_s2-scrub-sel/DONE,output not finished,0.3
+A-yolov8n-confusion_r20_s2-ssd-sel,A,run,waiting,0,0,1,checkpoints/A/A-yolov8n-confusion_r20_s2-ssd-sel/DONE,output not finished,0.3
+A-yolov8n-uniform_r05_s0-ft-sel,A,run,waiting,0,0,1,checkpoints/A/A-yolov8n-uniform_r05_s0-ft-sel/DONE,output not finished,0.3
+A-yolov8n-uniform_r05_s0-neggrad_plus-sel,A,run,waiting,0,0,1,checkpoints/A/A-yolov8n-uniform_r05_s0-neggrad_plus-sel/DONE,output not finished,0.3
+A-yolov8n-uniform_r05_s0-scrub-sel,A,run,waiting,0,0,1,checkpoints/A/A-yolov8n-uniform_r05_s0-scrub-sel/DONE,output not finished,0.3
+A-yolov8n-uniform_r05_s0-ssd-sel,A,run,waiting,0,0,1,checkpoints/A/A-yolov8n-uniform_r05_s0-ssd-sel/DONE,output not finished,0.3
+A-yolov8n-uniform_r05_s1-ft-sel,A,run,waiting,0,0,1,checkpoints/A/A-yolov8n-uniform_r05_s1-ft-sel/DONE,output not finished,0.3
+A-yolov8n-uniform_r05_s1-neggrad_plus-sel,A,run,waiting,0,0,1,checkpoints/A/A-yolov8n-uniform_r05_s1-neggrad_plus-sel/DONE,output not finished,0.3
+A-yolov8n-uniform_r05_s1-scrub-sel,A,run,waiting,0,0,1,checkpoints/A/A-yolov8n-uniform_r05_s1-scrub-sel/DONE,output not finished,0.3
+A-yolov8n-uniform_r05_s1-ssd-sel,A,run,waiting,0,0,1,checkpoints/A/A-yolov8n-uniform_r05_s1-ssd-sel/DONE,output not finished,0.3
+A-yolov8n-uniform_r05_s2-ft-sel,A,run,waiting,0,0,1,checkpoints/A/A-yolov8n-uniform_r05_s2-ft-sel/DONE,output not finished,0.3
+A-yolov8n-uniform_r05_s2-neggrad_plus-sel,A,run,waiting,0,0,1,checkpoints/A/A-yolov8n-uniform_r05_s2-neggrad_plus-sel/DONE,output not finished,0.3
+A-yolov8n-uniform_r05_s2-scrub-sel,A,run,waiting,0,0,1,checkpoints/A/A-yolov8n-uniform_r05_s2-scrub-sel/DONE,output not finished,0.3
+A-yolov8n-uniform_r05_s2-ssd-sel,A,run,waiting,0,0,1,checkpoints/A/A-yolov8n-uniform_r05_s2-ssd-sel/DONE,output not finished,0.3
+A-yolov8n-uniform_r10_s0-ft-sel,A,run,waiting,0,0,1,checkpoints/A/A-yolov8n-uniform_r10_s0-ft-sel/DONE,output not finished,0.3
+A-yolov8n-uniform_r10_s0-neggrad_plus-sel,A,run,waiting,0,0,1,checkpoints/A/A-yolov8n-uniform_r10_s0-neggrad_plus-sel/DONE,output not finished,0.3
+A-yolov8n-uniform_r10_s0-scrub-sel,A,run,waiting,0,0,1,checkpoints/A/A-yolov8n-uniform_r10_s0-scrub-sel/DONE,output not finished,0.3
+A-yolov8n-uniform_r10_s0-ssd-sel,A,run,waiting,0,0,1,checkpoints/A/A-yolov8n-uniform_r10_s0-ssd-sel/DONE,output not finished,0.3
+A-yolov8n-uniform_r10_s1-ft-sel,A,run,waiting,0,0,1,checkpoints/A/A-yolov8n-uniform_r10_s1-ft-sel/DONE,output not finished,0.3
+A-yolov8n-uniform_r10_s1-neggrad_plus-sel,A,run,waiting,0,0,1,checkpoints/A/A-yolov8n-uniform_r10_s1-neggrad_plus-sel/DONE,output not finished,0.3
+A-yolov8n-uniform_r10_s1-scrub-sel,A,run,waiting,0,0,1,checkpoints/A/A-yolov8n-uniform_r10_s1-scrub-sel/DONE,output not finished,0.3
+A-yolov8n-uniform_r10_s1-ssd-sel,A,run,waiting,0,0,1,checkpoints/A/A-yolov8n-uniform_r10_s1-ssd-sel/DONE,output not finished,0.3
+A-yolov8n-uniform_r10_s2-ft-sel,A,run,waiting,0,0,1,checkpoints/A/A-yolov8n-uniform_r10_s2-ft-sel/DONE,output not finished,0.3
+A-yolov8n-uniform_r10_s2-neggrad_plus-sel,A,run,waiting,0,0,1,checkpoints/A/A-yolov8n-uniform_r10_s2-neggrad_plus-sel/DONE,output not finished,0.3
+A-yolov8n-uniform_r10_s2-scrub-sel,A,run,waiting,0,0,1,checkpoints/A/A-yolov8n-uniform_r10_s2-scrub-sel/DONE,output not finished,0.3
+A-yolov8n-uniform_r10_s2-ssd-sel,A,run,waiting,0,0,1,checkpoints/A/A-yolov8n-uniform_r10_s2-ssd-sel/DONE,output not finished,0.3
+A-yolov8n-uniform_r20_s0-ft-sel,A,run,waiting,0,0,1,checkpoints/A/A-yolov8n-uniform_r20_s0-ft-sel/DONE,output not finished,0.3
+A-yolov8n-uniform_r20_s0-neggrad_plus-sel,A,run,waiting,0,0,1,checkpoints/A/A-yolov8n-uniform_r20_s0-neggrad_plus-sel/DONE,output not finished,0.3
+A-yolov8n-uniform_r20_s0-scrub-sel,A,run,waiting,0,0,1,checkpoints/A/A-yolov8n-uniform_r20_s0-scrub-sel/DONE,output not finished,0.3
+A-yolov8n-uniform_r20_s0-ssd-sel,A,run,waiting,0,0,1,checkpoints/A/A-yolov8n-uniform_r20_s0-ssd-sel/DONE,output not finished,0.3
+A-yolov8n-uniform_r20_s1-ft-sel,A,run,waiting,0,0,1,checkpoints/A/A-yolov8n-uniform_r20_s1-ft-sel/DONE,output not finished,0.3
+A-yolov8n-uniform_r20_s1-neggrad_plus-sel,A,run,waiting,0,0,1,checkpoints/A/A-yolov8n-uniform_r20_s1-neggrad_plus-sel/DONE,output not finished,0.3
+A-yolov8n-uniform_r20_s1-scrub-sel,A,run,waiting,0,0,1,checkpoints/A/A-yolov8n-uniform_r20_s1-scrub-sel/DONE,output not finished,0.3
+A-yolov8n-uniform_r20_s1-ssd-sel,A,run,waiting,0,0,1,checkpoints/A/A-yolov8n-uniform_r20_s1-ssd-sel/DONE,output not finished,0.3
+A-yolov8n-uniform_r20_s2-ft-sel,A,run,waiting,0,0,1,checkpoints/A/A-yolov8n-uniform_r20_s2-ft-sel/DONE,output not finished,0.3
+A-yolov8n-uniform_r20_s2-neggrad_plus-sel,A,run,waiting,0,0,1,checkpoints/A/A-yolov8n-uniform_r20_s2-neggrad_plus-sel/DONE,output not finished,0.3
+A-yolov8n-uniform_r20_s2-scrub-sel,A,run,waiting,0,0,1,checkpoints/A/A-yolov8n-uniform_r20_s2-scrub-sel/DONE,output not finished,0.3
+A-yolov8n-uniform_r20_s2-ssd-sel,A,run,waiting,0,0,1,checkpoints/A/A-yolov8n-uniform_r20_s2-ssd-sel/DONE,output not finished,0.3
+A-yolov8n-confusion_r10_s3-ft-sel,A,run,waiting,0,0,1,checkpoints/A/A-yolov8n-confusion_r10_s3-ft-sel/DONE,output not finished,0.3
+A-yolov8n-confusion_r10_s3-neggrad_plus-sel,A,run,waiting,0,0,1,checkpoints/A/A-yolov8n-confusion_r10_s3-neggrad_plus-sel/DONE,output not finished,0.3
+A-yolov8n-confusion_r10_s3-scrub-sel,A,run,waiting,0,0,1,checkpoints/A/A-yolov8n-confusion_r10_s3-scrub-sel/DONE,output not finished,0.3
+A-yolov8n-confusion_r10_s3-ssd-sel,A,run,waiting,0,0,1,checkpoints/A/A-yolov8n-confusion_r10_s3-ssd-sel/DONE,output not finished,0.3
+A-yolov8n-confusion_r10_s4-ft-sel,A,run,waiting,0,0,1,checkpoints/A/A-yolov8n-confusion_r10_s4-ft-sel/DONE,output not finished,0.3
+A-yolov8n-confusion_r10_s4-neggrad_plus-sel,A,run,waiting,0,0,1,checkpoints/A/A-yolov8n-confusion_r10_s4-neggrad_plus-sel/DONE,output not finished,0.3
+A-yolov8n-confusion_r10_s4-scrub-sel,A,run,waiting,0,0,1,checkpoints/A/A-yolov8n-confusion_r10_s4-scrub-sel/DONE,output not finished,0.3
+A-yolov8n-confusion_r10_s4-ssd-sel,A,run,waiting,0,0,1,checkpoints/A/A-yolov8n-confusion_r10_s4-ssd-sel/DONE,output not finished,0.3
+A-yolo11n-confusion_r05_s0-ft-sel,A,run,waiting,0,0,1,checkpoints/A/A-yolo11n-confusion_r05_s0-ft-sel/DONE,output not finished,0.3
+A-yolo11n-confusion_r05_s0-neggrad_plus-sel,A,run,waiting,0,0,1,checkpoints/A/A-yolo11n-confusion_r05_s0-neggrad_plus-sel/DONE,output not finished,0.3
+A-yolo11n-confusion_r05_s0-scrub-sel,A,run,waiting,0,0,1,checkpoints/A/A-yolo11n-confusion_r05_s0-scrub-sel/DONE,output not finished,0.3
+A-yolo11n-confusion_r05_s0-ssd-sel,A,run,waiting,0,0,1,checkpoints/A/A-yolo11n-confusion_r05_s0-ssd-sel/DONE,output not finished,0.3
+A-yolo11n-confusion_r05_s1-ft-sel,A,run,waiting,0,0,1,checkpoints/A/A-yolo11n-confusion_r05_s1-ft-sel/DONE,output not finished,0.3
+A-yolo11n-confusion_r05_s1-neggrad_plus-sel,A,run,waiting,0,0,1,checkpoints/A/A-yolo11n-confusion_r05_s1-neggrad_plus-sel/DONE,output not finished,0.3
+A-yolo11n-confusion_r05_s1-scrub-sel,A,run,waiting,0,0,1,checkpoints/A/A-yolo11n-confusion_r05_s1-scrub-sel/DONE,output not finished,0.3
+A-yolo11n-confusion_r05_s1-ssd-sel,A,run,waiting,0,0,1,checkpoints/A/A-yolo11n-confusion_r05_s1-ssd-sel/DONE,output not finished,0.3
+A-yolo11n-confusion_r05_s2-ft-sel,A,run,waiting,0,0,1,checkpoints/A/A-yolo11n-confusion_r05_s2-ft-sel/DONE,output not finished,0.3
+A-yolo11n-confusion_r05_s2-neggrad_plus-sel,A,run,waiting,0,0,1,checkpoints/A/A-yolo11n-confusion_r05_s2-neggrad_plus-sel/DONE,output not finished,0.3
+A-yolo11n-confusion_r05_s2-scrub-sel,A,run,waiting,0,0,1,checkpoints/A/A-yolo11n-confusion_r05_s2-scrub-sel/DONE,output not finished,0.3
+A-yolo11n-confusion_r05_s2-ssd-sel,A,run,waiting,0,0,1,checkpoints/A/A-yolo11n-confusion_r05_s2-ssd-sel/DONE,output not finished,0.3
+A-yolo11n-confusion_r10_s0-ft-sel,A,run,waiting,0,0,1,checkpoints/A/A-yolo11n-confusion_r10_s0-ft-sel/DONE,output not finished,0.3
+A-yolo11n-confusion_r10_s0-neggrad_plus-sel,A,run,waiting,0,0,1,checkpoints/A/A-yolo11n-confusion_r10_s0-neggrad_plus-sel/DONE,output not finished,0.3
+A-yolo11n-confusion_r10_s0-scrub-sel,A,run,waiting,0,0,1,checkpoints/A/A-yolo11n-confusion_r10_s0-scrub-sel/DONE,output not finished,0.3
+A-yolo11n-confusion_r10_s0-ssd-sel,A,run,waiting,0,0,1,checkpoints/A/A-yolo11n-confusion_r10_s0-ssd-sel/DONE,output not finished,0.3
+A-yolo11n-confusion_r10_s1-ft-sel,A,run,waiting,0,0,1,checkpoints/A/A-yolo11n-confusion_r10_s1-ft-sel/DONE,output not finished,0.3
+A-yolo11n-confusion_r10_s1-neggrad_plus-sel,A,run,waiting,0,0,1,checkpoints/A/A-yolo11n-confusion_r10_s1-neggrad_plus-sel/DONE,output not finished,0.3
+A-yolo11n-confusion_r10_s1-scrub-sel,A,run,waiting,0,0,1,checkpoints/A/A-yolo11n-confusion_r10_s1-scrub-sel/DONE,output not finished,0.3
+A-yolo11n-confusion_r10_s1-ssd-sel,A,run,waiting,0,0,1,checkpoints/A/A-yolo11n-confusion_r10_s1-ssd-sel/DONE,output not finished,0.3
+A-yolo11n-confusion_r10_s2-ft-sel,A,run,waiting,0,0,1,checkpoints/A/A-yolo11n-confusion_r10_s2-ft-sel/DONE,output not finished,0.3
+A-yolo11n-confusion_r10_s2-neggrad_plus-sel,A,run,waiting,0,0,1,checkpoints/A/A-yolo11n-confusion_r10_s2-neggrad_plus-sel/DONE,output not finished,0.3
+A-yolo11n-confusion_r10_s2-scrub-sel,A,run,waiting,0,0,1,checkpoints/A/A-yolo11n-confusion_r10_s2-scrub-sel/DONE,output not finished,0.3
+A-yolo11n-confusion_r10_s2-ssd-sel,A,run,waiting,0,0,1,checkpoints/A/A-yolo11n-confusion_r10_s2-ssd-sel/DONE,output not finished,0.3
+A-yolo11n-confusion_r20_s0-ft-sel,A,run,waiting,0,0,1,checkpoints/A/A-yolo11n-confusion_r20_s0-ft-sel/DONE,output not finished,0.3
+A-yolo11n-confusion_r20_s0-neggrad_plus-sel,A,run,waiting,0,0,1,checkpoints/A/A-yolo11n-confusion_r20_s0-neggrad_plus-sel/DONE,output not finished,0.3
+A-yolo11n-confusion_r20_s0-scrub-sel,A,run,waiting,0,0,1,checkpoints/A/A-yolo11n-confusion_r20_s0-scrub-sel/DONE,output not finished,0.3
+A-yolo11n-confusion_r20_s0-ssd-sel,A,run,waiting,0,0,1,checkpoints/A/A-yolo11n-confusion_r20_s0-ssd-sel/DONE,output not finished,0.3
+A-yolo11n-confusion_r20_s1-ft-sel,A,run,waiting,0,0,1,checkpoints/A/A-yolo11n-confusion_r20_s1-ft-sel/DONE,output not finished,0.3
+A-yolo11n-confusion_r20_s1-neggrad_plus-sel,A,run,waiting,0,0,1,checkpoints/A/A-yolo11n-confusion_r20_s1-neggrad_plus-sel/DONE,output not finished,0.3
+A-yolo11n-confusion_r20_s1-scrub-sel,A,run,waiting,0,0,1,checkpoints/A/A-yolo11n-confusion_r20_s1-scrub-sel/DONE,output not finished,0.3
+A-yolo11n-confusion_r20_s1-ssd-sel,A,run,waiting,0,0,1,checkpoints/A/A-yolo11n-confusion_r20_s1-ssd-sel/DONE,output not finished,0.3
+A-yolo11n-confusion_r20_s2-ft-sel,A,run,waiting,0,0,1,checkpoints/A/A-yolo11n-confusion_r20_s2-ft-sel/DONE,output not finished,0.3
+A-yolo11n-confusion_r20_s2-neggrad_plus-sel,A,run,waiting,0,0,1,checkpoints/A/A-yolo11n-confusion_r20_s2-neggrad_plus-sel/DONE,output not finished,0.3
+A-yolo11n-confusion_r20_s2-scrub-sel,A,run,waiting,0,0,1,checkpoints/A/A-yolo11n-confusion_r20_s2-scrub-sel/DONE,output not finished,0.3
+A-yolo11n-confusion_r20_s2-ssd-sel,A,run,waiting,0,0,1,checkpoints/A/A-yolo11n-confusion_r20_s2-ssd-sel/DONE,output not finished,0.3
+A-yolo11n-uniform_r05_s0-ft-sel,A,run,waiting,0,0,1,checkpoints/A/A-yolo11n-uniform_r05_s0-ft-sel/DONE,output not finished,0.3
+A-yolo11n-uniform_r05_s0-neggrad_plus-sel,A,run,waiting,0,0,1,checkpoints/A/A-yolo11n-uniform_r05_s0-neggrad_plus-sel/DONE,output not finished,0.3
+A-yolo11n-uniform_r05_s0-scrub-sel,A,run,waiting,0,0,1,checkpoints/A/A-yolo11n-uniform_r05_s0-scrub-sel/DONE,output not finished,0.3
+A-yolo11n-uniform_r05_s0-ssd-sel,A,run,waiting,0,0,1,checkpoints/A/A-yolo11n-uniform_r05_s0-ssd-sel/DONE,output not finished,0.3
+A-yolo11n-uniform_r05_s1-ft-sel,A,run,waiting,0,0,1,checkpoints/A/A-yolo11n-uniform_r05_s1-ft-sel/DONE,output not finished,0.3
+A-yolo11n-uniform_r05_s1-neggrad_plus-sel,A,run,waiting,0,0,1,checkpoints/A/A-yolo11n-uniform_r05_s1-neggrad_plus-sel/DONE,output not finished,0.3
+A-yolo11n-uniform_r05_s1-scrub-sel,A,run,waiting,0,0,1,checkpoints/A/A-yolo11n-uniform_r05_s1-scrub-sel/DONE,output not finished,0.3
+A-yolo11n-uniform_r05_s1-ssd-sel,A,run,waiting,0,0,1,checkpoints/A/A-yolo11n-uniform_r05_s1-ssd-sel/DONE,output not finished,0.3
+A-yolo11n-uniform_r05_s2-ft-sel,A,run,waiting,0,0,1,checkpoints/A/A-yolo11n-uniform_r05_s2-ft-sel/DONE,output not finished,0.3
+A-yolo11n-uniform_r05_s2-neggrad_plus-sel,A,run,waiting,0,0,1,checkpoints/A/A-yolo11n-uniform_r05_s2-neggrad_plus-sel/DONE,output not finished,0.3
+A-yolo11n-uniform_r05_s2-scrub-sel,A,run,waiting,0,0,1,checkpoints/A/A-yolo11n-uniform_r05_s2-scrub-sel/DONE,output not finished,0.3
+A-yolo11n-uniform_r05_s2-ssd-sel,A,run,waiting,0,0,1,checkpoints/A/A-yolo11n-uniform_r05_s2-ssd-sel/DONE,output not finished,0.3
+A-yolo11n-uniform_r10_s0-ft-sel,A,run,waiting,0,0,1,checkpoints/A/A-yolo11n-uniform_r10_s0-ft-sel/DONE,output not finished,0.3
+A-yolo11n-uniform_r10_s0-neggrad_plus-sel,A,run,waiting,0,0,1,checkpoints/A/A-yolo11n-uniform_r10_s0-neggrad_plus-sel/DONE,output not finished,0.3
+A-yolo11n-uniform_r10_s0-scrub-sel,A,run,waiting,0,0,1,checkpoints/A/A-yolo11n-uniform_r10_s0-scrub-sel/DONE,output not finished,0.3
+A-yolo11n-uniform_r10_s0-ssd-sel,A,run,waiting,0,0,1,checkpoints/A/A-yolo11n-uniform_r10_s0-ssd-sel/DONE,output not finished,0.3
+A-yolo11n-uniform_r10_s1-ft-sel,A,run,waiting,0,0,1,checkpoints/A/A-yolo11n-uniform_r10_s1-ft-sel/DONE,output not finished,0.3
+A-yolo11n-uniform_r10_s1-neggrad_plus-sel,A,run,waiting,0,0,1,checkpoints/A/A-yolo11n-uniform_r10_s1-neggrad_plus-sel/DONE,output not finished,0.3
+A-yolo11n-uniform_r10_s1-scrub-sel,A,run,waiting,0,0,1,checkpoints/A/A-yolo11n-uniform_r10_s1-scrub-sel/DONE,output not finished,0.3
+A-yolo11n-uniform_r10_s1-ssd-sel,A,run,waiting,0,0,1,checkpoints/A/A-yolo11n-uniform_r10_s1-ssd-sel/DONE,output not finished,0.3
+A-yolo11n-uniform_r10_s2-ft-sel,A,run,waiting,0,0,1,checkpoints/A/A-yolo11n-uniform_r10_s2-ft-sel/DONE,output not finished,0.3
+A-yolo11n-uniform_r10_s2-neggrad_plus-sel,A,run,waiting,0,0,1,checkpoints/A/A-yolo11n-uniform_r10_s2-neggrad_plus-sel/DONE,output not finished,0.3
+A-yolo11n-uniform_r10_s2-scrub-sel,A,run,waiting,0,0,1,checkpoints/A/A-yolo11n-uniform_r10_s2-scrub-sel/DONE,output not finished,0.3
+A-yolo11n-uniform_r10_s2-ssd-sel,A,run,waiting,0,0,1,checkpoints/A/A-yolo11n-uniform_r10_s2-ssd-sel/DONE,output not finished,0.3
+A-yolo11n-uniform_r20_s0-ft-sel,A,run,waiting,0,0,1,checkpoints/A/A-yolo11n-uniform_r20_s0-ft-sel/DONE,output not finished,0.3
+A-yolo11n-uniform_r20_s0-neggrad_plus-sel,A,run,waiting,0,0,1,checkpoints/A/A-yolo11n-uniform_r20_s0-neggrad_plus-sel/DONE,output not finished,0.3
+A-yolo11n-uniform_r20_s0-scrub-sel,A,run,waiting,0,0,1,checkpoints/A/A-yolo11n-uniform_r20_s0-scrub-sel/DONE,output not finished,0.3
+A-yolo11n-uniform_r20_s0-ssd-sel,A,run,waiting,0,0,1,checkpoints/A/A-yolo11n-uniform_r20_s0-ssd-sel/DONE,output not finished,0.3
+A-yolo11n-uniform_r20_s1-ft-sel,A,run,waiting,0,0,1,checkpoints/A/A-yolo11n-uniform_r20_s1-ft-sel/DONE,output not finished,0.3
+A-yolo11n-uniform_r20_s1-neggrad_plus-sel,A,run,waiting,0,0,1,checkpoints/A/A-yolo11n-uniform_r20_s1-neggrad_plus-sel/DONE,output not finished,0.3
+A-yolo11n-uniform_r20_s1-scrub-sel,A,run,waiting,0,0,1,checkpoints/A/A-yolo11n-uniform_r20_s1-scrub-sel/DONE,output not finished,0.3
+A-yolo11n-uniform_r20_s1-ssd-sel,A,run,waiting,0,0,1,checkpoints/A/A-yolo11n-uniform_r20_s1-ssd-sel/DONE,output not finished,0.3
+A-yolo11n-uniform_r20_s2-ft-sel,A,run,waiting,0,0,1,checkpoints/A/A-yolo11n-uniform_r20_s2-ft-sel/DONE,output not finished,0.3
+A-yolo11n-uniform_r20_s2-neggrad_plus-sel,A,run,waiting,0,0,1,checkpoints/A/A-yolo11n-uniform_r20_s2-neggrad_plus-sel/DONE,output not finished,0.3
+A-yolo11n-uniform_r20_s2-scrub-sel,A,run,waiting,0,0,1,checkpoints/A/A-yolo11n-uniform_r20_s2-scrub-sel/DONE,output not finished,0.3
+A-yolo11n-uniform_r20_s2-ssd-sel,A,run,waiting,0,0,1,checkpoints/A/A-yolo11n-uniform_r20_s2-ssd-sel/DONE,output not finished,0.3
+A-yolo11n-confusion_r10_s3-ft-sel,A,run,waiting,0,0,1,checkpoints/A/A-yolo11n-confusion_r10_s3-ft-sel/DONE,output not finished,0.3
+A-yolo11n-confusion_r10_s3-neggrad_plus-sel,A,run,waiting,0,0,1,checkpoints/A/A-yolo11n-confusion_r10_s3-neggrad_plus-sel/DONE,output not finished,0.3
+A-yolo11n-confusion_r10_s3-scrub-sel,A,run,waiting,0,0,1,checkpoints/A/A-yolo11n-confusion_r10_s3-scrub-sel/DONE,output not finished,0.3
+A-yolo11n-confusion_r10_s3-ssd-sel,A,run,waiting,0,0,1,checkpoints/A/A-yolo11n-confusion_r10_s3-ssd-sel/DONE,output not finished,0.3
+A-yolo11n-confusion_r10_s4-ft-sel,A,run,waiting,0,0,1,checkpoints/A/A-yolo11n-confusion_r10_s4-ft-sel/DONE,output not finished,0.3
+A-yolo11n-confusion_r10_s4-neggrad_plus-sel,A,run,waiting,0,0,1,checkpoints/A/A-yolo11n-confusion_r10_s4-neggrad_plus-sel/DONE,output not finished,0.3
+A-yolo11n-confusion_r10_s4-scrub-sel,A,run,waiting,0,0,1,checkpoints/A/A-yolo11n-confusion_r10_s4-scrub-sel/DONE,output not finished,0.3
+A-yolo11n-confusion_r10_s4-ssd-sel,A,run,waiting,0,0,1,checkpoints/A/A-yolo11n-confusion_r10_s4-ssd-sel/DONE,output not finished,0.3
+A-yolov8n-confusion_r10_s0-ft-ep1,A,ablation,waiting,0,0,1,checkpoints/A/A-yolov8n-confusion_r10_s0-ft-ep1/DONE,output not finished,0.3
+A-yolov8n-confusion_r10_s0-ft-ep2,A,ablation,waiting,0,0,1,checkpoints/A/A-yolov8n-confusion_r10_s0-ft-ep2/DONE,output not finished,0.3
+A-yolov8n-confusion_r10_s0-ft-ep5,A,ablation,waiting,0,0,1,checkpoints/A/A-yolov8n-confusion_r10_s0-ft-ep5/DONE,output not finished,0.3
+A-yolov8n-confusion_r10_s0-ft-ep10,A,ablation,waiting,0,0,1,checkpoints/A/A-yolov8n-confusion_r10_s0-ft-ep10/DONE,output not finished,0.3
+A-yolov8n-confusion_r10_s1-ft-ep1,A,ablation,waiting,0,0,1,checkpoints/A/A-yolov8n-confusion_r10_s1-ft-ep1/DONE,output not finished,0.3
+A-yolov8n-confusion_r10_s1-ft-ep2,A,ablation,waiting,0,0,1,checkpoints/A/A-yolov8n-confusion_r10_s1-ft-ep2/DONE,output not finished,0.3
+A-yolov8n-confusion_r10_s1-ft-ep5,A,ablation,waiting,0,0,1,checkpoints/A/A-yolov8n-confusion_r10_s1-ft-ep5/DONE,output not finished,0.3
+A-yolov8n-confusion_r10_s1-ft-ep10,A,ablation,waiting,0,0,1,checkpoints/A/A-yolov8n-confusion_r10_s1-ft-ep10/DONE,output not finished,0.3
+A-yolov8n-confusion_r10_s2-ft-ep1,A,ablation,waiting,0,0,1,checkpoints/A/A-yolov8n-confusion_r10_s2-ft-ep1/DONE,output not finished,0.3
+A-yolov8n-confusion_r10_s2-ft-ep2,A,ablation,waiting,0,0,1,checkpoints/A/A-yolov8n-confusion_r10_s2-ft-ep2/DONE,output not finished,0.3
+A-yolov8n-confusion_r10_s2-ft-ep5,A,ablation,waiting,0,0,1,checkpoints/A/A-yolov8n-confusion_r10_s2-ft-ep5/DONE,output not finished,0.3
+A-yolov8n-confusion_r10_s2-ft-ep10,A,ablation,waiting,0,0,1,checkpoints/A/A-yolov8n-confusion_r10_s2-ft-ep10/DONE,output not finished,0.3
+A-yolo11n-confusion_r10_s0-ft-ep1,A,ablation,waiting,0,0,1,checkpoints/A/A-yolo11n-confusion_r10_s0-ft-ep1/DONE,output not finished,0.3
+A-yolo11n-confusion_r10_s0-ft-ep2,A,ablation,waiting,0,0,1,checkpoints/A/A-yolo11n-confusion_r10_s0-ft-ep2/DONE,output not finished,0.3
+A-yolo11n-confusion_r10_s0-ft-ep5,A,ablation,waiting,0,0,1,checkpoints/A/A-yolo11n-confusion_r10_s0-ft-ep5/DONE,output not finished,0.3
+A-yolo11n-confusion_r10_s0-ft-ep10,A,ablation,waiting,0,0,1,checkpoints/A/A-yolo11n-confusion_r10_s0-ft-ep10/DONE,output not finished,0.3
+A-yolo11n-confusion_r10_s1-ft-ep1,A,ablation,waiting,0,0,1,checkpoints/A/A-yolo11n-confusion_r10_s1-ft-ep1/DONE,output not finished,0.3
+A-yolo11n-confusion_r10_s1-ft-ep2,A,ablation,waiting,0,0,1,checkpoints/A/A-yolo11n-confusion_r10_s1-ft-ep2/DONE,output not finished,0.3
+A-yolo11n-confusion_r10_s1-ft-ep5,A,ablation,waiting,0,0,1,checkpoints/A/A-yolo11n-confusion_r10_s1-ft-ep5/DONE,output not finished,0.3
+A-yolo11n-confusion_r10_s1-ft-ep10,A,ablation,waiting,0,0,1,checkpoints/A/A-yolo11n-confusion_r10_s1-ft-ep10/DONE,output not finished,0.3
+A-yolo11n-confusion_r10_s2-ft-ep1,A,ablation,waiting,0,0,1,checkpoints/A/A-yolo11n-confusion_r10_s2-ft-ep1/DONE,output not finished,0.3
+A-yolo11n-confusion_r10_s2-ft-ep2,A,ablation,waiting,0,0,1,checkpoints/A/A-yolo11n-confusion_r10_s2-ft-ep2/DONE,output not finished,0.3
+A-yolo11n-confusion_r10_s2-ft-ep5,A,ablation,waiting,0,0,1,checkpoints/A/A-yolo11n-confusion_r10_s2-ft-ep5/DONE,output not finished,0.3
+A-yolo11n-confusion_r10_s2-ft-ep10,A,ablation,waiting,0,0,1,checkpoints/A/A-yolo11n-confusion_r10_s2-ft-ep10/DONE,output not finished,0.3
+B-yolov8n-ratio-rule,B,ratio-rule,waiting,0,0,1,configs/experiments/ratios.yaml#yolov8n,output not finished,1
+B-yolo11n-ratio-rule,B,ratio-rule,waiting,0,0,1,configs/experiments/ratios.yaml#yolo11n,output not finished,1
+S-confusion_r10_s0-T-yolov8n-confusion_r10_s0-e100-fold-ar,B;D,sweep,waiting,0,0,5,checkpoints/K/K-T-yolov8n-confusion_r10_s0-e100-fold-ar-p10/eval-confusion_r10_s0/DONE,output not finished,0.365
+S-confusion_r10_s0-T-yolov8n-confusion_r10_s0-e100-fold-calib,B;D,sweep,waiting,0,0,5,checkpoints/K/K-T-yolov8n-confusion_r10_s0-e100-fold-calib-p10/eval-confusion_r10_s0/DONE,output not finished,0.39
+S-confusion_r10_s0-T-yolov8n-confusion_r10_s0-e100-nm_silu-calib,B;D,sweep,waiting,0,0,5,checkpoints/K/K-T-yolov8n-confusion_r10_s0-e100-nm_silu-calib-p10/eval-confusion_r10_s0/DONE,output not finished,0.39
+S-confusion_r10_s0-T-yolov8n-confusion_r10_s0-e100-bn_prune-calib,B;D,sweep,waiting,0,0,5,checkpoints/K/K-T-yolov8n-confusion_r10_s0-e100-bn_prune-calib-p10/eval-confusion_r10_s0/DONE,output not finished,0.39
+S-confusion_r10_s0-T-yolov8n-confusion_r10_s0-e100-int8,B;D,sweep,waiting,0,0,1,checkpoints/K/K-T-yolov8n-confusion_r10_s0-e100-int8/eval-confusion_r10_s0/DONE,output not finished,0.073
+S-confusion_r10_s0-T-yolov8n-confusion_r10_s0-e100-int4,B;D,sweep,waiting,0,0,1,checkpoints/K/K-T-yolov8n-confusion_r10_s0-e100-int4/eval-confusion_r10_s0/DONE,output not finished,0.073
+S-confusion_r10_s1-T-yolov8n-confusion_r10_s1-e100-fold-ar,B;D,sweep,waiting,0,0,5,checkpoints/K/K-T-yolov8n-confusion_r10_s1-e100-fold-ar-p10/eval-confusion_r10_s1/DONE,output not finished,0.365
+S-confusion_r10_s1-T-yolov8n-confusion_r10_s1-e100-fold-calib,B;D,sweep,waiting,0,0,5,checkpoints/K/K-T-yolov8n-confusion_r10_s1-e100-fold-calib-p10/eval-confusion_r10_s1/DONE,output not finished,0.39
+S-confusion_r10_s1-T-yolov8n-confusion_r10_s1-e100-nm_silu-calib,B;D,sweep,waiting,0,0,5,checkpoints/K/K-T-yolov8n-confusion_r10_s1-e100-nm_silu-calib-p10/eval-confusion_r10_s1/DONE,output not finished,0.39
+S-confusion_r10_s1-T-yolov8n-confusion_r10_s1-e100-bn_prune-calib,B;D,sweep,waiting,0,0,5,checkpoints/K/K-T-yolov8n-confusion_r10_s1-e100-bn_prune-calib-p10/eval-confusion_r10_s1/DONE,output not finished,0.39
+S-confusion_r10_s1-T-yolov8n-confusion_r10_s1-e100-int8,B;D,sweep,waiting,0,0,1,checkpoints/K/K-T-yolov8n-confusion_r10_s1-e100-int8/eval-confusion_r10_s1/DONE,output not finished,0.073
+S-confusion_r10_s1-T-yolov8n-confusion_r10_s1-e100-int4,B;D,sweep,waiting,0,0,1,checkpoints/K/K-T-yolov8n-confusion_r10_s1-e100-int4/eval-confusion_r10_s1/DONE,output not finished,0.073
+S-confusion_r10_s2-T-yolov8n-confusion_r10_s2-e100-fold-ar,B;D,sweep,waiting,0,0,5,checkpoints/K/K-T-yolov8n-confusion_r10_s2-e100-fold-ar-p10/eval-confusion_r10_s2/DONE,output not finished,0.365
+S-confusion_r10_s2-T-yolov8n-confusion_r10_s2-e100-fold-calib,B;D,sweep,waiting,0,0,5,checkpoints/K/K-T-yolov8n-confusion_r10_s2-e100-fold-calib-p10/eval-confusion_r10_s2/DONE,output not finished,0.39
+S-confusion_r10_s2-T-yolov8n-confusion_r10_s2-e100-nm_silu-calib,B;D,sweep,waiting,0,0,5,checkpoints/K/K-T-yolov8n-confusion_r10_s2-e100-nm_silu-calib-p10/eval-confusion_r10_s2/DONE,output not finished,0.39
+S-confusion_r10_s2-T-yolov8n-confusion_r10_s2-e100-bn_prune-calib,B;D,sweep,waiting,0,0,5,checkpoints/K/K-T-yolov8n-confusion_r10_s2-e100-bn_prune-calib-p10/eval-confusion_r10_s2/DONE,output not finished,0.39
+S-confusion_r10_s2-T-yolov8n-confusion_r10_s2-e100-int8,B;D,sweep,waiting,0,0,1,checkpoints/K/K-T-yolov8n-confusion_r10_s2-e100-int8/eval-confusion_r10_s2/DONE,output not finished,0.073
+S-confusion_r10_s2-T-yolov8n-confusion_r10_s2-e100-int4,B;D,sweep,waiting,0,0,1,checkpoints/K/K-T-yolov8n-confusion_r10_s2-e100-int4/eval-confusion_r10_s2/DONE,output not finished,0.073
+S-uniform_r10_s0-T-yolov8n-uniform_r10_s0-e100-fold-ar,B,sweep,waiting,0,0,5,checkpoints/K/K-T-yolov8n-uniform_r10_s0-e100-fold-ar-p10/eval-uniform_r10_s0/DONE,output not finished,0.365
+S-uniform_r10_s0-T-yolov8n-uniform_r10_s0-e100-fold-calib,B,sweep,waiting,0,0,5,checkpoints/K/K-T-yolov8n-uniform_r10_s0-e100-fold-calib-p10/eval-uniform_r10_s0/DONE,output not finished,0.39
+S-uniform_r10_s0-T-yolov8n-uniform_r10_s0-e100-nm_silu-calib,B,sweep,waiting,0,0,5,checkpoints/K/K-T-yolov8n-uniform_r10_s0-e100-nm_silu-calib-p10/eval-uniform_r10_s0/DONE,output not finished,0.39
+S-uniform_r10_s0-T-yolov8n-uniform_r10_s0-e100-bn_prune-calib,B,sweep,waiting,0,0,5,checkpoints/K/K-T-yolov8n-uniform_r10_s0-e100-bn_prune-calib-p10/eval-uniform_r10_s0/DONE,output not finished,0.39
+S-uniform_r10_s0-T-yolov8n-uniform_r10_s0-e100-int8,B,sweep,waiting,0,0,1,checkpoints/K/K-T-yolov8n-uniform_r10_s0-e100-int8/eval-uniform_r10_s0/DONE,output not finished,0.073
+S-uniform_r10_s0-T-yolov8n-uniform_r10_s0-e100-int4,B,sweep,waiting,0,0,1,checkpoints/K/K-T-yolov8n-uniform_r10_s0-e100-int4/eval-uniform_r10_s0/DONE,output not finished,0.073
+S-uniform_r10_s1-T-yolov8n-uniform_r10_s1-e100-fold-ar,B,sweep,waiting,0,0,5,checkpoints/K/K-T-yolov8n-uniform_r10_s1-e100-fold-ar-p10/eval-uniform_r10_s1/DONE,output not finished,0.365
+S-uniform_r10_s1-T-yolov8n-uniform_r10_s1-e100-fold-calib,B,sweep,waiting,0,0,5,checkpoints/K/K-T-yolov8n-uniform_r10_s1-e100-fold-calib-p10/eval-uniform_r10_s1/DONE,output not finished,0.39
+S-uniform_r10_s1-T-yolov8n-uniform_r10_s1-e100-nm_silu-calib,B,sweep,waiting,0,0,5,checkpoints/K/K-T-yolov8n-uniform_r10_s1-e100-nm_silu-calib-p10/eval-uniform_r10_s1/DONE,output not finished,0.39
+S-uniform_r10_s1-T-yolov8n-uniform_r10_s1-e100-bn_prune-calib,B,sweep,waiting,0,0,5,checkpoints/K/K-T-yolov8n-uniform_r10_s1-e100-bn_prune-calib-p10/eval-uniform_r10_s1/DONE,output not finished,0.39
+S-uniform_r10_s1-T-yolov8n-uniform_r10_s1-e100-int8,B,sweep,waiting,0,0,1,checkpoints/K/K-T-yolov8n-uniform_r10_s1-e100-int8/eval-uniform_r10_s1/DONE,output not finished,0.073
+S-uniform_r10_s1-T-yolov8n-uniform_r10_s1-e100-int4,B,sweep,waiting,0,0,1,checkpoints/K/K-T-yolov8n-uniform_r10_s1-e100-int4/eval-uniform_r10_s1/DONE,output not finished,0.073
+S-uniform_r10_s2-T-yolov8n-uniform_r10_s2-e100-fold-ar,B,sweep,waiting,0,0,5,checkpoints/K/K-T-yolov8n-uniform_r10_s2-e100-fold-ar-p10/eval-uniform_r10_s2/DONE,output not finished,0.365
+S-uniform_r10_s2-T-yolov8n-uniform_r10_s2-e100-fold-calib,B,sweep,waiting,0,0,5,checkpoints/K/K-T-yolov8n-uniform_r10_s2-e100-fold-calib-p10/eval-uniform_r10_s2/DONE,output not finished,0.39
+S-uniform_r10_s2-T-yolov8n-uniform_r10_s2-e100-nm_silu-calib,B,sweep,waiting,0,0,5,checkpoints/K/K-T-yolov8n-uniform_r10_s2-e100-nm_silu-calib-p10/eval-uniform_r10_s2/DONE,output not finished,0.39
+S-uniform_r10_s2-T-yolov8n-uniform_r10_s2-e100-bn_prune-calib,B,sweep,waiting,0,0,5,checkpoints/K/K-T-yolov8n-uniform_r10_s2-e100-bn_prune-calib-p10/eval-uniform_r10_s2/DONE,output not finished,0.39
+S-uniform_r10_s2-T-yolov8n-uniform_r10_s2-e100-int8,B,sweep,waiting,0,0,1,checkpoints/K/K-T-yolov8n-uniform_r10_s2-e100-int8/eval-uniform_r10_s2/DONE,output not finished,0.073
+S-uniform_r10_s2-T-yolov8n-uniform_r10_s2-e100-int4,B,sweep,waiting,0,0,1,checkpoints/K/K-T-yolov8n-uniform_r10_s2-e100-int4/eval-uniform_r10_s2/DONE,output not finished,0.073
+S-confusion_r10_s0-T-yolo11n-confusion_r10_s0-e100-fold-ar,B;D,sweep,waiting,0,0,5,checkpoints/K/K-T-yolo11n-confusion_r10_s0-e100-fold-ar-p10/eval-confusion_r10_s0/DONE,output not finished,0.365
+S-confusion_r10_s0-T-yolo11n-confusion_r10_s0-e100-fold-calib,B;D,sweep,waiting,0,0,5,checkpoints/K/K-T-yolo11n-confusion_r10_s0-e100-fold-calib-p10/eval-confusion_r10_s0/DONE,output not finished,0.39
+S-confusion_r10_s0-T-yolo11n-confusion_r10_s0-e100-nm_silu-calib,B;D,sweep,waiting,0,0,5,checkpoints/K/K-T-yolo11n-confusion_r10_s0-e100-nm_silu-calib-p10/eval-confusion_r10_s0/DONE,output not finished,0.39
+S-confusion_r10_s0-T-yolo11n-confusion_r10_s0-e100-bn_prune-calib,B;D,sweep,waiting,0,0,5,checkpoints/K/K-T-yolo11n-confusion_r10_s0-e100-bn_prune-calib-p10/eval-confusion_r10_s0/DONE,output not finished,0.39
+S-confusion_r10_s0-T-yolo11n-confusion_r10_s0-e100-int8,B;D,sweep,waiting,0,0,1,checkpoints/K/K-T-yolo11n-confusion_r10_s0-e100-int8/eval-confusion_r10_s0/DONE,output not finished,0.073
+S-confusion_r10_s0-T-yolo11n-confusion_r10_s0-e100-int4,B;D,sweep,waiting,0,0,1,checkpoints/K/K-T-yolo11n-confusion_r10_s0-e100-int4/eval-confusion_r10_s0/DONE,output not finished,0.073
+S-confusion_r10_s1-T-yolo11n-confusion_r10_s1-e100-fold-ar,B;D,sweep,waiting,0,0,5,checkpoints/K/K-T-yolo11n-confusion_r10_s1-e100-fold-ar-p10/eval-confusion_r10_s1/DONE,output not finished,0.365
+S-confusion_r10_s1-T-yolo11n-confusion_r10_s1-e100-fold-calib,B;D,sweep,waiting,0,0,5,checkpoints/K/K-T-yolo11n-confusion_r10_s1-e100-fold-calib-p10/eval-confusion_r10_s1/DONE,output not finished,0.39
+S-confusion_r10_s1-T-yolo11n-confusion_r10_s1-e100-nm_silu-calib,B;D,sweep,waiting,0,0,5,checkpoints/K/K-T-yolo11n-confusion_r10_s1-e100-nm_silu-calib-p10/eval-confusion_r10_s1/DONE,output not finished,0.39
+S-confusion_r10_s1-T-yolo11n-confusion_r10_s1-e100-bn_prune-calib,B;D,sweep,waiting,0,0,5,checkpoints/K/K-T-yolo11n-confusion_r10_s1-e100-bn_prune-calib-p10/eval-confusion_r10_s1/DONE,output not finished,0.39
+S-confusion_r10_s1-T-yolo11n-confusion_r10_s1-e100-int8,B;D,sweep,waiting,0,0,1,checkpoints/K/K-T-yolo11n-confusion_r10_s1-e100-int8/eval-confusion_r10_s1/DONE,output not finished,0.073
+S-confusion_r10_s1-T-yolo11n-confusion_r10_s1-e100-int4,B;D,sweep,waiting,0,0,1,checkpoints/K/K-T-yolo11n-confusion_r10_s1-e100-int4/eval-confusion_r10_s1/DONE,output not finished,0.073
+S-confusion_r10_s2-T-yolo11n-confusion_r10_s2-e100-fold-ar,B;D,sweep,waiting,0,0,5,checkpoints/K/K-T-yolo11n-confusion_r10_s2-e100-fold-ar-p10/eval-confusion_r10_s2/DONE,output not finished,0.365
+S-confusion_r10_s2-T-yolo11n-confusion_r10_s2-e100-fold-calib,B;D,sweep,waiting,0,0,5,checkpoints/K/K-T-yolo11n-confusion_r10_s2-e100-fold-calib-p10/eval-confusion_r10_s2/DONE,output not finished,0.39
+S-confusion_r10_s2-T-yolo11n-confusion_r10_s2-e100-nm_silu-calib,B;D,sweep,waiting,0,0,5,checkpoints/K/K-T-yolo11n-confusion_r10_s2-e100-nm_silu-calib-p10/eval-confusion_r10_s2/DONE,output not finished,0.39
+S-confusion_r10_s2-T-yolo11n-confusion_r10_s2-e100-bn_prune-calib,B;D,sweep,waiting,0,0,5,checkpoints/K/K-T-yolo11n-confusion_r10_s2-e100-bn_prune-calib-p10/eval-confusion_r10_s2/DONE,output not finished,0.39
+S-confusion_r10_s2-T-yolo11n-confusion_r10_s2-e100-int8,B;D,sweep,waiting,0,0,1,checkpoints/K/K-T-yolo11n-confusion_r10_s2-e100-int8/eval-confusion_r10_s2/DONE,output not finished,0.073
+S-confusion_r10_s2-T-yolo11n-confusion_r10_s2-e100-int4,B;D,sweep,waiting,0,0,1,checkpoints/K/K-T-yolo11n-confusion_r10_s2-e100-int4/eval-confusion_r10_s2/DONE,output not finished,0.073
+S-uniform_r10_s0-T-yolo11n-uniform_r10_s0-e100-fold-ar,B,sweep,waiting,0,0,5,checkpoints/K/K-T-yolo11n-uniform_r10_s0-e100-fold-ar-p10/eval-uniform_r10_s0/DONE,output not finished,0.365
+S-uniform_r10_s0-T-yolo11n-uniform_r10_s0-e100-fold-calib,B,sweep,waiting,0,0,5,checkpoints/K/K-T-yolo11n-uniform_r10_s0-e100-fold-calib-p10/eval-uniform_r10_s0/DONE,output not finished,0.39
+S-uniform_r10_s0-T-yolo11n-uniform_r10_s0-e100-nm_silu-calib,B,sweep,waiting,0,0,5,checkpoints/K/K-T-yolo11n-uniform_r10_s0-e100-nm_silu-calib-p10/eval-uniform_r10_s0/DONE,output not finished,0.39
+S-uniform_r10_s0-T-yolo11n-uniform_r10_s0-e100-bn_prune-calib,B,sweep,waiting,0,0,5,checkpoints/K/K-T-yolo11n-uniform_r10_s0-e100-bn_prune-calib-p10/eval-uniform_r10_s0/DONE,output not finished,0.39
+S-uniform_r10_s0-T-yolo11n-uniform_r10_s0-e100-int8,B,sweep,waiting,0,0,1,checkpoints/K/K-T-yolo11n-uniform_r10_s0-e100-int8/eval-uniform_r10_s0/DONE,output not finished,0.073
+S-uniform_r10_s0-T-yolo11n-uniform_r10_s0-e100-int4,B,sweep,waiting,0,0,1,checkpoints/K/K-T-yolo11n-uniform_r10_s0-e100-int4/eval-uniform_r10_s0/DONE,output not finished,0.073
+S-uniform_r10_s1-T-yolo11n-uniform_r10_s1-e100-fold-ar,B,sweep,waiting,0,0,5,checkpoints/K/K-T-yolo11n-uniform_r10_s1-e100-fold-ar-p10/eval-uniform_r10_s1/DONE,output not finished,0.365
+S-uniform_r10_s1-T-yolo11n-uniform_r10_s1-e100-fold-calib,B,sweep,waiting,0,0,5,checkpoints/K/K-T-yolo11n-uniform_r10_s1-e100-fold-calib-p10/eval-uniform_r10_s1/DONE,output not finished,0.39
+S-uniform_r10_s1-T-yolo11n-uniform_r10_s1-e100-nm_silu-calib,B,sweep,waiting,0,0,5,checkpoints/K/K-T-yolo11n-uniform_r10_s1-e100-nm_silu-calib-p10/eval-uniform_r10_s1/DONE,output not finished,0.39
+S-uniform_r10_s1-T-yolo11n-uniform_r10_s1-e100-bn_prune-calib,B,sweep,waiting,0,0,5,checkpoints/K/K-T-yolo11n-uniform_r10_s1-e100-bn_prune-calib-p10/eval-uniform_r10_s1/DONE,output not finished,0.39
+S-uniform_r10_s1-T-yolo11n-uniform_r10_s1-e100-int8,B,sweep,waiting,0,0,1,checkpoints/K/K-T-yolo11n-uniform_r10_s1-e100-int8/eval-uniform_r10_s1/DONE,output not finished,0.073
+S-uniform_r10_s1-T-yolo11n-uniform_r10_s1-e100-int4,B,sweep,waiting,0,0,1,checkpoints/K/K-T-yolo11n-uniform_r10_s1-e100-int4/eval-uniform_r10_s1/DONE,output not finished,0.073
+S-uniform_r10_s2-T-yolo11n-uniform_r10_s2-e100-fold-ar,B,sweep,waiting,0,0,5,checkpoints/K/K-T-yolo11n-uniform_r10_s2-e100-fold-ar-p10/eval-uniform_r10_s2/DONE,output not finished,0.365
+S-uniform_r10_s2-T-yolo11n-uniform_r10_s2-e100-fold-calib,B,sweep,waiting,0,0,5,checkpoints/K/K-T-yolo11n-uniform_r10_s2-e100-fold-calib-p10/eval-uniform_r10_s2/DONE,output not finished,0.39
+S-uniform_r10_s2-T-yolo11n-uniform_r10_s2-e100-nm_silu-calib,B,sweep,waiting,0,0,5,checkpoints/K/K-T-yolo11n-uniform_r10_s2-e100-nm_silu-calib-p10/eval-uniform_r10_s2/DONE,output not finished,0.39
+S-uniform_r10_s2-T-yolo11n-uniform_r10_s2-e100-bn_prune-calib,B,sweep,waiting,0,0,5,checkpoints/K/K-T-yolo11n-uniform_r10_s2-e100-bn_prune-calib-p10/eval-uniform_r10_s2/DONE,output not finished,0.39
+S-uniform_r10_s2-T-yolo11n-uniform_r10_s2-e100-int8,B,sweep,waiting,0,0,1,checkpoints/K/K-T-yolo11n-uniform_r10_s2-e100-int8/eval-uniform_r10_s2/DONE,output not finished,0.073
+S-uniform_r10_s2-T-yolo11n-uniform_r10_s2-e100-int4,B,sweep,waiting,0,0,1,checkpoints/K/K-T-yolo11n-uniform_r10_s2-e100-int4/eval-uniform_r10_s2/DONE,output not finished,0.073
+S-confusion_r10_s0-T-yolov8n-retain_r10_s0-e100-fold-ar,B;D,ref,waiting,0,0,0,,mild of yolov8n is not decided yet,0.193
+S-confusion_r10_s0-T-yolov8n-retain_r10_s0-e100-fold-calib,B;D,ref,waiting,0,0,0,,mild of yolov8n is not decided yet,0.218
+S-confusion_r10_s0-T-yolov8n-retain_r10_s0-e100-nm_silu-calib,B;D,ref,waiting,0,0,0,,mild of yolov8n is not decided yet,0.218
+S-confusion_r10_s0-T-yolov8n-retain_r10_s0-e100-bn_prune-calib,B;D,ref,waiting,0,0,0,,mild of yolov8n is not decided yet,0.218
+S-confusion_r10_s0-T-yolov8n-retain_r10_s0-e100-int8,B;D,ref,waiting,0,0,0,,mild of yolov8n is not decided yet,0.009
+S-confusion_r10_s0-T-yolov8n-retain_r10_s0-e100-int4,B;D,ref,waiting,0,0,0,,mild of yolov8n is not decided yet,0.009
+S-confusion_r10_s1-T-yolov8n-retain_r10_s1-e100-fold-ar,B;D,ref,waiting,0,0,0,,mild of yolov8n is not decided yet,0.193
+S-confusion_r10_s1-T-yolov8n-retain_r10_s1-e100-fold-calib,B;D,ref,waiting,0,0,0,,mild of yolov8n is not decided yet,0.218
+S-confusion_r10_s1-T-yolov8n-retain_r10_s1-e100-nm_silu-calib,B;D,ref,waiting,0,0,0,,mild of yolov8n is not decided yet,0.218
+S-confusion_r10_s1-T-yolov8n-retain_r10_s1-e100-bn_prune-calib,B;D,ref,waiting,0,0,0,,mild of yolov8n is not decided yet,0.218
+S-confusion_r10_s1-T-yolov8n-retain_r10_s1-e100-int8,B;D,ref,waiting,0,0,0,,mild of yolov8n is not decided yet,0.009
+S-confusion_r10_s1-T-yolov8n-retain_r10_s1-e100-int4,B;D,ref,waiting,0,0,0,,mild of yolov8n is not decided yet,0.009
+S-confusion_r10_s2-T-yolov8n-retain_r10_s2-e100-fold-ar,B;D,ref,waiting,0,0,0,,mild of yolov8n is not decided yet,0.193
+S-confusion_r10_s2-T-yolov8n-retain_r10_s2-e100-fold-calib,B;D,ref,waiting,0,0,0,,mild of yolov8n is not decided yet,0.218
+S-confusion_r10_s2-T-yolov8n-retain_r10_s2-e100-nm_silu-calib,B;D,ref,waiting,0,0,0,,mild of yolov8n is not decided yet,0.218
+S-confusion_r10_s2-T-yolov8n-retain_r10_s2-e100-bn_prune-calib,B;D,ref,waiting,0,0,0,,mild of yolov8n is not decided yet,0.218
+S-confusion_r10_s2-T-yolov8n-retain_r10_s2-e100-int8,B;D,ref,waiting,0,0,0,,mild of yolov8n is not decided yet,0.009
+S-confusion_r10_s2-T-yolov8n-retain_r10_s2-e100-int4,B;D,ref,waiting,0,0,0,,mild of yolov8n is not decided yet,0.009
+S-confusion_r10_s0-T-yolo11n-retain_r10_s0-e100-fold-ar,B;D,ref,waiting,0,0,0,,mild of yolo11n is not decided yet,0.193
+S-confusion_r10_s0-T-yolo11n-retain_r10_s0-e100-fold-calib,B;D,ref,waiting,0,0,0,,mild of yolo11n is not decided yet,0.218
+S-confusion_r10_s0-T-yolo11n-retain_r10_s0-e100-nm_silu-calib,B;D,ref,waiting,0,0,0,,mild of yolo11n is not decided yet,0.218
+S-confusion_r10_s0-T-yolo11n-retain_r10_s0-e100-bn_prune-calib,B;D,ref,waiting,0,0,0,,mild of yolo11n is not decided yet,0.218
+S-confusion_r10_s0-T-yolo11n-retain_r10_s0-e100-int8,B;D,ref,waiting,0,0,0,,mild of yolo11n is not decided yet,0.009
+S-confusion_r10_s0-T-yolo11n-retain_r10_s0-e100-int4,B;D,ref,waiting,0,0,0,,mild of yolo11n is not decided yet,0.009
+S-confusion_r10_s1-T-yolo11n-retain_r10_s1-e100-fold-ar,B;D,ref,waiting,0,0,0,,mild of yolo11n is not decided yet,0.193
+S-confusion_r10_s1-T-yolo11n-retain_r10_s1-e100-fold-calib,B;D,ref,waiting,0,0,0,,mild of yolo11n is not decided yet,0.218
+S-confusion_r10_s1-T-yolo11n-retain_r10_s1-e100-nm_silu-calib,B;D,ref,waiting,0,0,0,,mild of yolo11n is not decided yet,0.218
+S-confusion_r10_s1-T-yolo11n-retain_r10_s1-e100-bn_prune-calib,B;D,ref,waiting,0,0,0,,mild of yolo11n is not decided yet,0.218
+S-confusion_r10_s1-T-yolo11n-retain_r10_s1-e100-int8,B;D,ref,waiting,0,0,0,,mild of yolo11n is not decided yet,0.009
+S-confusion_r10_s1-T-yolo11n-retain_r10_s1-e100-int4,B;D,ref,waiting,0,0,0,,mild of yolo11n is not decided yet,0.009
+S-confusion_r10_s2-T-yolo11n-retain_r10_s2-e100-fold-ar,B;D,ref,waiting,0,0,0,,mild of yolo11n is not decided yet,0.193
+S-confusion_r10_s2-T-yolo11n-retain_r10_s2-e100-fold-calib,B;D,ref,waiting,0,0,0,,mild of yolo11n is not decided yet,0.218
+S-confusion_r10_s2-T-yolo11n-retain_r10_s2-e100-nm_silu-calib,B;D,ref,waiting,0,0,0,,mild of yolo11n is not decided yet,0.218
+S-confusion_r10_s2-T-yolo11n-retain_r10_s2-e100-bn_prune-calib,B;D,ref,waiting,0,0,0,,mild of yolo11n is not decided yet,0.218
+S-confusion_r10_s2-T-yolo11n-retain_r10_s2-e100-int8,B;D,ref,waiting,0,0,0,,mild of yolo11n is not decided yet,0.009
+S-confusion_r10_s2-T-yolo11n-retain_r10_s2-e100-int4,B;D,ref,waiting,0,0,0,,mild of yolo11n is not decided yet,0.009
+S-confusion_r10_s0-T-yolov8n-confusion_r10_s0-e100-fold-none,B,ablation,waiting,0,0,5,checkpoints/K/K-T-yolov8n-confusion_r10_s0-e100-fold-none-p10/eval-confusion_r10_s0/DONE,output not finished,0.365
+S-confusion_r10_s0-T-yolov8n-confusion_r10_s0-e100-nm_vanilla-calib,B,ablation,waiting,0,0,5,checkpoints/K/K-T-yolov8n-confusion_r10_s0-e100-nm_vanilla-calib-p10/eval-confusion_r10_s0/DONE,output not finished,0.39
+S-confusion_r10_s0-T-yolov8n-confusion_r10_s0-e100-nm_silu_noshift-calib,B,ablation,waiting,0,0,5,checkpoints/K/K-T-yolov8n-confusion_r10_s0-e100-nm_silu_noshift-calib-p10/eval-confusion_r10_s0/DONE,output not finished,0.39
+G-confusion_r10_s0-T-yolov8n-confusion_r10_s0-e100,B;D,ablation,waiting,0,0,0,,strong of yolov8n is not decided yet,0.949
+S-confusion_r10_s1-T-yolov8n-confusion_r10_s1-e100-fold-none,B,ablation,waiting,0,0,5,checkpoints/K/K-T-yolov8n-confusion_r10_s1-e100-fold-none-p10/eval-confusion_r10_s1/DONE,output not finished,0.365
+S-confusion_r10_s1-T-yolov8n-confusion_r10_s1-e100-nm_vanilla-calib,B,ablation,waiting,0,0,5,checkpoints/K/K-T-yolov8n-confusion_r10_s1-e100-nm_vanilla-calib-p10/eval-confusion_r10_s1/DONE,output not finished,0.39
+S-confusion_r10_s1-T-yolov8n-confusion_r10_s1-e100-nm_silu_noshift-calib,B,ablation,waiting,0,0,5,checkpoints/K/K-T-yolov8n-confusion_r10_s1-e100-nm_silu_noshift-calib-p10/eval-confusion_r10_s1/DONE,output not finished,0.39
+G-confusion_r10_s1-T-yolov8n-confusion_r10_s1-e100,B;D,ablation,waiting,0,0,0,,strong of yolov8n is not decided yet,0.949
+S-confusion_r10_s2-T-yolov8n-confusion_r10_s2-e100-fold-none,B,ablation,waiting,0,0,5,checkpoints/K/K-T-yolov8n-confusion_r10_s2-e100-fold-none-p10/eval-confusion_r10_s2/DONE,output not finished,0.365
+S-confusion_r10_s2-T-yolov8n-confusion_r10_s2-e100-nm_vanilla-calib,B,ablation,waiting,0,0,5,checkpoints/K/K-T-yolov8n-confusion_r10_s2-e100-nm_vanilla-calib-p10/eval-confusion_r10_s2/DONE,output not finished,0.39
+S-confusion_r10_s2-T-yolov8n-confusion_r10_s2-e100-nm_silu_noshift-calib,B,ablation,waiting,0,0,5,checkpoints/K/K-T-yolov8n-confusion_r10_s2-e100-nm_silu_noshift-calib-p10/eval-confusion_r10_s2/DONE,output not finished,0.39
+G-confusion_r10_s2-T-yolov8n-confusion_r10_s2-e100,B;D,ablation,waiting,0,0,0,,strong of yolov8n is not decided yet,0.949
+S-confusion_r10_s0-T-yolo11n-confusion_r10_s0-e100-fold-none,B,ablation,waiting,0,0,5,checkpoints/K/K-T-yolo11n-confusion_r10_s0-e100-fold-none-p10/eval-confusion_r10_s0/DONE,output not finished,0.365
+S-confusion_r10_s0-T-yolo11n-confusion_r10_s0-e100-nm_vanilla-calib,B,ablation,waiting,0,0,5,checkpoints/K/K-T-yolo11n-confusion_r10_s0-e100-nm_vanilla-calib-p10/eval-confusion_r10_s0/DONE,output not finished,0.39
+S-confusion_r10_s0-T-yolo11n-confusion_r10_s0-e100-nm_silu_noshift-calib,B,ablation,waiting,0,0,5,checkpoints/K/K-T-yolo11n-confusion_r10_s0-e100-nm_silu_noshift-calib-p10/eval-confusion_r10_s0/DONE,output not finished,0.39
+G-confusion_r10_s0-T-yolo11n-confusion_r10_s0-e100,B;D,ablation,waiting,0,0,0,,strong of yolo11n is not decided yet,0.949
+S-confusion_r10_s1-T-yolo11n-confusion_r10_s1-e100-fold-none,B,ablation,waiting,0,0,5,checkpoints/K/K-T-yolo11n-confusion_r10_s1-e100-fold-none-p10/eval-confusion_r10_s1/DONE,output not finished,0.365
+S-confusion_r10_s1-T-yolo11n-confusion_r10_s1-e100-nm_vanilla-calib,B,ablation,waiting,0,0,5,checkpoints/K/K-T-yolo11n-confusion_r10_s1-e100-nm_vanilla-calib-p10/eval-confusion_r10_s1/DONE,output not finished,0.39
+S-confusion_r10_s1-T-yolo11n-confusion_r10_s1-e100-nm_silu_noshift-calib,B,ablation,waiting,0,0,5,checkpoints/K/K-T-yolo11n-confusion_r10_s1-e100-nm_silu_noshift-calib-p10/eval-confusion_r10_s1/DONE,output not finished,0.39
+G-confusion_r10_s1-T-yolo11n-confusion_r10_s1-e100,B;D,ablation,waiting,0,0,0,,strong of yolo11n is not decided yet,0.949
+S-confusion_r10_s2-T-yolo11n-confusion_r10_s2-e100-fold-none,B,ablation,waiting,0,0,5,checkpoints/K/K-T-yolo11n-confusion_r10_s2-e100-fold-none-p10/eval-confusion_r10_s2/DONE,output not finished,0.365
+S-confusion_r10_s2-T-yolo11n-confusion_r10_s2-e100-nm_vanilla-calib,B,ablation,waiting,0,0,5,checkpoints/K/K-T-yolo11n-confusion_r10_s2-e100-nm_vanilla-calib-p10/eval-confusion_r10_s2/DONE,output not finished,0.39
+S-confusion_r10_s2-T-yolo11n-confusion_r10_s2-e100-nm_silu_noshift-calib,B,ablation,waiting,0,0,5,checkpoints/K/K-T-yolo11n-confusion_r10_s2-e100-nm_silu_noshift-calib-p10/eval-confusion_r10_s2/DONE,output not finished,0.39
+G-confusion_r10_s2-T-yolo11n-confusion_r10_s2-e100,B;D,ablation,waiting,0,0,0,,strong of yolo11n is not decided yet,0.949
+B-rec-T-yolov8n-confusion_r10_s0-e100-fold-ar-mild,B,recovery,waiting,0,0,0,,mild of yolov8n is not decided yet,0.243
+B-rec-T-yolov8n-confusion_r10_s0-e100-fold-ar-strong,B,recovery,waiting,0,0,0,,strong of yolov8n is not decided yet,0.243
+B-rec-T-yolov8n-confusion_r10_s0-e100-nm_silu-calib-mild,B,recovery,waiting,0,0,0,,mild of yolov8n is not decided yet,0.248
+B-rec-T-yolov8n-confusion_r10_s0-e100-nm_silu-calib-strong,B,recovery,waiting,0,0,0,,strong of yolov8n is not decided yet,0.248
+B-rec-T-yolov8n-confusion_r10_s0-e100-bn_prune-calib-mild,B,recovery,waiting,0,0,0,,mild of yolov8n is not decided yet,0.248
+B-rec-T-yolov8n-confusion_r10_s0-e100-bn_prune-calib-strong,B,recovery,waiting,0,0,0,,strong of yolov8n is not decided yet,0.248
+B-rec-T-yolov8n-confusion_r10_s1-e100-fold-ar-mild,B,recovery,waiting,0,0,0,,mild of yolov8n is not decided yet,0.243
+B-rec-T-yolov8n-confusion_r10_s1-e100-fold-ar-strong,B,recovery,waiting,0,0,0,,strong of yolov8n is not decided yet,0.243
+B-rec-T-yolov8n-confusion_r10_s1-e100-nm_silu-calib-mild,B,recovery,waiting,0,0,0,,mild of yolov8n is not decided yet,0.248
+B-rec-T-yolov8n-confusion_r10_s1-e100-nm_silu-calib-strong,B,recovery,waiting,0,0,0,,strong of yolov8n is not decided yet,0.248
+B-rec-T-yolov8n-confusion_r10_s1-e100-bn_prune-calib-mild,B,recovery,waiting,0,0,0,,mild of yolov8n is not decided yet,0.248
+B-rec-T-yolov8n-confusion_r10_s1-e100-bn_prune-calib-strong,B,recovery,waiting,0,0,0,,strong of yolov8n is not decided yet,0.248
+B-rec-T-yolov8n-confusion_r10_s2-e100-fold-ar-mild,B,recovery,waiting,0,0,0,,mild of yolov8n is not decided yet,0.243
+B-rec-T-yolov8n-confusion_r10_s2-e100-fold-ar-strong,B,recovery,waiting,0,0,0,,strong of yolov8n is not decided yet,0.243
+B-rec-T-yolov8n-confusion_r10_s2-e100-nm_silu-calib-mild,B,recovery,waiting,0,0,0,,mild of yolov8n is not decided yet,0.248
+B-rec-T-yolov8n-confusion_r10_s2-e100-nm_silu-calib-strong,B,recovery,waiting,0,0,0,,strong of yolov8n is not decided yet,0.248
+B-rec-T-yolov8n-confusion_r10_s2-e100-bn_prune-calib-mild,B,recovery,waiting,0,0,0,,mild of yolov8n is not decided yet,0.248
+B-rec-T-yolov8n-confusion_r10_s2-e100-bn_prune-calib-strong,B,recovery,waiting,0,0,0,,strong of yolov8n is not decided yet,0.248
+B-rec-T-yolov8n-uniform_r10_s0-e100-fold-ar-mild,B,recovery,waiting,0,0,0,,mild of yolov8n is not decided yet,0.243
+B-rec-T-yolov8n-uniform_r10_s0-e100-fold-ar-strong,B,recovery,waiting,0,0,0,,strong of yolov8n is not decided yet,0.243
+B-rec-T-yolov8n-uniform_r10_s0-e100-nm_silu-calib-mild,B,recovery,waiting,0,0,0,,mild of yolov8n is not decided yet,0.248
+B-rec-T-yolov8n-uniform_r10_s0-e100-nm_silu-calib-strong,B,recovery,waiting,0,0,0,,strong of yolov8n is not decided yet,0.248
+B-rec-T-yolov8n-uniform_r10_s0-e100-bn_prune-calib-mild,B,recovery,waiting,0,0,0,,mild of yolov8n is not decided yet,0.248
+B-rec-T-yolov8n-uniform_r10_s0-e100-bn_prune-calib-strong,B,recovery,waiting,0,0,0,,strong of yolov8n is not decided yet,0.248
+B-rec-T-yolov8n-uniform_r10_s1-e100-fold-ar-mild,B,recovery,waiting,0,0,0,,mild of yolov8n is not decided yet,0.243
+B-rec-T-yolov8n-uniform_r10_s1-e100-fold-ar-strong,B,recovery,waiting,0,0,0,,strong of yolov8n is not decided yet,0.243
+B-rec-T-yolov8n-uniform_r10_s1-e100-nm_silu-calib-mild,B,recovery,waiting,0,0,0,,mild of yolov8n is not decided yet,0.248
+B-rec-T-yolov8n-uniform_r10_s1-e100-nm_silu-calib-strong,B,recovery,waiting,0,0,0,,strong of yolov8n is not decided yet,0.248
+B-rec-T-yolov8n-uniform_r10_s1-e100-bn_prune-calib-mild,B,recovery,waiting,0,0,0,,mild of yolov8n is not decided yet,0.248
+B-rec-T-yolov8n-uniform_r10_s1-e100-bn_prune-calib-strong,B,recovery,waiting,0,0,0,,strong of yolov8n is not decided yet,0.248
+B-rec-T-yolov8n-uniform_r10_s2-e100-fold-ar-mild,B,recovery,waiting,0,0,0,,mild of yolov8n is not decided yet,0.243
+B-rec-T-yolov8n-uniform_r10_s2-e100-fold-ar-strong,B,recovery,waiting,0,0,0,,strong of yolov8n is not decided yet,0.243
+B-rec-T-yolov8n-uniform_r10_s2-e100-nm_silu-calib-mild,B,recovery,waiting,0,0,0,,mild of yolov8n is not decided yet,0.248
+B-rec-T-yolov8n-uniform_r10_s2-e100-nm_silu-calib-strong,B,recovery,waiting,0,0,0,,strong of yolov8n is not decided yet,0.248
+B-rec-T-yolov8n-uniform_r10_s2-e100-bn_prune-calib-mild,B,recovery,waiting,0,0,0,,mild of yolov8n is not decided yet,0.248
+B-rec-T-yolov8n-uniform_r10_s2-e100-bn_prune-calib-strong,B,recovery,waiting,0,0,0,,strong of yolov8n is not decided yet,0.248
+B-rec-T-yolo11n-confusion_r10_s0-e100-fold-ar-mild,B,recovery,waiting,0,0,0,,mild of yolo11n is not decided yet,0.243
+B-rec-T-yolo11n-confusion_r10_s0-e100-fold-ar-strong,B,recovery,waiting,0,0,0,,strong of yolo11n is not decided yet,0.243
+B-rec-T-yolo11n-confusion_r10_s0-e100-nm_silu-calib-mild,B,recovery,waiting,0,0,0,,mild of yolo11n is not decided yet,0.248
+B-rec-T-yolo11n-confusion_r10_s0-e100-nm_silu-calib-strong,B,recovery,waiting,0,0,0,,strong of yolo11n is not decided yet,0.248
+B-rec-T-yolo11n-confusion_r10_s0-e100-bn_prune-calib-mild,B,recovery,waiting,0,0,0,,mild of yolo11n is not decided yet,0.248
+B-rec-T-yolo11n-confusion_r10_s0-e100-bn_prune-calib-strong,B,recovery,waiting,0,0,0,,strong of yolo11n is not decided yet,0.248
+B-rec-T-yolo11n-confusion_r10_s1-e100-fold-ar-mild,B,recovery,waiting,0,0,0,,mild of yolo11n is not decided yet,0.243
+B-rec-T-yolo11n-confusion_r10_s1-e100-fold-ar-strong,B,recovery,waiting,0,0,0,,strong of yolo11n is not decided yet,0.243
+B-rec-T-yolo11n-confusion_r10_s1-e100-nm_silu-calib-mild,B,recovery,waiting,0,0,0,,mild of yolo11n is not decided yet,0.248
+B-rec-T-yolo11n-confusion_r10_s1-e100-nm_silu-calib-strong,B,recovery,waiting,0,0,0,,strong of yolo11n is not decided yet,0.248
+B-rec-T-yolo11n-confusion_r10_s1-e100-bn_prune-calib-mild,B,recovery,waiting,0,0,0,,mild of yolo11n is not decided yet,0.248
+B-rec-T-yolo11n-confusion_r10_s1-e100-bn_prune-calib-strong,B,recovery,waiting,0,0,0,,strong of yolo11n is not decided yet,0.248
+B-rec-T-yolo11n-confusion_r10_s2-e100-fold-ar-mild,B,recovery,waiting,0,0,0,,mild of yolo11n is not decided yet,0.243
+B-rec-T-yolo11n-confusion_r10_s2-e100-fold-ar-strong,B,recovery,waiting,0,0,0,,strong of yolo11n is not decided yet,0.243
+B-rec-T-yolo11n-confusion_r10_s2-e100-nm_silu-calib-mild,B,recovery,waiting,0,0,0,,mild of yolo11n is not decided yet,0.248
+B-rec-T-yolo11n-confusion_r10_s2-e100-nm_silu-calib-strong,B,recovery,waiting,0,0,0,,strong of yolo11n is not decided yet,0.248
+B-rec-T-yolo11n-confusion_r10_s2-e100-bn_prune-calib-mild,B,recovery,waiting,0,0,0,,mild of yolo11n is not decided yet,0.248
+B-rec-T-yolo11n-confusion_r10_s2-e100-bn_prune-calib-strong,B,recovery,waiting,0,0,0,,strong of yolo11n is not decided yet,0.248
+B-rec-T-yolo11n-uniform_r10_s0-e100-fold-ar-mild,B,recovery,waiting,0,0,0,,mild of yolo11n is not decided yet,0.243
+B-rec-T-yolo11n-uniform_r10_s0-e100-fold-ar-strong,B,recovery,waiting,0,0,0,,strong of yolo11n is not decided yet,0.243
+B-rec-T-yolo11n-uniform_r10_s0-e100-nm_silu-calib-mild,B,recovery,waiting,0,0,0,,mild of yolo11n is not decided yet,0.248
+B-rec-T-yolo11n-uniform_r10_s0-e100-nm_silu-calib-strong,B,recovery,waiting,0,0,0,,strong of yolo11n is not decided yet,0.248
+B-rec-T-yolo11n-uniform_r10_s0-e100-bn_prune-calib-mild,B,recovery,waiting,0,0,0,,mild of yolo11n is not decided yet,0.248
+B-rec-T-yolo11n-uniform_r10_s0-e100-bn_prune-calib-strong,B,recovery,waiting,0,0,0,,strong of yolo11n is not decided yet,0.248
+B-rec-T-yolo11n-uniform_r10_s1-e100-fold-ar-mild,B,recovery,waiting,0,0,0,,mild of yolo11n is not decided yet,0.243
+B-rec-T-yolo11n-uniform_r10_s1-e100-fold-ar-strong,B,recovery,waiting,0,0,0,,strong of yolo11n is not decided yet,0.243
+B-rec-T-yolo11n-uniform_r10_s1-e100-nm_silu-calib-mild,B,recovery,waiting,0,0,0,,mild of yolo11n is not decided yet,0.248
+B-rec-T-yolo11n-uniform_r10_s1-e100-nm_silu-calib-strong,B,recovery,waiting,0,0,0,,strong of yolo11n is not decided yet,0.248
+B-rec-T-yolo11n-uniform_r10_s1-e100-bn_prune-calib-mild,B,recovery,waiting,0,0,0,,mild of yolo11n is not decided yet,0.248
+B-rec-T-yolo11n-uniform_r10_s1-e100-bn_prune-calib-strong,B,recovery,waiting,0,0,0,,strong of yolo11n is not decided yet,0.248
+B-rec-T-yolo11n-uniform_r10_s2-e100-fold-ar-mild,B,recovery,waiting,0,0,0,,mild of yolo11n is not decided yet,0.243
+B-rec-T-yolo11n-uniform_r10_s2-e100-fold-ar-strong,B,recovery,waiting,0,0,0,,strong of yolo11n is not decided yet,0.243
+B-rec-T-yolo11n-uniform_r10_s2-e100-nm_silu-calib-mild,B,recovery,waiting,0,0,0,,mild of yolo11n is not decided yet,0.248
+B-rec-T-yolo11n-uniform_r10_s2-e100-nm_silu-calib-strong,B,recovery,waiting,0,0,0,,strong of yolo11n is not decided yet,0.248
+B-rec-T-yolo11n-uniform_r10_s2-e100-bn_prune-calib-mild,B,recovery,waiting,0,0,0,,mild of yolo11n is not decided yet,0.248
+B-rec-T-yolo11n-uniform_r10_s2-e100-bn_prune-calib-strong,B,recovery,waiting,0,0,0,,strong of yolo11n is not decided yet,0.248
+C-RM-yolov8n-confusion_r10_s0-fold-ar-mild,C,RM,waiting,0,0,0,,mild of yolov8n is not decided yet,0.073
+C-OM-yolov8n-confusion_r10_s0-fold-ar-mild,C,OM,waiting,0,0,0,,mild of yolov8n is not decided yet,0.083
+C-UM-yolov8n-confusion_r10_s0-fold-ar-mild-ft,C,UM,waiting,0,0,0,,mild of yolov8n is not decided yet,0.083
+C-UM-yolov8n-confusion_r10_s0-fold-ar-mild-neggrad_plus,C,UM,waiting,0,0,0,,mild of yolov8n is not decided yet,0.083
+C-UM-yolov8n-confusion_r10_s0-fold-ar-mild-scrub,C,UM,waiting,0,0,0,,mild of yolov8n is not decided yet,0.083
+C-UM-yolov8n-confusion_r10_s0-fold-ar-mild-ssd,C,UM,waiting,0,0,0,,mild of yolov8n is not decided yet,0.083
+C-MU-yolov8n-confusion_r10_s0-fold-ar-mild-ft,C,MU,waiting,0,0,0,,mild of yolov8n is not decided yet,0.38
+C-MU-yolov8n-confusion_r10_s0-fold-ar-mild-neggrad_plus,C,MU,waiting,0,0,0,,mild of yolov8n is not decided yet,0.38
+C-MU-yolov8n-confusion_r10_s0-fold-ar-mild-scrub,C,MU,waiting,0,0,0,,mild of yolov8n is not decided yet,0.38
+C-MU-yolov8n-confusion_r10_s0-fold-ar-mild-ssd,C,MU,waiting,0,0,0,,mild of yolov8n is not decided yet,0.38
+C-RM-yolov8n-confusion_r10_s0-fold-ar-mild-rec,C,RM,waiting,0,0,0,,mild of yolov8n is not decided yet,0.243
+C-OM-yolov8n-confusion_r10_s0-fold-ar-mild-rec,C,OM,waiting,0,0,0,,mild of yolov8n is not decided yet,0.253
+C-UM-yolov8n-confusion_r10_s0-fold-ar-mild-rec-ft,C,UM,waiting,0,0,0,,mild of yolov8n is not decided yet,0.253
+C-UM-yolov8n-confusion_r10_s0-fold-ar-mild-rec-neggrad_plus,C,UM,waiting,0,0,0,,mild of yolov8n is not decided yet,0.253
+C-UM-yolov8n-confusion_r10_s0-fold-ar-mild-rec-scrub,C,UM,waiting,0,0,0,,mild of yolov8n is not decided yet,0.253
+C-UM-yolov8n-confusion_r10_s0-fold-ar-mild-rec-ssd,C,UM,waiting,0,0,0,,mild of yolov8n is not decided yet,0.253
+C-MU-yolov8n-confusion_r10_s0-fold-ar-mild-rec-ft,C,MU,waiting,0,0,0,,mild of yolov8n is not decided yet,0.38
+C-MU-yolov8n-confusion_r10_s0-fold-ar-mild-rec-neggrad_plus,C,MU,waiting,0,0,0,,mild of yolov8n is not decided yet,0.38
+C-MU-yolov8n-confusion_r10_s0-fold-ar-mild-rec-scrub,C,MU,waiting,0,0,0,,mild of yolov8n is not decided yet,0.38
+C-MU-yolov8n-confusion_r10_s0-fold-ar-mild-rec-ssd,C,MU,waiting,0,0,0,,mild of yolov8n is not decided yet,0.38
+C-RM-yolov8n-confusion_r10_s0-fold-ar-strong,C,RM,waiting,0,0,0,,strong of yolov8n is not decided yet,0.073
+C-OM-yolov8n-confusion_r10_s0-fold-ar-strong,C,OM,waiting,0,0,0,,strong of yolov8n is not decided yet,0.083
+C-UM-yolov8n-confusion_r10_s0-fold-ar-strong-ft,C,UM,waiting,0,0,0,,strong of yolov8n is not decided yet,0.083
+C-UM-yolov8n-confusion_r10_s0-fold-ar-strong-neggrad_plus,C,UM,waiting,0,0,0,,strong of yolov8n is not decided yet,0.083
+C-UM-yolov8n-confusion_r10_s0-fold-ar-strong-scrub,C,UM,waiting,0,0,0,,strong of yolov8n is not decided yet,0.083
+C-UM-yolov8n-confusion_r10_s0-fold-ar-strong-ssd,C,UM,waiting,0,0,0,,strong of yolov8n is not decided yet,0.083
+C-MU-yolov8n-confusion_r10_s0-fold-ar-strong-ft,C,MU,waiting,0,0,0,,strong of yolov8n is not decided yet,0.38
+C-MU-yolov8n-confusion_r10_s0-fold-ar-strong-neggrad_plus,C,MU,waiting,0,0,0,,strong of yolov8n is not decided yet,0.38
+C-MU-yolov8n-confusion_r10_s0-fold-ar-strong-scrub,C,MU,waiting,0,0,0,,strong of yolov8n is not decided yet,0.38
+C-MU-yolov8n-confusion_r10_s0-fold-ar-strong-ssd,C,MU,waiting,0,0,0,,strong of yolov8n is not decided yet,0.38
+C-RM-yolov8n-confusion_r10_s0-fold-ar-strong-rec,C,RM,waiting,0,0,0,,strong of yolov8n is not decided yet,0.243
+C-OM-yolov8n-confusion_r10_s0-fold-ar-strong-rec,C,OM,waiting,0,0,0,,strong of yolov8n is not decided yet,0.253
+C-UM-yolov8n-confusion_r10_s0-fold-ar-strong-rec-ft,C,UM,waiting,0,0,0,,strong of yolov8n is not decided yet,0.253
+C-UM-yolov8n-confusion_r10_s0-fold-ar-strong-rec-neggrad_plus,C,UM,waiting,0,0,0,,strong of yolov8n is not decided yet,0.253
+C-UM-yolov8n-confusion_r10_s0-fold-ar-strong-rec-scrub,C,UM,waiting,0,0,0,,strong of yolov8n is not decided yet,0.253
+C-UM-yolov8n-confusion_r10_s0-fold-ar-strong-rec-ssd,C,UM,waiting,0,0,0,,strong of yolov8n is not decided yet,0.253
+C-MU-yolov8n-confusion_r10_s0-fold-ar-strong-rec-ft,C,MU,waiting,0,0,0,,strong of yolov8n is not decided yet,0.38
+C-MU-yolov8n-confusion_r10_s0-fold-ar-strong-rec-neggrad_plus,C,MU,waiting,0,0,0,,strong of yolov8n is not decided yet,0.38
+C-MU-yolov8n-confusion_r10_s0-fold-ar-strong-rec-scrub,C,MU,waiting,0,0,0,,strong of yolov8n is not decided yet,0.38
+C-MU-yolov8n-confusion_r10_s0-fold-ar-strong-rec-ssd,C,MU,waiting,0,0,0,,strong of yolov8n is not decided yet,0.38
+C-RM-yolov8n-confusion_r10_s0-nm_silu-calib-strong-rec,C,RM,waiting,0,0,0,,strong of yolov8n is not decided yet,0.248
+C-OM-yolov8n-confusion_r10_s0-nm_silu-calib-strong-rec,C,OM,waiting,0,0,0,,strong of yolov8n is not decided yet,0.258
+C-UM-yolov8n-confusion_r10_s0-nm_silu-calib-strong-rec-ft,C,UM,waiting,0,0,0,,strong of yolov8n is not decided yet,0.258
+C-UM-yolov8n-confusion_r10_s0-nm_silu-calib-strong-rec-neggrad_plus,C,UM,waiting,0,0,0,,strong of yolov8n is not decided yet,0.258
+C-UM-yolov8n-confusion_r10_s0-nm_silu-calib-strong-rec-scrub,C,UM,waiting,0,0,0,,strong of yolov8n is not decided yet,0.258
+C-UM-yolov8n-confusion_r10_s0-nm_silu-calib-strong-rec-ssd,C,UM,waiting,0,0,0,,strong of yolov8n is not decided yet,0.258
+C-MU-yolov8n-confusion_r10_s0-nm_silu-calib-strong-rec-ft,C,MU,waiting,0,0,0,,strong of yolov8n is not decided yet,0.38
+C-MU-yolov8n-confusion_r10_s0-nm_silu-calib-strong-rec-neggrad_plus,C,MU,waiting,0,0,0,,strong of yolov8n is not decided yet,0.38
+C-MU-yolov8n-confusion_r10_s0-nm_silu-calib-strong-rec-scrub,C,MU,waiting,0,0,0,,strong of yolov8n is not decided yet,0.38
+C-MU-yolov8n-confusion_r10_s0-nm_silu-calib-strong-rec-ssd,C,MU,waiting,0,0,0,,strong of yolov8n is not decided yet,0.38
+C-RM-yolov8n-confusion_r10_s1-fold-ar-mild,C,RM,waiting,0,0,0,,mild of yolov8n is not decided yet,0.073
+C-OM-yolov8n-confusion_r10_s1-fold-ar-mild,C,OM,waiting,0,0,0,,mild of yolov8n is not decided yet,0.083
+C-UM-yolov8n-confusion_r10_s1-fold-ar-mild-ft,C,UM,waiting,0,0,0,,mild of yolov8n is not decided yet,0.083
+C-UM-yolov8n-confusion_r10_s1-fold-ar-mild-neggrad_plus,C,UM,waiting,0,0,0,,mild of yolov8n is not decided yet,0.083
+C-UM-yolov8n-confusion_r10_s1-fold-ar-mild-scrub,C,UM,waiting,0,0,0,,mild of yolov8n is not decided yet,0.083
+C-UM-yolov8n-confusion_r10_s1-fold-ar-mild-ssd,C,UM,waiting,0,0,0,,mild of yolov8n is not decided yet,0.083
+C-MU-yolov8n-confusion_r10_s1-fold-ar-mild-ft,C,MU,waiting,0,0,0,,mild of yolov8n is not decided yet,0.38
+C-MU-yolov8n-confusion_r10_s1-fold-ar-mild-neggrad_plus,C,MU,waiting,0,0,0,,mild of yolov8n is not decided yet,0.38
+C-MU-yolov8n-confusion_r10_s1-fold-ar-mild-scrub,C,MU,waiting,0,0,0,,mild of yolov8n is not decided yet,0.38
+C-MU-yolov8n-confusion_r10_s1-fold-ar-mild-ssd,C,MU,waiting,0,0,0,,mild of yolov8n is not decided yet,0.38
+C-RM-yolov8n-confusion_r10_s1-fold-ar-mild-rec,C,RM,waiting,0,0,0,,mild of yolov8n is not decided yet,0.243
+C-OM-yolov8n-confusion_r10_s1-fold-ar-mild-rec,C,OM,waiting,0,0,0,,mild of yolov8n is not decided yet,0.253
+C-UM-yolov8n-confusion_r10_s1-fold-ar-mild-rec-ft,C,UM,waiting,0,0,0,,mild of yolov8n is not decided yet,0.253
+C-UM-yolov8n-confusion_r10_s1-fold-ar-mild-rec-neggrad_plus,C,UM,waiting,0,0,0,,mild of yolov8n is not decided yet,0.253
+C-UM-yolov8n-confusion_r10_s1-fold-ar-mild-rec-scrub,C,UM,waiting,0,0,0,,mild of yolov8n is not decided yet,0.253
+C-UM-yolov8n-confusion_r10_s1-fold-ar-mild-rec-ssd,C,UM,waiting,0,0,0,,mild of yolov8n is not decided yet,0.253
+C-MU-yolov8n-confusion_r10_s1-fold-ar-mild-rec-ft,C,MU,waiting,0,0,0,,mild of yolov8n is not decided yet,0.38
+C-MU-yolov8n-confusion_r10_s1-fold-ar-mild-rec-neggrad_plus,C,MU,waiting,0,0,0,,mild of yolov8n is not decided yet,0.38
+C-MU-yolov8n-confusion_r10_s1-fold-ar-mild-rec-scrub,C,MU,waiting,0,0,0,,mild of yolov8n is not decided yet,0.38
+C-MU-yolov8n-confusion_r10_s1-fold-ar-mild-rec-ssd,C,MU,waiting,0,0,0,,mild of yolov8n is not decided yet,0.38
+C-RM-yolov8n-confusion_r10_s1-fold-ar-strong,C,RM,waiting,0,0,0,,strong of yolov8n is not decided yet,0.073
+C-OM-yolov8n-confusion_r10_s1-fold-ar-strong,C,OM,waiting,0,0,0,,strong of yolov8n is not decided yet,0.083
+C-UM-yolov8n-confusion_r10_s1-fold-ar-strong-ft,C,UM,waiting,0,0,0,,strong of yolov8n is not decided yet,0.083
+C-UM-yolov8n-confusion_r10_s1-fold-ar-strong-neggrad_plus,C,UM,waiting,0,0,0,,strong of yolov8n is not decided yet,0.083
+C-UM-yolov8n-confusion_r10_s1-fold-ar-strong-scrub,C,UM,waiting,0,0,0,,strong of yolov8n is not decided yet,0.083
+C-UM-yolov8n-confusion_r10_s1-fold-ar-strong-ssd,C,UM,waiting,0,0,0,,strong of yolov8n is not decided yet,0.083
+C-MU-yolov8n-confusion_r10_s1-fold-ar-strong-ft,C,MU,waiting,0,0,0,,strong of yolov8n is not decided yet,0.38
+C-MU-yolov8n-confusion_r10_s1-fold-ar-strong-neggrad_plus,C,MU,waiting,0,0,0,,strong of yolov8n is not decided yet,0.38
+C-MU-yolov8n-confusion_r10_s1-fold-ar-strong-scrub,C,MU,waiting,0,0,0,,strong of yolov8n is not decided yet,0.38
+C-MU-yolov8n-confusion_r10_s1-fold-ar-strong-ssd,C,MU,waiting,0,0,0,,strong of yolov8n is not decided yet,0.38
+C-RM-yolov8n-confusion_r10_s1-fold-ar-strong-rec,C,RM,waiting,0,0,0,,strong of yolov8n is not decided yet,0.243
+C-OM-yolov8n-confusion_r10_s1-fold-ar-strong-rec,C,OM,waiting,0,0,0,,strong of yolov8n is not decided yet,0.253
+C-UM-yolov8n-confusion_r10_s1-fold-ar-strong-rec-ft,C,UM,waiting,0,0,0,,strong of yolov8n is not decided yet,0.253
+C-UM-yolov8n-confusion_r10_s1-fold-ar-strong-rec-neggrad_plus,C,UM,waiting,0,0,0,,strong of yolov8n is not decided yet,0.253
+C-UM-yolov8n-confusion_r10_s1-fold-ar-strong-rec-scrub,C,UM,waiting,0,0,0,,strong of yolov8n is not decided yet,0.253
+C-UM-yolov8n-confusion_r10_s1-fold-ar-strong-rec-ssd,C,UM,waiting,0,0,0,,strong of yolov8n is not decided yet,0.253
+C-MU-yolov8n-confusion_r10_s1-fold-ar-strong-rec-ft,C,MU,waiting,0,0,0,,strong of yolov8n is not decided yet,0.38
+C-MU-yolov8n-confusion_r10_s1-fold-ar-strong-rec-neggrad_plus,C,MU,waiting,0,0,0,,strong of yolov8n is not decided yet,0.38
+C-MU-yolov8n-confusion_r10_s1-fold-ar-strong-rec-scrub,C,MU,waiting,0,0,0,,strong of yolov8n is not decided yet,0.38
+C-MU-yolov8n-confusion_r10_s1-fold-ar-strong-rec-ssd,C,MU,waiting,0,0,0,,strong of yolov8n is not decided yet,0.38
+C-RM-yolov8n-confusion_r10_s1-nm_silu-calib-strong-rec,C,RM,waiting,0,0,0,,strong of yolov8n is not decided yet,0.248
+C-OM-yolov8n-confusion_r10_s1-nm_silu-calib-strong-rec,C,OM,waiting,0,0,0,,strong of yolov8n is not decided yet,0.258
+C-UM-yolov8n-confusion_r10_s1-nm_silu-calib-strong-rec-ft,C,UM,waiting,0,0,0,,strong of yolov8n is not decided yet,0.258
+C-UM-yolov8n-confusion_r10_s1-nm_silu-calib-strong-rec-neggrad_plus,C,UM,waiting,0,0,0,,strong of yolov8n is not decided yet,0.258
+C-UM-yolov8n-confusion_r10_s1-nm_silu-calib-strong-rec-scrub,C,UM,waiting,0,0,0,,strong of yolov8n is not decided yet,0.258
+C-UM-yolov8n-confusion_r10_s1-nm_silu-calib-strong-rec-ssd,C,UM,waiting,0,0,0,,strong of yolov8n is not decided yet,0.258
+C-MU-yolov8n-confusion_r10_s1-nm_silu-calib-strong-rec-ft,C,MU,waiting,0,0,0,,strong of yolov8n is not decided yet,0.38
+C-MU-yolov8n-confusion_r10_s1-nm_silu-calib-strong-rec-neggrad_plus,C,MU,waiting,0,0,0,,strong of yolov8n is not decided yet,0.38
+C-MU-yolov8n-confusion_r10_s1-nm_silu-calib-strong-rec-scrub,C,MU,waiting,0,0,0,,strong of yolov8n is not decided yet,0.38
+C-MU-yolov8n-confusion_r10_s1-nm_silu-calib-strong-rec-ssd,C,MU,waiting,0,0,0,,strong of yolov8n is not decided yet,0.38
+C-RM-yolov8n-confusion_r10_s2-fold-ar-mild,C,RM,waiting,0,0,0,,mild of yolov8n is not decided yet,0.073
+C-OM-yolov8n-confusion_r10_s2-fold-ar-mild,C,OM,waiting,0,0,0,,mild of yolov8n is not decided yet,0.083
+C-UM-yolov8n-confusion_r10_s2-fold-ar-mild-ft,C,UM,waiting,0,0,0,,mild of yolov8n is not decided yet,0.083
+C-UM-yolov8n-confusion_r10_s2-fold-ar-mild-neggrad_plus,C,UM,waiting,0,0,0,,mild of yolov8n is not decided yet,0.083
+C-UM-yolov8n-confusion_r10_s2-fold-ar-mild-scrub,C,UM,waiting,0,0,0,,mild of yolov8n is not decided yet,0.083
+C-UM-yolov8n-confusion_r10_s2-fold-ar-mild-ssd,C,UM,waiting,0,0,0,,mild of yolov8n is not decided yet,0.083
+C-MU-yolov8n-confusion_r10_s2-fold-ar-mild-ft,C,MU,waiting,0,0,0,,mild of yolov8n is not decided yet,0.38
+C-MU-yolov8n-confusion_r10_s2-fold-ar-mild-neggrad_plus,C,MU,waiting,0,0,0,,mild of yolov8n is not decided yet,0.38
+C-MU-yolov8n-confusion_r10_s2-fold-ar-mild-scrub,C,MU,waiting,0,0,0,,mild of yolov8n is not decided yet,0.38
+C-MU-yolov8n-confusion_r10_s2-fold-ar-mild-ssd,C,MU,waiting,0,0,0,,mild of yolov8n is not decided yet,0.38
+C-RM-yolov8n-confusion_r10_s2-fold-ar-mild-rec,C,RM,waiting,0,0,0,,mild of yolov8n is not decided yet,0.243
+C-OM-yolov8n-confusion_r10_s2-fold-ar-mild-rec,C,OM,waiting,0,0,0,,mild of yolov8n is not decided yet,0.253
+C-UM-yolov8n-confusion_r10_s2-fold-ar-mild-rec-ft,C,UM,waiting,0,0,0,,mild of yolov8n is not decided yet,0.253
+C-UM-yolov8n-confusion_r10_s2-fold-ar-mild-rec-neggrad_plus,C,UM,waiting,0,0,0,,mild of yolov8n is not decided yet,0.253
+C-UM-yolov8n-confusion_r10_s2-fold-ar-mild-rec-scrub,C,UM,waiting,0,0,0,,mild of yolov8n is not decided yet,0.253
+C-UM-yolov8n-confusion_r10_s2-fold-ar-mild-rec-ssd,C,UM,waiting,0,0,0,,mild of yolov8n is not decided yet,0.253
+C-MU-yolov8n-confusion_r10_s2-fold-ar-mild-rec-ft,C,MU,waiting,0,0,0,,mild of yolov8n is not decided yet,0.38
+C-MU-yolov8n-confusion_r10_s2-fold-ar-mild-rec-neggrad_plus,C,MU,waiting,0,0,0,,mild of yolov8n is not decided yet,0.38
+C-MU-yolov8n-confusion_r10_s2-fold-ar-mild-rec-scrub,C,MU,waiting,0,0,0,,mild of yolov8n is not decided yet,0.38
+C-MU-yolov8n-confusion_r10_s2-fold-ar-mild-rec-ssd,C,MU,waiting,0,0,0,,mild of yolov8n is not decided yet,0.38
+C-RM-yolov8n-confusion_r10_s2-fold-ar-strong,C,RM,waiting,0,0,0,,strong of yolov8n is not decided yet,0.073
+C-OM-yolov8n-confusion_r10_s2-fold-ar-strong,C,OM,waiting,0,0,0,,strong of yolov8n is not decided yet,0.083
+C-UM-yolov8n-confusion_r10_s2-fold-ar-strong-ft,C,UM,waiting,0,0,0,,strong of yolov8n is not decided yet,0.083
+C-UM-yolov8n-confusion_r10_s2-fold-ar-strong-neggrad_plus,C,UM,waiting,0,0,0,,strong of yolov8n is not decided yet,0.083
+C-UM-yolov8n-confusion_r10_s2-fold-ar-strong-scrub,C,UM,waiting,0,0,0,,strong of yolov8n is not decided yet,0.083
+C-UM-yolov8n-confusion_r10_s2-fold-ar-strong-ssd,C,UM,waiting,0,0,0,,strong of yolov8n is not decided yet,0.083
+C-MU-yolov8n-confusion_r10_s2-fold-ar-strong-ft,C,MU,waiting,0,0,0,,strong of yolov8n is not decided yet,0.38
+C-MU-yolov8n-confusion_r10_s2-fold-ar-strong-neggrad_plus,C,MU,waiting,0,0,0,,strong of yolov8n is not decided yet,0.38
+C-MU-yolov8n-confusion_r10_s2-fold-ar-strong-scrub,C,MU,waiting,0,0,0,,strong of yolov8n is not decided yet,0.38
+C-MU-yolov8n-confusion_r10_s2-fold-ar-strong-ssd,C,MU,waiting,0,0,0,,strong of yolov8n is not decided yet,0.38
+C-RM-yolov8n-confusion_r10_s2-fold-ar-strong-rec,C,RM,waiting,0,0,0,,strong of yolov8n is not decided yet,0.243
+C-OM-yolov8n-confusion_r10_s2-fold-ar-strong-rec,C,OM,waiting,0,0,0,,strong of yolov8n is not decided yet,0.253
+C-UM-yolov8n-confusion_r10_s2-fold-ar-strong-rec-ft,C,UM,waiting,0,0,0,,strong of yolov8n is not decided yet,0.253
+C-UM-yolov8n-confusion_r10_s2-fold-ar-strong-rec-neggrad_plus,C,UM,waiting,0,0,0,,strong of yolov8n is not decided yet,0.253
+C-UM-yolov8n-confusion_r10_s2-fold-ar-strong-rec-scrub,C,UM,waiting,0,0,0,,strong of yolov8n is not decided yet,0.253
+C-UM-yolov8n-confusion_r10_s2-fold-ar-strong-rec-ssd,C,UM,waiting,0,0,0,,strong of yolov8n is not decided yet,0.253
+C-MU-yolov8n-confusion_r10_s2-fold-ar-strong-rec-ft,C,MU,waiting,0,0,0,,strong of yolov8n is not decided yet,0.38
+C-MU-yolov8n-confusion_r10_s2-fold-ar-strong-rec-neggrad_plus,C,MU,waiting,0,0,0,,strong of yolov8n is not decided yet,0.38
+C-MU-yolov8n-confusion_r10_s2-fold-ar-strong-rec-scrub,C,MU,waiting,0,0,0,,strong of yolov8n is not decided yet,0.38
+C-MU-yolov8n-confusion_r10_s2-fold-ar-strong-rec-ssd,C,MU,waiting,0,0,0,,strong of yolov8n is not decided yet,0.38
+C-RM-yolov8n-confusion_r10_s2-nm_silu-calib-strong-rec,C,RM,waiting,0,0,0,,strong of yolov8n is not decided yet,0.248
+C-OM-yolov8n-confusion_r10_s2-nm_silu-calib-strong-rec,C,OM,waiting,0,0,0,,strong of yolov8n is not decided yet,0.258
+C-UM-yolov8n-confusion_r10_s2-nm_silu-calib-strong-rec-ft,C,UM,waiting,0,0,0,,strong of yolov8n is not decided yet,0.258
+C-UM-yolov8n-confusion_r10_s2-nm_silu-calib-strong-rec-neggrad_plus,C,UM,waiting,0,0,0,,strong of yolov8n is not decided yet,0.258
+C-UM-yolov8n-confusion_r10_s2-nm_silu-calib-strong-rec-scrub,C,UM,waiting,0,0,0,,strong of yolov8n is not decided yet,0.258
+C-UM-yolov8n-confusion_r10_s2-nm_silu-calib-strong-rec-ssd,C,UM,waiting,0,0,0,,strong of yolov8n is not decided yet,0.258
+C-MU-yolov8n-confusion_r10_s2-nm_silu-calib-strong-rec-ft,C,MU,waiting,0,0,0,,strong of yolov8n is not decided yet,0.38
+C-MU-yolov8n-confusion_r10_s2-nm_silu-calib-strong-rec-neggrad_plus,C,MU,waiting,0,0,0,,strong of yolov8n is not decided yet,0.38
+C-MU-yolov8n-confusion_r10_s2-nm_silu-calib-strong-rec-scrub,C,MU,waiting,0,0,0,,strong of yolov8n is not decided yet,0.38
+C-MU-yolov8n-confusion_r10_s2-nm_silu-calib-strong-rec-ssd,C,MU,waiting,0,0,0,,strong of yolov8n is not decided yet,0.38
+C-RM-yolov8n-confusion_r10_s3-fold-ar-mild,C,RM,waiting,0,0,0,,mild of yolov8n is not decided yet,0.073
+C-OM-yolov8n-confusion_r10_s3-fold-ar-mild,C,OM,waiting,0,0,0,,mild of yolov8n is not decided yet,0.083
+C-UM-yolov8n-confusion_r10_s3-fold-ar-mild-ft,C,UM,waiting,0,0,0,,mild of yolov8n is not decided yet,0.083
+C-UM-yolov8n-confusion_r10_s3-fold-ar-mild-neggrad_plus,C,UM,waiting,0,0,0,,mild of yolov8n is not decided yet,0.083
+C-UM-yolov8n-confusion_r10_s3-fold-ar-mild-scrub,C,UM,waiting,0,0,0,,mild of yolov8n is not decided yet,0.083
+C-UM-yolov8n-confusion_r10_s3-fold-ar-mild-ssd,C,UM,waiting,0,0,0,,mild of yolov8n is not decided yet,0.083
+C-MU-yolov8n-confusion_r10_s3-fold-ar-mild-ft,C,MU,waiting,0,0,0,,mild of yolov8n is not decided yet,0.38
+C-MU-yolov8n-confusion_r10_s3-fold-ar-mild-neggrad_plus,C,MU,waiting,0,0,0,,mild of yolov8n is not decided yet,0.38
+C-MU-yolov8n-confusion_r10_s3-fold-ar-mild-scrub,C,MU,waiting,0,0,0,,mild of yolov8n is not decided yet,0.38
+C-MU-yolov8n-confusion_r10_s3-fold-ar-mild-ssd,C,MU,waiting,0,0,0,,mild of yolov8n is not decided yet,0.38
+C-RM-yolov8n-confusion_r10_s3-fold-ar-mild-rec,C,RM,waiting,0,0,0,,mild of yolov8n is not decided yet,0.243
+C-OM-yolov8n-confusion_r10_s3-fold-ar-mild-rec,C,OM,waiting,0,0,0,,mild of yolov8n is not decided yet,0.253
+C-UM-yolov8n-confusion_r10_s3-fold-ar-mild-rec-ft,C,UM,waiting,0,0,0,,mild of yolov8n is not decided yet,0.253
+C-UM-yolov8n-confusion_r10_s3-fold-ar-mild-rec-neggrad_plus,C,UM,waiting,0,0,0,,mild of yolov8n is not decided yet,0.253
+C-UM-yolov8n-confusion_r10_s3-fold-ar-mild-rec-scrub,C,UM,waiting,0,0,0,,mild of yolov8n is not decided yet,0.253
+C-UM-yolov8n-confusion_r10_s3-fold-ar-mild-rec-ssd,C,UM,waiting,0,0,0,,mild of yolov8n is not decided yet,0.253
+C-MU-yolov8n-confusion_r10_s3-fold-ar-mild-rec-ft,C,MU,waiting,0,0,0,,mild of yolov8n is not decided yet,0.38
+C-MU-yolov8n-confusion_r10_s3-fold-ar-mild-rec-neggrad_plus,C,MU,waiting,0,0,0,,mild of yolov8n is not decided yet,0.38
+C-MU-yolov8n-confusion_r10_s3-fold-ar-mild-rec-scrub,C,MU,waiting,0,0,0,,mild of yolov8n is not decided yet,0.38
+C-MU-yolov8n-confusion_r10_s3-fold-ar-mild-rec-ssd,C,MU,waiting,0,0,0,,mild of yolov8n is not decided yet,0.38
+C-RM-yolov8n-confusion_r10_s3-fold-ar-strong,C,RM,waiting,0,0,0,,strong of yolov8n is not decided yet,0.073
+C-OM-yolov8n-confusion_r10_s3-fold-ar-strong,C,OM,waiting,0,0,0,,strong of yolov8n is not decided yet,0.083
+C-UM-yolov8n-confusion_r10_s3-fold-ar-strong-ft,C,UM,waiting,0,0,0,,strong of yolov8n is not decided yet,0.083
+C-UM-yolov8n-confusion_r10_s3-fold-ar-strong-neggrad_plus,C,UM,waiting,0,0,0,,strong of yolov8n is not decided yet,0.083
+C-UM-yolov8n-confusion_r10_s3-fold-ar-strong-scrub,C,UM,waiting,0,0,0,,strong of yolov8n is not decided yet,0.083
+C-UM-yolov8n-confusion_r10_s3-fold-ar-strong-ssd,C,UM,waiting,0,0,0,,strong of yolov8n is not decided yet,0.083
+C-MU-yolov8n-confusion_r10_s3-fold-ar-strong-ft,C,MU,waiting,0,0,0,,strong of yolov8n is not decided yet,0.38
+C-MU-yolov8n-confusion_r10_s3-fold-ar-strong-neggrad_plus,C,MU,waiting,0,0,0,,strong of yolov8n is not decided yet,0.38
+C-MU-yolov8n-confusion_r10_s3-fold-ar-strong-scrub,C,MU,waiting,0,0,0,,strong of yolov8n is not decided yet,0.38
+C-MU-yolov8n-confusion_r10_s3-fold-ar-strong-ssd,C,MU,waiting,0,0,0,,strong of yolov8n is not decided yet,0.38
+C-RM-yolov8n-confusion_r10_s3-fold-ar-strong-rec,C,RM,waiting,0,0,0,,strong of yolov8n is not decided yet,0.243
+C-OM-yolov8n-confusion_r10_s3-fold-ar-strong-rec,C,OM,waiting,0,0,0,,strong of yolov8n is not decided yet,0.253
+C-UM-yolov8n-confusion_r10_s3-fold-ar-strong-rec-ft,C,UM,waiting,0,0,0,,strong of yolov8n is not decided yet,0.253
+C-UM-yolov8n-confusion_r10_s3-fold-ar-strong-rec-neggrad_plus,C,UM,waiting,0,0,0,,strong of yolov8n is not decided yet,0.253
+C-UM-yolov8n-confusion_r10_s3-fold-ar-strong-rec-scrub,C,UM,waiting,0,0,0,,strong of yolov8n is not decided yet,0.253
+C-UM-yolov8n-confusion_r10_s3-fold-ar-strong-rec-ssd,C,UM,waiting,0,0,0,,strong of yolov8n is not decided yet,0.253
+C-MU-yolov8n-confusion_r10_s3-fold-ar-strong-rec-ft,C,MU,waiting,0,0,0,,strong of yolov8n is not decided yet,0.38
+C-MU-yolov8n-confusion_r10_s3-fold-ar-strong-rec-neggrad_plus,C,MU,waiting,0,0,0,,strong of yolov8n is not decided yet,0.38
+C-MU-yolov8n-confusion_r10_s3-fold-ar-strong-rec-scrub,C,MU,waiting,0,0,0,,strong of yolov8n is not decided yet,0.38
+C-MU-yolov8n-confusion_r10_s3-fold-ar-strong-rec-ssd,C,MU,waiting,0,0,0,,strong of yolov8n is not decided yet,0.38
+C-RM-yolov8n-confusion_r10_s3-nm_silu-calib-strong-rec,C,RM,waiting,0,0,0,,strong of yolov8n is not decided yet,0.248
+C-OM-yolov8n-confusion_r10_s3-nm_silu-calib-strong-rec,C,OM,waiting,0,0,0,,strong of yolov8n is not decided yet,0.258
+C-UM-yolov8n-confusion_r10_s3-nm_silu-calib-strong-rec-ft,C,UM,waiting,0,0,0,,strong of yolov8n is not decided yet,0.258
+C-UM-yolov8n-confusion_r10_s3-nm_silu-calib-strong-rec-neggrad_plus,C,UM,waiting,0,0,0,,strong of yolov8n is not decided yet,0.258
+C-UM-yolov8n-confusion_r10_s3-nm_silu-calib-strong-rec-scrub,C,UM,waiting,0,0,0,,strong of yolov8n is not decided yet,0.258
+C-UM-yolov8n-confusion_r10_s3-nm_silu-calib-strong-rec-ssd,C,UM,waiting,0,0,0,,strong of yolov8n is not decided yet,0.258
+C-MU-yolov8n-confusion_r10_s3-nm_silu-calib-strong-rec-ft,C,MU,waiting,0,0,0,,strong of yolov8n is not decided yet,0.38
+C-MU-yolov8n-confusion_r10_s3-nm_silu-calib-strong-rec-neggrad_plus,C,MU,waiting,0,0,0,,strong of yolov8n is not decided yet,0.38
+C-MU-yolov8n-confusion_r10_s3-nm_silu-calib-strong-rec-scrub,C,MU,waiting,0,0,0,,strong of yolov8n is not decided yet,0.38
+C-MU-yolov8n-confusion_r10_s3-nm_silu-calib-strong-rec-ssd,C,MU,waiting,0,0,0,,strong of yolov8n is not decided yet,0.38
+C-RM-yolov8n-confusion_r10_s4-fold-ar-mild,C,RM,waiting,0,0,0,,mild of yolov8n is not decided yet,0.073
+C-OM-yolov8n-confusion_r10_s4-fold-ar-mild,C,OM,waiting,0,0,0,,mild of yolov8n is not decided yet,0.083
+C-UM-yolov8n-confusion_r10_s4-fold-ar-mild-ft,C,UM,waiting,0,0,0,,mild of yolov8n is not decided yet,0.083
+C-UM-yolov8n-confusion_r10_s4-fold-ar-mild-neggrad_plus,C,UM,waiting,0,0,0,,mild of yolov8n is not decided yet,0.083
+C-UM-yolov8n-confusion_r10_s4-fold-ar-mild-scrub,C,UM,waiting,0,0,0,,mild of yolov8n is not decided yet,0.083
+C-UM-yolov8n-confusion_r10_s4-fold-ar-mild-ssd,C,UM,waiting,0,0,0,,mild of yolov8n is not decided yet,0.083
+C-MU-yolov8n-confusion_r10_s4-fold-ar-mild-ft,C,MU,waiting,0,0,0,,mild of yolov8n is not decided yet,0.38
+C-MU-yolov8n-confusion_r10_s4-fold-ar-mild-neggrad_plus,C,MU,waiting,0,0,0,,mild of yolov8n is not decided yet,0.38
+C-MU-yolov8n-confusion_r10_s4-fold-ar-mild-scrub,C,MU,waiting,0,0,0,,mild of yolov8n is not decided yet,0.38
+C-MU-yolov8n-confusion_r10_s4-fold-ar-mild-ssd,C,MU,waiting,0,0,0,,mild of yolov8n is not decided yet,0.38
+C-RM-yolov8n-confusion_r10_s4-fold-ar-mild-rec,C,RM,waiting,0,0,0,,mild of yolov8n is not decided yet,0.243
+C-OM-yolov8n-confusion_r10_s4-fold-ar-mild-rec,C,OM,waiting,0,0,0,,mild of yolov8n is not decided yet,0.253
+C-UM-yolov8n-confusion_r10_s4-fold-ar-mild-rec-ft,C,UM,waiting,0,0,0,,mild of yolov8n is not decided yet,0.253
+C-UM-yolov8n-confusion_r10_s4-fold-ar-mild-rec-neggrad_plus,C,UM,waiting,0,0,0,,mild of yolov8n is not decided yet,0.253
+C-UM-yolov8n-confusion_r10_s4-fold-ar-mild-rec-scrub,C,UM,waiting,0,0,0,,mild of yolov8n is not decided yet,0.253
+C-UM-yolov8n-confusion_r10_s4-fold-ar-mild-rec-ssd,C,UM,waiting,0,0,0,,mild of yolov8n is not decided yet,0.253
+C-MU-yolov8n-confusion_r10_s4-fold-ar-mild-rec-ft,C,MU,waiting,0,0,0,,mild of yolov8n is not decided yet,0.38
+C-MU-yolov8n-confusion_r10_s4-fold-ar-mild-rec-neggrad_plus,C,MU,waiting,0,0,0,,mild of yolov8n is not decided yet,0.38
+C-MU-yolov8n-confusion_r10_s4-fold-ar-mild-rec-scrub,C,MU,waiting,0,0,0,,mild of yolov8n is not decided yet,0.38
+C-MU-yolov8n-confusion_r10_s4-fold-ar-mild-rec-ssd,C,MU,waiting,0,0,0,,mild of yolov8n is not decided yet,0.38
+C-RM-yolov8n-confusion_r10_s4-fold-ar-strong,C,RM,waiting,0,0,0,,strong of yolov8n is not decided yet,0.073
+C-OM-yolov8n-confusion_r10_s4-fold-ar-strong,C,OM,waiting,0,0,0,,strong of yolov8n is not decided yet,0.083
+C-UM-yolov8n-confusion_r10_s4-fold-ar-strong-ft,C,UM,waiting,0,0,0,,strong of yolov8n is not decided yet,0.083
+C-UM-yolov8n-confusion_r10_s4-fold-ar-strong-neggrad_plus,C,UM,waiting,0,0,0,,strong of yolov8n is not decided yet,0.083
+C-UM-yolov8n-confusion_r10_s4-fold-ar-strong-scrub,C,UM,waiting,0,0,0,,strong of yolov8n is not decided yet,0.083
+C-UM-yolov8n-confusion_r10_s4-fold-ar-strong-ssd,C,UM,waiting,0,0,0,,strong of yolov8n is not decided yet,0.083
+C-MU-yolov8n-confusion_r10_s4-fold-ar-strong-ft,C,MU,waiting,0,0,0,,strong of yolov8n is not decided yet,0.38
+C-MU-yolov8n-confusion_r10_s4-fold-ar-strong-neggrad_plus,C,MU,waiting,0,0,0,,strong of yolov8n is not decided yet,0.38
+C-MU-yolov8n-confusion_r10_s4-fold-ar-strong-scrub,C,MU,waiting,0,0,0,,strong of yolov8n is not decided yet,0.38
+C-MU-yolov8n-confusion_r10_s4-fold-ar-strong-ssd,C,MU,waiting,0,0,0,,strong of yolov8n is not decided yet,0.38
+C-RM-yolov8n-confusion_r10_s4-fold-ar-strong-rec,C,RM,waiting,0,0,0,,strong of yolov8n is not decided yet,0.243
+C-OM-yolov8n-confusion_r10_s4-fold-ar-strong-rec,C,OM,waiting,0,0,0,,strong of yolov8n is not decided yet,0.253
+C-UM-yolov8n-confusion_r10_s4-fold-ar-strong-rec-ft,C,UM,waiting,0,0,0,,strong of yolov8n is not decided yet,0.253
+C-UM-yolov8n-confusion_r10_s4-fold-ar-strong-rec-neggrad_plus,C,UM,waiting,0,0,0,,strong of yolov8n is not decided yet,0.253
+C-UM-yolov8n-confusion_r10_s4-fold-ar-strong-rec-scrub,C,UM,waiting,0,0,0,,strong of yolov8n is not decided yet,0.253
+C-UM-yolov8n-confusion_r10_s4-fold-ar-strong-rec-ssd,C,UM,waiting,0,0,0,,strong of yolov8n is not decided yet,0.253
+C-MU-yolov8n-confusion_r10_s4-fold-ar-strong-rec-ft,C,MU,waiting,0,0,0,,strong of yolov8n is not decided yet,0.38
+C-MU-yolov8n-confusion_r10_s4-fold-ar-strong-rec-neggrad_plus,C,MU,waiting,0,0,0,,strong of yolov8n is not decided yet,0.38
+C-MU-yolov8n-confusion_r10_s4-fold-ar-strong-rec-scrub,C,MU,waiting,0,0,0,,strong of yolov8n is not decided yet,0.38
+C-MU-yolov8n-confusion_r10_s4-fold-ar-strong-rec-ssd,C,MU,waiting,0,0,0,,strong of yolov8n is not decided yet,0.38
+C-RM-yolov8n-confusion_r10_s4-nm_silu-calib-strong-rec,C,RM,waiting,0,0,0,,strong of yolov8n is not decided yet,0.248
+C-OM-yolov8n-confusion_r10_s4-nm_silu-calib-strong-rec,C,OM,waiting,0,0,0,,strong of yolov8n is not decided yet,0.258
+C-UM-yolov8n-confusion_r10_s4-nm_silu-calib-strong-rec-ft,C,UM,waiting,0,0,0,,strong of yolov8n is not decided yet,0.258
+C-UM-yolov8n-confusion_r10_s4-nm_silu-calib-strong-rec-neggrad_plus,C,UM,waiting,0,0,0,,strong of yolov8n is not decided yet,0.258
+C-UM-yolov8n-confusion_r10_s4-nm_silu-calib-strong-rec-scrub,C,UM,waiting,0,0,0,,strong of yolov8n is not decided yet,0.258
+C-UM-yolov8n-confusion_r10_s4-nm_silu-calib-strong-rec-ssd,C,UM,waiting,0,0,0,,strong of yolov8n is not decided yet,0.258
+C-MU-yolov8n-confusion_r10_s4-nm_silu-calib-strong-rec-ft,C,MU,waiting,0,0,0,,strong of yolov8n is not decided yet,0.38
+C-MU-yolov8n-confusion_r10_s4-nm_silu-calib-strong-rec-neggrad_plus,C,MU,waiting,0,0,0,,strong of yolov8n is not decided yet,0.38
+C-MU-yolov8n-confusion_r10_s4-nm_silu-calib-strong-rec-scrub,C,MU,waiting,0,0,0,,strong of yolov8n is not decided yet,0.38
+C-MU-yolov8n-confusion_r10_s4-nm_silu-calib-strong-rec-ssd,C,MU,waiting,0,0,0,,strong of yolov8n is not decided yet,0.38
+C-RM-yolo11n-confusion_r10_s0-fold-ar-mild,C,RM,waiting,0,0,0,,mild of yolo11n is not decided yet,0.073
+C-OM-yolo11n-confusion_r10_s0-fold-ar-mild,C,OM,waiting,0,0,0,,mild of yolo11n is not decided yet,0.083
+C-UM-yolo11n-confusion_r10_s0-fold-ar-mild-ft,C,UM,waiting,0,0,0,,mild of yolo11n is not decided yet,0.083
+C-UM-yolo11n-confusion_r10_s0-fold-ar-mild-neggrad_plus,C,UM,waiting,0,0,0,,mild of yolo11n is not decided yet,0.083
+C-UM-yolo11n-confusion_r10_s0-fold-ar-mild-scrub,C,UM,waiting,0,0,0,,mild of yolo11n is not decided yet,0.083
+C-UM-yolo11n-confusion_r10_s0-fold-ar-mild-ssd,C,UM,waiting,0,0,0,,mild of yolo11n is not decided yet,0.083
+C-MU-yolo11n-confusion_r10_s0-fold-ar-mild-ft,C,MU,waiting,0,0,0,,mild of yolo11n is not decided yet,0.38
+C-MU-yolo11n-confusion_r10_s0-fold-ar-mild-neggrad_plus,C,MU,waiting,0,0,0,,mild of yolo11n is not decided yet,0.38
+C-MU-yolo11n-confusion_r10_s0-fold-ar-mild-scrub,C,MU,waiting,0,0,0,,mild of yolo11n is not decided yet,0.38
+C-MU-yolo11n-confusion_r10_s0-fold-ar-mild-ssd,C,MU,waiting,0,0,0,,mild of yolo11n is not decided yet,0.38
+C-RM-yolo11n-confusion_r10_s0-fold-ar-mild-rec,C,RM,waiting,0,0,0,,mild of yolo11n is not decided yet,0.243
+C-OM-yolo11n-confusion_r10_s0-fold-ar-mild-rec,C,OM,waiting,0,0,0,,mild of yolo11n is not decided yet,0.253
+C-UM-yolo11n-confusion_r10_s0-fold-ar-mild-rec-ft,C,UM,waiting,0,0,0,,mild of yolo11n is not decided yet,0.253
+C-UM-yolo11n-confusion_r10_s0-fold-ar-mild-rec-neggrad_plus,C,UM,waiting,0,0,0,,mild of yolo11n is not decided yet,0.253
+C-UM-yolo11n-confusion_r10_s0-fold-ar-mild-rec-scrub,C,UM,waiting,0,0,0,,mild of yolo11n is not decided yet,0.253
+C-UM-yolo11n-confusion_r10_s0-fold-ar-mild-rec-ssd,C,UM,waiting,0,0,0,,mild of yolo11n is not decided yet,0.253
+C-MU-yolo11n-confusion_r10_s0-fold-ar-mild-rec-ft,C,MU,waiting,0,0,0,,mild of yolo11n is not decided yet,0.38
+C-MU-yolo11n-confusion_r10_s0-fold-ar-mild-rec-neggrad_plus,C,MU,waiting,0,0,0,,mild of yolo11n is not decided yet,0.38
+C-MU-yolo11n-confusion_r10_s0-fold-ar-mild-rec-scrub,C,MU,waiting,0,0,0,,mild of yolo11n is not decided yet,0.38
+C-MU-yolo11n-confusion_r10_s0-fold-ar-mild-rec-ssd,C,MU,waiting,0,0,0,,mild of yolo11n is not decided yet,0.38
+C-RM-yolo11n-confusion_r10_s0-fold-ar-strong,C,RM,waiting,0,0,0,,strong of yolo11n is not decided yet,0.073
+C-OM-yolo11n-confusion_r10_s0-fold-ar-strong,C,OM,waiting,0,0,0,,strong of yolo11n is not decided yet,0.083
+C-UM-yolo11n-confusion_r10_s0-fold-ar-strong-ft,C,UM,waiting,0,0,0,,strong of yolo11n is not decided yet,0.083
+C-UM-yolo11n-confusion_r10_s0-fold-ar-strong-neggrad_plus,C,UM,waiting,0,0,0,,strong of yolo11n is not decided yet,0.083
+C-UM-yolo11n-confusion_r10_s0-fold-ar-strong-scrub,C,UM,waiting,0,0,0,,strong of yolo11n is not decided yet,0.083
+C-UM-yolo11n-confusion_r10_s0-fold-ar-strong-ssd,C,UM,waiting,0,0,0,,strong of yolo11n is not decided yet,0.083
+C-MU-yolo11n-confusion_r10_s0-fold-ar-strong-ft,C,MU,waiting,0,0,0,,strong of yolo11n is not decided yet,0.38
+C-MU-yolo11n-confusion_r10_s0-fold-ar-strong-neggrad_plus,C,MU,waiting,0,0,0,,strong of yolo11n is not decided yet,0.38
+C-MU-yolo11n-confusion_r10_s0-fold-ar-strong-scrub,C,MU,waiting,0,0,0,,strong of yolo11n is not decided yet,0.38
+C-MU-yolo11n-confusion_r10_s0-fold-ar-strong-ssd,C,MU,waiting,0,0,0,,strong of yolo11n is not decided yet,0.38
+C-RM-yolo11n-confusion_r10_s0-fold-ar-strong-rec,C,RM,waiting,0,0,0,,strong of yolo11n is not decided yet,0.243
+C-OM-yolo11n-confusion_r10_s0-fold-ar-strong-rec,C,OM,waiting,0,0,0,,strong of yolo11n is not decided yet,0.253
+C-UM-yolo11n-confusion_r10_s0-fold-ar-strong-rec-ft,C,UM,waiting,0,0,0,,strong of yolo11n is not decided yet,0.253
+C-UM-yolo11n-confusion_r10_s0-fold-ar-strong-rec-neggrad_plus,C,UM,waiting,0,0,0,,strong of yolo11n is not decided yet,0.253
+C-UM-yolo11n-confusion_r10_s0-fold-ar-strong-rec-scrub,C,UM,waiting,0,0,0,,strong of yolo11n is not decided yet,0.253
+C-UM-yolo11n-confusion_r10_s0-fold-ar-strong-rec-ssd,C,UM,waiting,0,0,0,,strong of yolo11n is not decided yet,0.253
+C-MU-yolo11n-confusion_r10_s0-fold-ar-strong-rec-ft,C,MU,waiting,0,0,0,,strong of yolo11n is not decided yet,0.38
+C-MU-yolo11n-confusion_r10_s0-fold-ar-strong-rec-neggrad_plus,C,MU,waiting,0,0,0,,strong of yolo11n is not decided yet,0.38
+C-MU-yolo11n-confusion_r10_s0-fold-ar-strong-rec-scrub,C,MU,waiting,0,0,0,,strong of yolo11n is not decided yet,0.38
+C-MU-yolo11n-confusion_r10_s0-fold-ar-strong-rec-ssd,C,MU,waiting,0,0,0,,strong of yolo11n is not decided yet,0.38
+C-RM-yolo11n-confusion_r10_s0-nm_silu-calib-strong-rec,C,RM,waiting,0,0,0,,strong of yolo11n is not decided yet,0.248
+C-OM-yolo11n-confusion_r10_s0-nm_silu-calib-strong-rec,C,OM,waiting,0,0,0,,strong of yolo11n is not decided yet,0.258
+C-UM-yolo11n-confusion_r10_s0-nm_silu-calib-strong-rec-ft,C,UM,waiting,0,0,0,,strong of yolo11n is not decided yet,0.258
+C-UM-yolo11n-confusion_r10_s0-nm_silu-calib-strong-rec-neggrad_plus,C,UM,waiting,0,0,0,,strong of yolo11n is not decided yet,0.258
+C-UM-yolo11n-confusion_r10_s0-nm_silu-calib-strong-rec-scrub,C,UM,waiting,0,0,0,,strong of yolo11n is not decided yet,0.258
+C-UM-yolo11n-confusion_r10_s0-nm_silu-calib-strong-rec-ssd,C,UM,waiting,0,0,0,,strong of yolo11n is not decided yet,0.258
+C-MU-yolo11n-confusion_r10_s0-nm_silu-calib-strong-rec-ft,C,MU,waiting,0,0,0,,strong of yolo11n is not decided yet,0.38
+C-MU-yolo11n-confusion_r10_s0-nm_silu-calib-strong-rec-neggrad_plus,C,MU,waiting,0,0,0,,strong of yolo11n is not decided yet,0.38
+C-MU-yolo11n-confusion_r10_s0-nm_silu-calib-strong-rec-scrub,C,MU,waiting,0,0,0,,strong of yolo11n is not decided yet,0.38
+C-MU-yolo11n-confusion_r10_s0-nm_silu-calib-strong-rec-ssd,C,MU,waiting,0,0,0,,strong of yolo11n is not decided yet,0.38
+C-RM-yolo11n-confusion_r10_s1-fold-ar-mild,C,RM,waiting,0,0,0,,mild of yolo11n is not decided yet,0.073
+C-OM-yolo11n-confusion_r10_s1-fold-ar-mild,C,OM,waiting,0,0,0,,mild of yolo11n is not decided yet,0.083
+C-UM-yolo11n-confusion_r10_s1-fold-ar-mild-ft,C,UM,waiting,0,0,0,,mild of yolo11n is not decided yet,0.083
+C-UM-yolo11n-confusion_r10_s1-fold-ar-mild-neggrad_plus,C,UM,waiting,0,0,0,,mild of yolo11n is not decided yet,0.083
+C-UM-yolo11n-confusion_r10_s1-fold-ar-mild-scrub,C,UM,waiting,0,0,0,,mild of yolo11n is not decided yet,0.083
+C-UM-yolo11n-confusion_r10_s1-fold-ar-mild-ssd,C,UM,waiting,0,0,0,,mild of yolo11n is not decided yet,0.083
+C-MU-yolo11n-confusion_r10_s1-fold-ar-mild-ft,C,MU,waiting,0,0,0,,mild of yolo11n is not decided yet,0.38
+C-MU-yolo11n-confusion_r10_s1-fold-ar-mild-neggrad_plus,C,MU,waiting,0,0,0,,mild of yolo11n is not decided yet,0.38
+C-MU-yolo11n-confusion_r10_s1-fold-ar-mild-scrub,C,MU,waiting,0,0,0,,mild of yolo11n is not decided yet,0.38
+C-MU-yolo11n-confusion_r10_s1-fold-ar-mild-ssd,C,MU,waiting,0,0,0,,mild of yolo11n is not decided yet,0.38
+C-RM-yolo11n-confusion_r10_s1-fold-ar-mild-rec,C,RM,waiting,0,0,0,,mild of yolo11n is not decided yet,0.243
+C-OM-yolo11n-confusion_r10_s1-fold-ar-mild-rec,C,OM,waiting,0,0,0,,mild of yolo11n is not decided yet,0.253
+C-UM-yolo11n-confusion_r10_s1-fold-ar-mild-rec-ft,C,UM,waiting,0,0,0,,mild of yolo11n is not decided yet,0.253
+C-UM-yolo11n-confusion_r10_s1-fold-ar-mild-rec-neggrad_plus,C,UM,waiting,0,0,0,,mild of yolo11n is not decided yet,0.253
+C-UM-yolo11n-confusion_r10_s1-fold-ar-mild-rec-scrub,C,UM,waiting,0,0,0,,mild of yolo11n is not decided yet,0.253
+C-UM-yolo11n-confusion_r10_s1-fold-ar-mild-rec-ssd,C,UM,waiting,0,0,0,,mild of yolo11n is not decided yet,0.253
+C-MU-yolo11n-confusion_r10_s1-fold-ar-mild-rec-ft,C,MU,waiting,0,0,0,,mild of yolo11n is not decided yet,0.38
+C-MU-yolo11n-confusion_r10_s1-fold-ar-mild-rec-neggrad_plus,C,MU,waiting,0,0,0,,mild of yolo11n is not decided yet,0.38
+C-MU-yolo11n-confusion_r10_s1-fold-ar-mild-rec-scrub,C,MU,waiting,0,0,0,,mild of yolo11n is not decided yet,0.38
+C-MU-yolo11n-confusion_r10_s1-fold-ar-mild-rec-ssd,C,MU,waiting,0,0,0,,mild of yolo11n is not decided yet,0.38
+C-RM-yolo11n-confusion_r10_s1-fold-ar-strong,C,RM,waiting,0,0,0,,strong of yolo11n is not decided yet,0.073
+C-OM-yolo11n-confusion_r10_s1-fold-ar-strong,C,OM,waiting,0,0,0,,strong of yolo11n is not decided yet,0.083
+C-UM-yolo11n-confusion_r10_s1-fold-ar-strong-ft,C,UM,waiting,0,0,0,,strong of yolo11n is not decided yet,0.083
+C-UM-yolo11n-confusion_r10_s1-fold-ar-strong-neggrad_plus,C,UM,waiting,0,0,0,,strong of yolo11n is not decided yet,0.083
+C-UM-yolo11n-confusion_r10_s1-fold-ar-strong-scrub,C,UM,waiting,0,0,0,,strong of yolo11n is not decided yet,0.083
+C-UM-yolo11n-confusion_r10_s1-fold-ar-strong-ssd,C,UM,waiting,0,0,0,,strong of yolo11n is not decided yet,0.083
+C-MU-yolo11n-confusion_r10_s1-fold-ar-strong-ft,C,MU,waiting,0,0,0,,strong of yolo11n is not decided yet,0.38
+C-MU-yolo11n-confusion_r10_s1-fold-ar-strong-neggrad_plus,C,MU,waiting,0,0,0,,strong of yolo11n is not decided yet,0.38
+C-MU-yolo11n-confusion_r10_s1-fold-ar-strong-scrub,C,MU,waiting,0,0,0,,strong of yolo11n is not decided yet,0.38
+C-MU-yolo11n-confusion_r10_s1-fold-ar-strong-ssd,C,MU,waiting,0,0,0,,strong of yolo11n is not decided yet,0.38
+C-RM-yolo11n-confusion_r10_s1-fold-ar-strong-rec,C,RM,waiting,0,0,0,,strong of yolo11n is not decided yet,0.243
+C-OM-yolo11n-confusion_r10_s1-fold-ar-strong-rec,C,OM,waiting,0,0,0,,strong of yolo11n is not decided yet,0.253
+C-UM-yolo11n-confusion_r10_s1-fold-ar-strong-rec-ft,C,UM,waiting,0,0,0,,strong of yolo11n is not decided yet,0.253
+C-UM-yolo11n-confusion_r10_s1-fold-ar-strong-rec-neggrad_plus,C,UM,waiting,0,0,0,,strong of yolo11n is not decided yet,0.253
+C-UM-yolo11n-confusion_r10_s1-fold-ar-strong-rec-scrub,C,UM,waiting,0,0,0,,strong of yolo11n is not decided yet,0.253
+C-UM-yolo11n-confusion_r10_s1-fold-ar-strong-rec-ssd,C,UM,waiting,0,0,0,,strong of yolo11n is not decided yet,0.253
+C-MU-yolo11n-confusion_r10_s1-fold-ar-strong-rec-ft,C,MU,waiting,0,0,0,,strong of yolo11n is not decided yet,0.38
+C-MU-yolo11n-confusion_r10_s1-fold-ar-strong-rec-neggrad_plus,C,MU,waiting,0,0,0,,strong of yolo11n is not decided yet,0.38
+C-MU-yolo11n-confusion_r10_s1-fold-ar-strong-rec-scrub,C,MU,waiting,0,0,0,,strong of yolo11n is not decided yet,0.38
+C-MU-yolo11n-confusion_r10_s1-fold-ar-strong-rec-ssd,C,MU,waiting,0,0,0,,strong of yolo11n is not decided yet,0.38
+C-RM-yolo11n-confusion_r10_s1-nm_silu-calib-strong-rec,C,RM,waiting,0,0,0,,strong of yolo11n is not decided yet,0.248
+C-OM-yolo11n-confusion_r10_s1-nm_silu-calib-strong-rec,C,OM,waiting,0,0,0,,strong of yolo11n is not decided yet,0.258
+C-UM-yolo11n-confusion_r10_s1-nm_silu-calib-strong-rec-ft,C,UM,waiting,0,0,0,,strong of yolo11n is not decided yet,0.258
+C-UM-yolo11n-confusion_r10_s1-nm_silu-calib-strong-rec-neggrad_plus,C,UM,waiting,0,0,0,,strong of yolo11n is not decided yet,0.258
+C-UM-yolo11n-confusion_r10_s1-nm_silu-calib-strong-rec-scrub,C,UM,waiting,0,0,0,,strong of yolo11n is not decided yet,0.258
+C-UM-yolo11n-confusion_r10_s1-nm_silu-calib-strong-rec-ssd,C,UM,waiting,0,0,0,,strong of yolo11n is not decided yet,0.258
+C-MU-yolo11n-confusion_r10_s1-nm_silu-calib-strong-rec-ft,C,MU,waiting,0,0,0,,strong of yolo11n is not decided yet,0.38
+C-MU-yolo11n-confusion_r10_s1-nm_silu-calib-strong-rec-neggrad_plus,C,MU,waiting,0,0,0,,strong of yolo11n is not decided yet,0.38
+C-MU-yolo11n-confusion_r10_s1-nm_silu-calib-strong-rec-scrub,C,MU,waiting,0,0,0,,strong of yolo11n is not decided yet,0.38
+C-MU-yolo11n-confusion_r10_s1-nm_silu-calib-strong-rec-ssd,C,MU,waiting,0,0,0,,strong of yolo11n is not decided yet,0.38
+C-RM-yolo11n-confusion_r10_s2-fold-ar-mild,C,RM,waiting,0,0,0,,mild of yolo11n is not decided yet,0.073
+C-OM-yolo11n-confusion_r10_s2-fold-ar-mild,C,OM,waiting,0,0,0,,mild of yolo11n is not decided yet,0.083
+C-UM-yolo11n-confusion_r10_s2-fold-ar-mild-ft,C,UM,waiting,0,0,0,,mild of yolo11n is not decided yet,0.083
+C-UM-yolo11n-confusion_r10_s2-fold-ar-mild-neggrad_plus,C,UM,waiting,0,0,0,,mild of yolo11n is not decided yet,0.083
+C-UM-yolo11n-confusion_r10_s2-fold-ar-mild-scrub,C,UM,waiting,0,0,0,,mild of yolo11n is not decided yet,0.083
+C-UM-yolo11n-confusion_r10_s2-fold-ar-mild-ssd,C,UM,waiting,0,0,0,,mild of yolo11n is not decided yet,0.083
+C-MU-yolo11n-confusion_r10_s2-fold-ar-mild-ft,C,MU,waiting,0,0,0,,mild of yolo11n is not decided yet,0.38
+C-MU-yolo11n-confusion_r10_s2-fold-ar-mild-neggrad_plus,C,MU,waiting,0,0,0,,mild of yolo11n is not decided yet,0.38
+C-MU-yolo11n-confusion_r10_s2-fold-ar-mild-scrub,C,MU,waiting,0,0,0,,mild of yolo11n is not decided yet,0.38
+C-MU-yolo11n-confusion_r10_s2-fold-ar-mild-ssd,C,MU,waiting,0,0,0,,mild of yolo11n is not decided yet,0.38
+C-RM-yolo11n-confusion_r10_s2-fold-ar-mild-rec,C,RM,waiting,0,0,0,,mild of yolo11n is not decided yet,0.243
+C-OM-yolo11n-confusion_r10_s2-fold-ar-mild-rec,C,OM,waiting,0,0,0,,mild of yolo11n is not decided yet,0.253
+C-UM-yolo11n-confusion_r10_s2-fold-ar-mild-rec-ft,C,UM,waiting,0,0,0,,mild of yolo11n is not decided yet,0.253
+C-UM-yolo11n-confusion_r10_s2-fold-ar-mild-rec-neggrad_plus,C,UM,waiting,0,0,0,,mild of yolo11n is not decided yet,0.253
+C-UM-yolo11n-confusion_r10_s2-fold-ar-mild-rec-scrub,C,UM,waiting,0,0,0,,mild of yolo11n is not decided yet,0.253
+C-UM-yolo11n-confusion_r10_s2-fold-ar-mild-rec-ssd,C,UM,waiting,0,0,0,,mild of yolo11n is not decided yet,0.253
+C-MU-yolo11n-confusion_r10_s2-fold-ar-mild-rec-ft,C,MU,waiting,0,0,0,,mild of yolo11n is not decided yet,0.38
+C-MU-yolo11n-confusion_r10_s2-fold-ar-mild-rec-neggrad_plus,C,MU,waiting,0,0,0,,mild of yolo11n is not decided yet,0.38
+C-MU-yolo11n-confusion_r10_s2-fold-ar-mild-rec-scrub,C,MU,waiting,0,0,0,,mild of yolo11n is not decided yet,0.38
+C-MU-yolo11n-confusion_r10_s2-fold-ar-mild-rec-ssd,C,MU,waiting,0,0,0,,mild of yolo11n is not decided yet,0.38
+C-RM-yolo11n-confusion_r10_s2-fold-ar-strong,C,RM,waiting,0,0,0,,strong of yolo11n is not decided yet,0.073
+C-OM-yolo11n-confusion_r10_s2-fold-ar-strong,C,OM,waiting,0,0,0,,strong of yolo11n is not decided yet,0.083
+C-UM-yolo11n-confusion_r10_s2-fold-ar-strong-ft,C,UM,waiting,0,0,0,,strong of yolo11n is not decided yet,0.083
+C-UM-yolo11n-confusion_r10_s2-fold-ar-strong-neggrad_plus,C,UM,waiting,0,0,0,,strong of yolo11n is not decided yet,0.083
+C-UM-yolo11n-confusion_r10_s2-fold-ar-strong-scrub,C,UM,waiting,0,0,0,,strong of yolo11n is not decided yet,0.083
+C-UM-yolo11n-confusion_r10_s2-fold-ar-strong-ssd,C,UM,waiting,0,0,0,,strong of yolo11n is not decided yet,0.083
+C-MU-yolo11n-confusion_r10_s2-fold-ar-strong-ft,C,MU,waiting,0,0,0,,strong of yolo11n is not decided yet,0.38
+C-MU-yolo11n-confusion_r10_s2-fold-ar-strong-neggrad_plus,C,MU,waiting,0,0,0,,strong of yolo11n is not decided yet,0.38
+C-MU-yolo11n-confusion_r10_s2-fold-ar-strong-scrub,C,MU,waiting,0,0,0,,strong of yolo11n is not decided yet,0.38
+C-MU-yolo11n-confusion_r10_s2-fold-ar-strong-ssd,C,MU,waiting,0,0,0,,strong of yolo11n is not decided yet,0.38
+C-RM-yolo11n-confusion_r10_s2-fold-ar-strong-rec,C,RM,waiting,0,0,0,,strong of yolo11n is not decided yet,0.243
+C-OM-yolo11n-confusion_r10_s2-fold-ar-strong-rec,C,OM,waiting,0,0,0,,strong of yolo11n is not decided yet,0.253
+C-UM-yolo11n-confusion_r10_s2-fold-ar-strong-rec-ft,C,UM,waiting,0,0,0,,strong of yolo11n is not decided yet,0.253
+C-UM-yolo11n-confusion_r10_s2-fold-ar-strong-rec-neggrad_plus,C,UM,waiting,0,0,0,,strong of yolo11n is not decided yet,0.253
+C-UM-yolo11n-confusion_r10_s2-fold-ar-strong-rec-scrub,C,UM,waiting,0,0,0,,strong of yolo11n is not decided yet,0.253
+C-UM-yolo11n-confusion_r10_s2-fold-ar-strong-rec-ssd,C,UM,waiting,0,0,0,,strong of yolo11n is not decided yet,0.253
+C-MU-yolo11n-confusion_r10_s2-fold-ar-strong-rec-ft,C,MU,waiting,0,0,0,,strong of yolo11n is not decided yet,0.38
+C-MU-yolo11n-confusion_r10_s2-fold-ar-strong-rec-neggrad_plus,C,MU,waiting,0,0,0,,strong of yolo11n is not decided yet,0.38
+C-MU-yolo11n-confusion_r10_s2-fold-ar-strong-rec-scrub,C,MU,waiting,0,0,0,,strong of yolo11n is not decided yet,0.38
+C-MU-yolo11n-confusion_r10_s2-fold-ar-strong-rec-ssd,C,MU,waiting,0,0,0,,strong of yolo11n is not decided yet,0.38
+C-RM-yolo11n-confusion_r10_s2-nm_silu-calib-strong-rec,C,RM,waiting,0,0,0,,strong of yolo11n is not decided yet,0.248
+C-OM-yolo11n-confusion_r10_s2-nm_silu-calib-strong-rec,C,OM,waiting,0,0,0,,strong of yolo11n is not decided yet,0.258
+C-UM-yolo11n-confusion_r10_s2-nm_silu-calib-strong-rec-ft,C,UM,waiting,0,0,0,,strong of yolo11n is not decided yet,0.258
+C-UM-yolo11n-confusion_r10_s2-nm_silu-calib-strong-rec-neggrad_plus,C,UM,waiting,0,0,0,,strong of yolo11n is not decided yet,0.258
+C-UM-yolo11n-confusion_r10_s2-nm_silu-calib-strong-rec-scrub,C,UM,waiting,0,0,0,,strong of yolo11n is not decided yet,0.258
+C-UM-yolo11n-confusion_r10_s2-nm_silu-calib-strong-rec-ssd,C,UM,waiting,0,0,0,,strong of yolo11n is not decided yet,0.258
+C-MU-yolo11n-confusion_r10_s2-nm_silu-calib-strong-rec-ft,C,MU,waiting,0,0,0,,strong of yolo11n is not decided yet,0.38
+C-MU-yolo11n-confusion_r10_s2-nm_silu-calib-strong-rec-neggrad_plus,C,MU,waiting,0,0,0,,strong of yolo11n is not decided yet,0.38
+C-MU-yolo11n-confusion_r10_s2-nm_silu-calib-strong-rec-scrub,C,MU,waiting,0,0,0,,strong of yolo11n is not decided yet,0.38
+C-MU-yolo11n-confusion_r10_s2-nm_silu-calib-strong-rec-ssd,C,MU,waiting,0,0,0,,strong of yolo11n is not decided yet,0.38
+C-RM-yolo11n-confusion_r10_s3-fold-ar-mild,C,RM,waiting,0,0,0,,mild of yolo11n is not decided yet,0.073
+C-OM-yolo11n-confusion_r10_s3-fold-ar-mild,C,OM,waiting,0,0,0,,mild of yolo11n is not decided yet,0.083
+C-UM-yolo11n-confusion_r10_s3-fold-ar-mild-ft,C,UM,waiting,0,0,0,,mild of yolo11n is not decided yet,0.083
+C-UM-yolo11n-confusion_r10_s3-fold-ar-mild-neggrad_plus,C,UM,waiting,0,0,0,,mild of yolo11n is not decided yet,0.083
+C-UM-yolo11n-confusion_r10_s3-fold-ar-mild-scrub,C,UM,waiting,0,0,0,,mild of yolo11n is not decided yet,0.083
+C-UM-yolo11n-confusion_r10_s3-fold-ar-mild-ssd,C,UM,waiting,0,0,0,,mild of yolo11n is not decided yet,0.083
+C-MU-yolo11n-confusion_r10_s3-fold-ar-mild-ft,C,MU,waiting,0,0,0,,mild of yolo11n is not decided yet,0.38
+C-MU-yolo11n-confusion_r10_s3-fold-ar-mild-neggrad_plus,C,MU,waiting,0,0,0,,mild of yolo11n is not decided yet,0.38
+C-MU-yolo11n-confusion_r10_s3-fold-ar-mild-scrub,C,MU,waiting,0,0,0,,mild of yolo11n is not decided yet,0.38
+C-MU-yolo11n-confusion_r10_s3-fold-ar-mild-ssd,C,MU,waiting,0,0,0,,mild of yolo11n is not decided yet,0.38
+C-RM-yolo11n-confusion_r10_s3-fold-ar-mild-rec,C,RM,waiting,0,0,0,,mild of yolo11n is not decided yet,0.243
+C-OM-yolo11n-confusion_r10_s3-fold-ar-mild-rec,C,OM,waiting,0,0,0,,mild of yolo11n is not decided yet,0.253
+C-UM-yolo11n-confusion_r10_s3-fold-ar-mild-rec-ft,C,UM,waiting,0,0,0,,mild of yolo11n is not decided yet,0.253
+C-UM-yolo11n-confusion_r10_s3-fold-ar-mild-rec-neggrad_plus,C,UM,waiting,0,0,0,,mild of yolo11n is not decided yet,0.253
+C-UM-yolo11n-confusion_r10_s3-fold-ar-mild-rec-scrub,C,UM,waiting,0,0,0,,mild of yolo11n is not decided yet,0.253
+C-UM-yolo11n-confusion_r10_s3-fold-ar-mild-rec-ssd,C,UM,waiting,0,0,0,,mild of yolo11n is not decided yet,0.253
+C-MU-yolo11n-confusion_r10_s3-fold-ar-mild-rec-ft,C,MU,waiting,0,0,0,,mild of yolo11n is not decided yet,0.38
+C-MU-yolo11n-confusion_r10_s3-fold-ar-mild-rec-neggrad_plus,C,MU,waiting,0,0,0,,mild of yolo11n is not decided yet,0.38
+C-MU-yolo11n-confusion_r10_s3-fold-ar-mild-rec-scrub,C,MU,waiting,0,0,0,,mild of yolo11n is not decided yet,0.38
+C-MU-yolo11n-confusion_r10_s3-fold-ar-mild-rec-ssd,C,MU,waiting,0,0,0,,mild of yolo11n is not decided yet,0.38
+C-RM-yolo11n-confusion_r10_s3-fold-ar-strong,C,RM,waiting,0,0,0,,strong of yolo11n is not decided yet,0.073
+C-OM-yolo11n-confusion_r10_s3-fold-ar-strong,C,OM,waiting,0,0,0,,strong of yolo11n is not decided yet,0.083
+C-UM-yolo11n-confusion_r10_s3-fold-ar-strong-ft,C,UM,waiting,0,0,0,,strong of yolo11n is not decided yet,0.083
+C-UM-yolo11n-confusion_r10_s3-fold-ar-strong-neggrad_plus,C,UM,waiting,0,0,0,,strong of yolo11n is not decided yet,0.083
+C-UM-yolo11n-confusion_r10_s3-fold-ar-strong-scrub,C,UM,waiting,0,0,0,,strong of yolo11n is not decided yet,0.083
+C-UM-yolo11n-confusion_r10_s3-fold-ar-strong-ssd,C,UM,waiting,0,0,0,,strong of yolo11n is not decided yet,0.083
+C-MU-yolo11n-confusion_r10_s3-fold-ar-strong-ft,C,MU,waiting,0,0,0,,strong of yolo11n is not decided yet,0.38
+C-MU-yolo11n-confusion_r10_s3-fold-ar-strong-neggrad_plus,C,MU,waiting,0,0,0,,strong of yolo11n is not decided yet,0.38
+C-MU-yolo11n-confusion_r10_s3-fold-ar-strong-scrub,C,MU,waiting,0,0,0,,strong of yolo11n is not decided yet,0.38
+C-MU-yolo11n-confusion_r10_s3-fold-ar-strong-ssd,C,MU,waiting,0,0,0,,strong of yolo11n is not decided yet,0.38
+C-RM-yolo11n-confusion_r10_s3-fold-ar-strong-rec,C,RM,waiting,0,0,0,,strong of yolo11n is not decided yet,0.243
+C-OM-yolo11n-confusion_r10_s3-fold-ar-strong-rec,C,OM,waiting,0,0,0,,strong of yolo11n is not decided yet,0.253
+C-UM-yolo11n-confusion_r10_s3-fold-ar-strong-rec-ft,C,UM,waiting,0,0,0,,strong of yolo11n is not decided yet,0.253
+C-UM-yolo11n-confusion_r10_s3-fold-ar-strong-rec-neggrad_plus,C,UM,waiting,0,0,0,,strong of yolo11n is not decided yet,0.253
+C-UM-yolo11n-confusion_r10_s3-fold-ar-strong-rec-scrub,C,UM,waiting,0,0,0,,strong of yolo11n is not decided yet,0.253
+C-UM-yolo11n-confusion_r10_s3-fold-ar-strong-rec-ssd,C,UM,waiting,0,0,0,,strong of yolo11n is not decided yet,0.253
+C-MU-yolo11n-confusion_r10_s3-fold-ar-strong-rec-ft,C,MU,waiting,0,0,0,,strong of yolo11n is not decided yet,0.38
+C-MU-yolo11n-confusion_r10_s3-fold-ar-strong-rec-neggrad_plus,C,MU,waiting,0,0,0,,strong of yolo11n is not decided yet,0.38
+C-MU-yolo11n-confusion_r10_s3-fold-ar-strong-rec-scrub,C,MU,waiting,0,0,0,,strong of yolo11n is not decided yet,0.38
+C-MU-yolo11n-confusion_r10_s3-fold-ar-strong-rec-ssd,C,MU,waiting,0,0,0,,strong of yolo11n is not decided yet,0.38
+C-RM-yolo11n-confusion_r10_s3-nm_silu-calib-strong-rec,C,RM,waiting,0,0,0,,strong of yolo11n is not decided yet,0.248
+C-OM-yolo11n-confusion_r10_s3-nm_silu-calib-strong-rec,C,OM,waiting,0,0,0,,strong of yolo11n is not decided yet,0.258
+C-UM-yolo11n-confusion_r10_s3-nm_silu-calib-strong-rec-ft,C,UM,waiting,0,0,0,,strong of yolo11n is not decided yet,0.258
+C-UM-yolo11n-confusion_r10_s3-nm_silu-calib-strong-rec-neggrad_plus,C,UM,waiting,0,0,0,,strong of yolo11n is not decided yet,0.258
+C-UM-yolo11n-confusion_r10_s3-nm_silu-calib-strong-rec-scrub,C,UM,waiting,0,0,0,,strong of yolo11n is not decided yet,0.258
+C-UM-yolo11n-confusion_r10_s3-nm_silu-calib-strong-rec-ssd,C,UM,waiting,0,0,0,,strong of yolo11n is not decided yet,0.258
+C-MU-yolo11n-confusion_r10_s3-nm_silu-calib-strong-rec-ft,C,MU,waiting,0,0,0,,strong of yolo11n is not decided yet,0.38
+C-MU-yolo11n-confusion_r10_s3-nm_silu-calib-strong-rec-neggrad_plus,C,MU,waiting,0,0,0,,strong of yolo11n is not decided yet,0.38
+C-MU-yolo11n-confusion_r10_s3-nm_silu-calib-strong-rec-scrub,C,MU,waiting,0,0,0,,strong of yolo11n is not decided yet,0.38
+C-MU-yolo11n-confusion_r10_s3-nm_silu-calib-strong-rec-ssd,C,MU,waiting,0,0,0,,strong of yolo11n is not decided yet,0.38
+C-RM-yolo11n-confusion_r10_s4-fold-ar-mild,C,RM,waiting,0,0,0,,mild of yolo11n is not decided yet,0.073
+C-OM-yolo11n-confusion_r10_s4-fold-ar-mild,C,OM,waiting,0,0,0,,mild of yolo11n is not decided yet,0.083
+C-UM-yolo11n-confusion_r10_s4-fold-ar-mild-ft,C,UM,waiting,0,0,0,,mild of yolo11n is not decided yet,0.083
+C-UM-yolo11n-confusion_r10_s4-fold-ar-mild-neggrad_plus,C,UM,waiting,0,0,0,,mild of yolo11n is not decided yet,0.083
+C-UM-yolo11n-confusion_r10_s4-fold-ar-mild-scrub,C,UM,waiting,0,0,0,,mild of yolo11n is not decided yet,0.083
+C-UM-yolo11n-confusion_r10_s4-fold-ar-mild-ssd,C,UM,waiting,0,0,0,,mild of yolo11n is not decided yet,0.083
+C-MU-yolo11n-confusion_r10_s4-fold-ar-mild-ft,C,MU,waiting,0,0,0,,mild of yolo11n is not decided yet,0.38
+C-MU-yolo11n-confusion_r10_s4-fold-ar-mild-neggrad_plus,C,MU,waiting,0,0,0,,mild of yolo11n is not decided yet,0.38
+C-MU-yolo11n-confusion_r10_s4-fold-ar-mild-scrub,C,MU,waiting,0,0,0,,mild of yolo11n is not decided yet,0.38
+C-MU-yolo11n-confusion_r10_s4-fold-ar-mild-ssd,C,MU,waiting,0,0,0,,mild of yolo11n is not decided yet,0.38
+C-RM-yolo11n-confusion_r10_s4-fold-ar-mild-rec,C,RM,waiting,0,0,0,,mild of yolo11n is not decided yet,0.243
+C-OM-yolo11n-confusion_r10_s4-fold-ar-mild-rec,C,OM,waiting,0,0,0,,mild of yolo11n is not decided yet,0.253
+C-UM-yolo11n-confusion_r10_s4-fold-ar-mild-rec-ft,C,UM,waiting,0,0,0,,mild of yolo11n is not decided yet,0.253
+C-UM-yolo11n-confusion_r10_s4-fold-ar-mild-rec-neggrad_plus,C,UM,waiting,0,0,0,,mild of yolo11n is not decided yet,0.253
+C-UM-yolo11n-confusion_r10_s4-fold-ar-mild-rec-scrub,C,UM,waiting,0,0,0,,mild of yolo11n is not decided yet,0.253
+C-UM-yolo11n-confusion_r10_s4-fold-ar-mild-rec-ssd,C,UM,waiting,0,0,0,,mild of yolo11n is not decided yet,0.253
+C-MU-yolo11n-confusion_r10_s4-fold-ar-mild-rec-ft,C,MU,waiting,0,0,0,,mild of yolo11n is not decided yet,0.38
+C-MU-yolo11n-confusion_r10_s4-fold-ar-mild-rec-neggrad_plus,C,MU,waiting,0,0,0,,mild of yolo11n is not decided yet,0.38
+C-MU-yolo11n-confusion_r10_s4-fold-ar-mild-rec-scrub,C,MU,waiting,0,0,0,,mild of yolo11n is not decided yet,0.38
+C-MU-yolo11n-confusion_r10_s4-fold-ar-mild-rec-ssd,C,MU,waiting,0,0,0,,mild of yolo11n is not decided yet,0.38
+C-RM-yolo11n-confusion_r10_s4-fold-ar-strong,C,RM,waiting,0,0,0,,strong of yolo11n is not decided yet,0.073
+C-OM-yolo11n-confusion_r10_s4-fold-ar-strong,C,OM,waiting,0,0,0,,strong of yolo11n is not decided yet,0.083
+C-UM-yolo11n-confusion_r10_s4-fold-ar-strong-ft,C,UM,waiting,0,0,0,,strong of yolo11n is not decided yet,0.083
+C-UM-yolo11n-confusion_r10_s4-fold-ar-strong-neggrad_plus,C,UM,waiting,0,0,0,,strong of yolo11n is not decided yet,0.083
+C-UM-yolo11n-confusion_r10_s4-fold-ar-strong-scrub,C,UM,waiting,0,0,0,,strong of yolo11n is not decided yet,0.083
+C-UM-yolo11n-confusion_r10_s4-fold-ar-strong-ssd,C,UM,waiting,0,0,0,,strong of yolo11n is not decided yet,0.083
+C-MU-yolo11n-confusion_r10_s4-fold-ar-strong-ft,C,MU,waiting,0,0,0,,strong of yolo11n is not decided yet,0.38
+C-MU-yolo11n-confusion_r10_s4-fold-ar-strong-neggrad_plus,C,MU,waiting,0,0,0,,strong of yolo11n is not decided yet,0.38
+C-MU-yolo11n-confusion_r10_s4-fold-ar-strong-scrub,C,MU,waiting,0,0,0,,strong of yolo11n is not decided yet,0.38
+C-MU-yolo11n-confusion_r10_s4-fold-ar-strong-ssd,C,MU,waiting,0,0,0,,strong of yolo11n is not decided yet,0.38
+C-RM-yolo11n-confusion_r10_s4-fold-ar-strong-rec,C,RM,waiting,0,0,0,,strong of yolo11n is not decided yet,0.243
+C-OM-yolo11n-confusion_r10_s4-fold-ar-strong-rec,C,OM,waiting,0,0,0,,strong of yolo11n is not decided yet,0.253
+C-UM-yolo11n-confusion_r10_s4-fold-ar-strong-rec-ft,C,UM,waiting,0,0,0,,strong of yolo11n is not decided yet,0.253
+C-UM-yolo11n-confusion_r10_s4-fold-ar-strong-rec-neggrad_plus,C,UM,waiting,0,0,0,,strong of yolo11n is not decided yet,0.253
+C-UM-yolo11n-confusion_r10_s4-fold-ar-strong-rec-scrub,C,UM,waiting,0,0,0,,strong of yolo11n is not decided yet,0.253
+C-UM-yolo11n-confusion_r10_s4-fold-ar-strong-rec-ssd,C,UM,waiting,0,0,0,,strong of yolo11n is not decided yet,0.253
+C-MU-yolo11n-confusion_r10_s4-fold-ar-strong-rec-ft,C,MU,waiting,0,0,0,,strong of yolo11n is not decided yet,0.38
+C-MU-yolo11n-confusion_r10_s4-fold-ar-strong-rec-neggrad_plus,C,MU,waiting,0,0,0,,strong of yolo11n is not decided yet,0.38
+C-MU-yolo11n-confusion_r10_s4-fold-ar-strong-rec-scrub,C,MU,waiting,0,0,0,,strong of yolo11n is not decided yet,0.38
+C-MU-yolo11n-confusion_r10_s4-fold-ar-strong-rec-ssd,C,MU,waiting,0,0,0,,strong of yolo11n is not decided yet,0.38
+C-RM-yolo11n-confusion_r10_s4-nm_silu-calib-strong-rec,C,RM,waiting,0,0,0,,strong of yolo11n is not decided yet,0.248
+C-OM-yolo11n-confusion_r10_s4-nm_silu-calib-strong-rec,C,OM,waiting,0,0,0,,strong of yolo11n is not decided yet,0.258
+C-UM-yolo11n-confusion_r10_s4-nm_silu-calib-strong-rec-ft,C,UM,waiting,0,0,0,,strong of yolo11n is not decided yet,0.258
+C-UM-yolo11n-confusion_r10_s4-nm_silu-calib-strong-rec-neggrad_plus,C,UM,waiting,0,0,0,,strong of yolo11n is not decided yet,0.258
+C-UM-yolo11n-confusion_r10_s4-nm_silu-calib-strong-rec-scrub,C,UM,waiting,0,0,0,,strong of yolo11n is not decided yet,0.258
+C-UM-yolo11n-confusion_r10_s4-nm_silu-calib-strong-rec-ssd,C,UM,waiting,0,0,0,,strong of yolo11n is not decided yet,0.258
+C-MU-yolo11n-confusion_r10_s4-nm_silu-calib-strong-rec-ft,C,MU,waiting,0,0,0,,strong of yolo11n is not decided yet,0.38
+C-MU-yolo11n-confusion_r10_s4-nm_silu-calib-strong-rec-neggrad_plus,C,MU,waiting,0,0,0,,strong of yolo11n is not decided yet,0.38
+C-MU-yolo11n-confusion_r10_s4-nm_silu-calib-strong-rec-scrub,C,MU,waiting,0,0,0,,strong of yolo11n is not decided yet,0.38
+C-MU-yolo11n-confusion_r10_s4-nm_silu-calib-strong-rec-ssd,C,MU,waiting,0,0,0,,strong of yolo11n is not decided yet,0.38
+S-confusion_r10_s0-A-yolov8n-confusion_r10_s0-ft-sel-fold-ar,D,sweep,waiting,0,0,0,,mild of yolov8n is not decided yet,0.193
+S-confusion_r10_s0-A-yolov8n-confusion_r10_s0-ft-sel-fold-calib,D,sweep,waiting,0,0,0,,mild of yolov8n is not decided yet,0.218
+S-confusion_r10_s0-A-yolov8n-confusion_r10_s0-ft-sel-nm_silu-calib,D,sweep,waiting,0,0,0,,mild of yolov8n is not decided yet,0.218
+S-confusion_r10_s0-A-yolov8n-confusion_r10_s0-ft-sel-bn_prune-calib,D,sweep,waiting,0,0,0,,mild of yolov8n is not decided yet,0.218
+S-confusion_r10_s0-A-yolov8n-confusion_r10_s0-ft-sel-int8,D,sweep,waiting,0,0,0,,mild of yolov8n is not decided yet,0.009
+S-confusion_r10_s0-A-yolov8n-confusion_r10_s0-ft-sel-int4,D,sweep,waiting,0,0,0,,mild of yolov8n is not decided yet,0.009
+S-confusion_r10_s0-A-yolov8n-confusion_r10_s0-neggrad_plus-sel-fold-ar,D,sweep,waiting,0,0,0,,mild of yolov8n is not decided yet,0.193
+S-confusion_r10_s0-A-yolov8n-confusion_r10_s0-neggrad_plus-sel-fold-calib,D,sweep,waiting,0,0,0,,mild of yolov8n is not decided yet,0.218
+S-confusion_r10_s0-A-yolov8n-confusion_r10_s0-neggrad_plus-sel-nm_silu-calib,D,sweep,waiting,0,0,0,,mild of yolov8n is not decided yet,0.218
+S-confusion_r10_s0-A-yolov8n-confusion_r10_s0-neggrad_plus-sel-bn_prune-calib,D,sweep,waiting,0,0,0,,mild of yolov8n is not decided yet,0.218
+S-confusion_r10_s0-A-yolov8n-confusion_r10_s0-neggrad_plus-sel-int8,D,sweep,waiting,0,0,0,,mild of yolov8n is not decided yet,0.009
+S-confusion_r10_s0-A-yolov8n-confusion_r10_s0-neggrad_plus-sel-int4,D,sweep,waiting,0,0,0,,mild of yolov8n is not decided yet,0.009
+S-confusion_r10_s0-A-yolov8n-confusion_r10_s0-scrub-sel-fold-ar,D,sweep,waiting,0,0,0,,mild of yolov8n is not decided yet,0.193
+S-confusion_r10_s0-A-yolov8n-confusion_r10_s0-scrub-sel-fold-calib,D,sweep,waiting,0,0,0,,mild of yolov8n is not decided yet,0.218
+S-confusion_r10_s0-A-yolov8n-confusion_r10_s0-scrub-sel-nm_silu-calib,D,sweep,waiting,0,0,0,,mild of yolov8n is not decided yet,0.218
+S-confusion_r10_s0-A-yolov8n-confusion_r10_s0-scrub-sel-bn_prune-calib,D,sweep,waiting,0,0,0,,mild of yolov8n is not decided yet,0.218
+S-confusion_r10_s0-A-yolov8n-confusion_r10_s0-scrub-sel-int8,D,sweep,waiting,0,0,0,,mild of yolov8n is not decided yet,0.009
+S-confusion_r10_s0-A-yolov8n-confusion_r10_s0-scrub-sel-int4,D,sweep,waiting,0,0,0,,mild of yolov8n is not decided yet,0.009
+S-confusion_r10_s0-A-yolov8n-confusion_r10_s0-ssd-sel-fold-ar,D,sweep,waiting,0,0,0,,mild of yolov8n is not decided yet,0.193
+S-confusion_r10_s0-A-yolov8n-confusion_r10_s0-ssd-sel-fold-calib,D,sweep,waiting,0,0,0,,mild of yolov8n is not decided yet,0.218
+S-confusion_r10_s0-A-yolov8n-confusion_r10_s0-ssd-sel-nm_silu-calib,D,sweep,waiting,0,0,0,,mild of yolov8n is not decided yet,0.218
+S-confusion_r10_s0-A-yolov8n-confusion_r10_s0-ssd-sel-bn_prune-calib,D,sweep,waiting,0,0,0,,mild of yolov8n is not decided yet,0.218
+S-confusion_r10_s0-A-yolov8n-confusion_r10_s0-ssd-sel-int8,D,sweep,waiting,0,0,0,,mild of yolov8n is not decided yet,0.009
+S-confusion_r10_s0-A-yolov8n-confusion_r10_s0-ssd-sel-int4,D,sweep,waiting,0,0,0,,mild of yolov8n is not decided yet,0.009
+G-confusion_r10_s0-A-yolov8n-confusion_r10_s0-ft-sel,D,designs,waiting,0,0,0,,strong of yolov8n is not decided yet,0.117
+G-confusion_r10_s0-A-yolov8n-confusion_r10_s0-neggrad_plus-sel,D,designs,waiting,0,0,0,,strong of yolov8n is not decided yet,0.117
+G-confusion_r10_s0-A-yolov8n-confusion_r10_s0-scrub-sel,D,designs,waiting,0,0,0,,strong of yolov8n is not decided yet,0.117
+G-confusion_r10_s0-A-yolov8n-confusion_r10_s0-ssd-sel,D,designs,waiting,0,0,0,,strong of yolov8n is not decided yet,0.117
+G-confusion_r10_s0-T-yolov8n-retain_r10_s0-e100,D,designs,waiting,0,0,0,,strong of yolov8n is not decided yet,0.819
+S-confusion_r10_s1-A-yolov8n-confusion_r10_s1-ft-sel-fold-ar,D,sweep,waiting,0,0,0,,mild of yolov8n is not decided yet,0.193
+S-confusion_r10_s1-A-yolov8n-confusion_r10_s1-ft-sel-fold-calib,D,sweep,waiting,0,0,0,,mild of yolov8n is not decided yet,0.218
+S-confusion_r10_s1-A-yolov8n-confusion_r10_s1-ft-sel-nm_silu-calib,D,sweep,waiting,0,0,0,,mild of yolov8n is not decided yet,0.218
+S-confusion_r10_s1-A-yolov8n-confusion_r10_s1-ft-sel-bn_prune-calib,D,sweep,waiting,0,0,0,,mild of yolov8n is not decided yet,0.218
+S-confusion_r10_s1-A-yolov8n-confusion_r10_s1-ft-sel-int8,D,sweep,waiting,0,0,0,,mild of yolov8n is not decided yet,0.009
+S-confusion_r10_s1-A-yolov8n-confusion_r10_s1-ft-sel-int4,D,sweep,waiting,0,0,0,,mild of yolov8n is not decided yet,0.009
+S-confusion_r10_s1-A-yolov8n-confusion_r10_s1-neggrad_plus-sel-fold-ar,D,sweep,waiting,0,0,0,,mild of yolov8n is not decided yet,0.193
+S-confusion_r10_s1-A-yolov8n-confusion_r10_s1-neggrad_plus-sel-fold-calib,D,sweep,waiting,0,0,0,,mild of yolov8n is not decided yet,0.218
+S-confusion_r10_s1-A-yolov8n-confusion_r10_s1-neggrad_plus-sel-nm_silu-calib,D,sweep,waiting,0,0,0,,mild of yolov8n is not decided yet,0.218
+S-confusion_r10_s1-A-yolov8n-confusion_r10_s1-neggrad_plus-sel-bn_prune-calib,D,sweep,waiting,0,0,0,,mild of yolov8n is not decided yet,0.218
+S-confusion_r10_s1-A-yolov8n-confusion_r10_s1-neggrad_plus-sel-int8,D,sweep,waiting,0,0,0,,mild of yolov8n is not decided yet,0.009
+S-confusion_r10_s1-A-yolov8n-confusion_r10_s1-neggrad_plus-sel-int4,D,sweep,waiting,0,0,0,,mild of yolov8n is not decided yet,0.009
+S-confusion_r10_s1-A-yolov8n-confusion_r10_s1-scrub-sel-fold-ar,D,sweep,waiting,0,0,0,,mild of yolov8n is not decided yet,0.193
+S-confusion_r10_s1-A-yolov8n-confusion_r10_s1-scrub-sel-fold-calib,D,sweep,waiting,0,0,0,,mild of yolov8n is not decided yet,0.218
+S-confusion_r10_s1-A-yolov8n-confusion_r10_s1-scrub-sel-nm_silu-calib,D,sweep,waiting,0,0,0,,mild of yolov8n is not decided yet,0.218
+S-confusion_r10_s1-A-yolov8n-confusion_r10_s1-scrub-sel-bn_prune-calib,D,sweep,waiting,0,0,0,,mild of yolov8n is not decided yet,0.218
+S-confusion_r10_s1-A-yolov8n-confusion_r10_s1-scrub-sel-int8,D,sweep,waiting,0,0,0,,mild of yolov8n is not decided yet,0.009
+S-confusion_r10_s1-A-yolov8n-confusion_r10_s1-scrub-sel-int4,D,sweep,waiting,0,0,0,,mild of yolov8n is not decided yet,0.009
+S-confusion_r10_s1-A-yolov8n-confusion_r10_s1-ssd-sel-fold-ar,D,sweep,waiting,0,0,0,,mild of yolov8n is not decided yet,0.193
+S-confusion_r10_s1-A-yolov8n-confusion_r10_s1-ssd-sel-fold-calib,D,sweep,waiting,0,0,0,,mild of yolov8n is not decided yet,0.218
+S-confusion_r10_s1-A-yolov8n-confusion_r10_s1-ssd-sel-nm_silu-calib,D,sweep,waiting,0,0,0,,mild of yolov8n is not decided yet,0.218
+S-confusion_r10_s1-A-yolov8n-confusion_r10_s1-ssd-sel-bn_prune-calib,D,sweep,waiting,0,0,0,,mild of yolov8n is not decided yet,0.218
+S-confusion_r10_s1-A-yolov8n-confusion_r10_s1-ssd-sel-int8,D,sweep,waiting,0,0,0,,mild of yolov8n is not decided yet,0.009
+S-confusion_r10_s1-A-yolov8n-confusion_r10_s1-ssd-sel-int4,D,sweep,waiting,0,0,0,,mild of yolov8n is not decided yet,0.009
+G-confusion_r10_s1-A-yolov8n-confusion_r10_s1-ft-sel,D,designs,waiting,0,0,0,,strong of yolov8n is not decided yet,0.117
+G-confusion_r10_s1-A-yolov8n-confusion_r10_s1-neggrad_plus-sel,D,designs,waiting,0,0,0,,strong of yolov8n is not decided yet,0.117
+G-confusion_r10_s1-A-yolov8n-confusion_r10_s1-scrub-sel,D,designs,waiting,0,0,0,,strong of yolov8n is not decided yet,0.117
+G-confusion_r10_s1-A-yolov8n-confusion_r10_s1-ssd-sel,D,designs,waiting,0,0,0,,strong of yolov8n is not decided yet,0.117
+G-confusion_r10_s1-T-yolov8n-retain_r10_s1-e100,D,designs,waiting,0,0,0,,strong of yolov8n is not decided yet,0.819
+S-confusion_r10_s2-A-yolov8n-confusion_r10_s2-ft-sel-fold-ar,D,sweep,waiting,0,0,0,,mild of yolov8n is not decided yet,0.193
+S-confusion_r10_s2-A-yolov8n-confusion_r10_s2-ft-sel-fold-calib,D,sweep,waiting,0,0,0,,mild of yolov8n is not decided yet,0.218
+S-confusion_r10_s2-A-yolov8n-confusion_r10_s2-ft-sel-nm_silu-calib,D,sweep,waiting,0,0,0,,mild of yolov8n is not decided yet,0.218
+S-confusion_r10_s2-A-yolov8n-confusion_r10_s2-ft-sel-bn_prune-calib,D,sweep,waiting,0,0,0,,mild of yolov8n is not decided yet,0.218
+S-confusion_r10_s2-A-yolov8n-confusion_r10_s2-ft-sel-int8,D,sweep,waiting,0,0,0,,mild of yolov8n is not decided yet,0.009
+S-confusion_r10_s2-A-yolov8n-confusion_r10_s2-ft-sel-int4,D,sweep,waiting,0,0,0,,mild of yolov8n is not decided yet,0.009
+S-confusion_r10_s2-A-yolov8n-confusion_r10_s2-neggrad_plus-sel-fold-ar,D,sweep,waiting,0,0,0,,mild of yolov8n is not decided yet,0.193
+S-confusion_r10_s2-A-yolov8n-confusion_r10_s2-neggrad_plus-sel-fold-calib,D,sweep,waiting,0,0,0,,mild of yolov8n is not decided yet,0.218
+S-confusion_r10_s2-A-yolov8n-confusion_r10_s2-neggrad_plus-sel-nm_silu-calib,D,sweep,waiting,0,0,0,,mild of yolov8n is not decided yet,0.218
+S-confusion_r10_s2-A-yolov8n-confusion_r10_s2-neggrad_plus-sel-bn_prune-calib,D,sweep,waiting,0,0,0,,mild of yolov8n is not decided yet,0.218
+S-confusion_r10_s2-A-yolov8n-confusion_r10_s2-neggrad_plus-sel-int8,D,sweep,waiting,0,0,0,,mild of yolov8n is not decided yet,0.009
+S-confusion_r10_s2-A-yolov8n-confusion_r10_s2-neggrad_plus-sel-int4,D,sweep,waiting,0,0,0,,mild of yolov8n is not decided yet,0.009
+S-confusion_r10_s2-A-yolov8n-confusion_r10_s2-scrub-sel-fold-ar,D,sweep,waiting,0,0,0,,mild of yolov8n is not decided yet,0.193
+S-confusion_r10_s2-A-yolov8n-confusion_r10_s2-scrub-sel-fold-calib,D,sweep,waiting,0,0,0,,mild of yolov8n is not decided yet,0.218
+S-confusion_r10_s2-A-yolov8n-confusion_r10_s2-scrub-sel-nm_silu-calib,D,sweep,waiting,0,0,0,,mild of yolov8n is not decided yet,0.218
+S-confusion_r10_s2-A-yolov8n-confusion_r10_s2-scrub-sel-bn_prune-calib,D,sweep,waiting,0,0,0,,mild of yolov8n is not decided yet,0.218
+S-confusion_r10_s2-A-yolov8n-confusion_r10_s2-scrub-sel-int8,D,sweep,waiting,0,0,0,,mild of yolov8n is not decided yet,0.009
+S-confusion_r10_s2-A-yolov8n-confusion_r10_s2-scrub-sel-int4,D,sweep,waiting,0,0,0,,mild of yolov8n is not decided yet,0.009
+S-confusion_r10_s2-A-yolov8n-confusion_r10_s2-ssd-sel-fold-ar,D,sweep,waiting,0,0,0,,mild of yolov8n is not decided yet,0.193
+S-confusion_r10_s2-A-yolov8n-confusion_r10_s2-ssd-sel-fold-calib,D,sweep,waiting,0,0,0,,mild of yolov8n is not decided yet,0.218
+S-confusion_r10_s2-A-yolov8n-confusion_r10_s2-ssd-sel-nm_silu-calib,D,sweep,waiting,0,0,0,,mild of yolov8n is not decided yet,0.218
+S-confusion_r10_s2-A-yolov8n-confusion_r10_s2-ssd-sel-bn_prune-calib,D,sweep,waiting,0,0,0,,mild of yolov8n is not decided yet,0.218
+S-confusion_r10_s2-A-yolov8n-confusion_r10_s2-ssd-sel-int8,D,sweep,waiting,0,0,0,,mild of yolov8n is not decided yet,0.009
+S-confusion_r10_s2-A-yolov8n-confusion_r10_s2-ssd-sel-int4,D,sweep,waiting,0,0,0,,mild of yolov8n is not decided yet,0.009
+G-confusion_r10_s2-A-yolov8n-confusion_r10_s2-ft-sel,D,designs,waiting,0,0,0,,strong of yolov8n is not decided yet,0.117
+G-confusion_r10_s2-A-yolov8n-confusion_r10_s2-neggrad_plus-sel,D,designs,waiting,0,0,0,,strong of yolov8n is not decided yet,0.117
+G-confusion_r10_s2-A-yolov8n-confusion_r10_s2-scrub-sel,D,designs,waiting,0,0,0,,strong of yolov8n is not decided yet,0.117
+G-confusion_r10_s2-A-yolov8n-confusion_r10_s2-ssd-sel,D,designs,waiting,0,0,0,,strong of yolov8n is not decided yet,0.117
+G-confusion_r10_s2-T-yolov8n-retain_r10_s2-e100,D,designs,waiting,0,0,0,,strong of yolov8n is not decided yet,0.819
+S-confusion_r10_s3-A-yolov8n-confusion_r10_s3-ft-sel-fold-ar,D,sweep,waiting,0,0,0,,mild of yolov8n is not decided yet,0.193
+S-confusion_r10_s3-A-yolov8n-confusion_r10_s3-ft-sel-fold-calib,D,sweep,waiting,0,0,0,,mild of yolov8n is not decided yet,0.218
+S-confusion_r10_s3-A-yolov8n-confusion_r10_s3-ft-sel-nm_silu-calib,D,sweep,waiting,0,0,0,,mild of yolov8n is not decided yet,0.218
+S-confusion_r10_s3-A-yolov8n-confusion_r10_s3-ft-sel-bn_prune-calib,D,sweep,waiting,0,0,0,,mild of yolov8n is not decided yet,0.218
+S-confusion_r10_s3-A-yolov8n-confusion_r10_s3-ft-sel-int8,D,sweep,waiting,0,0,0,,mild of yolov8n is not decided yet,0.009
+S-confusion_r10_s3-A-yolov8n-confusion_r10_s3-ft-sel-int4,D,sweep,waiting,0,0,0,,mild of yolov8n is not decided yet,0.009
+S-confusion_r10_s3-A-yolov8n-confusion_r10_s3-neggrad_plus-sel-fold-ar,D,sweep,waiting,0,0,0,,mild of yolov8n is not decided yet,0.193
+S-confusion_r10_s3-A-yolov8n-confusion_r10_s3-neggrad_plus-sel-fold-calib,D,sweep,waiting,0,0,0,,mild of yolov8n is not decided yet,0.218
+S-confusion_r10_s3-A-yolov8n-confusion_r10_s3-neggrad_plus-sel-nm_silu-calib,D,sweep,waiting,0,0,0,,mild of yolov8n is not decided yet,0.218
+S-confusion_r10_s3-A-yolov8n-confusion_r10_s3-neggrad_plus-sel-bn_prune-calib,D,sweep,waiting,0,0,0,,mild of yolov8n is not decided yet,0.218
+S-confusion_r10_s3-A-yolov8n-confusion_r10_s3-neggrad_plus-sel-int8,D,sweep,waiting,0,0,0,,mild of yolov8n is not decided yet,0.009
+S-confusion_r10_s3-A-yolov8n-confusion_r10_s3-neggrad_plus-sel-int4,D,sweep,waiting,0,0,0,,mild of yolov8n is not decided yet,0.009
+S-confusion_r10_s3-A-yolov8n-confusion_r10_s3-scrub-sel-fold-ar,D,sweep,waiting,0,0,0,,mild of yolov8n is not decided yet,0.193
+S-confusion_r10_s3-A-yolov8n-confusion_r10_s3-scrub-sel-fold-calib,D,sweep,waiting,0,0,0,,mild of yolov8n is not decided yet,0.218
+S-confusion_r10_s3-A-yolov8n-confusion_r10_s3-scrub-sel-nm_silu-calib,D,sweep,waiting,0,0,0,,mild of yolov8n is not decided yet,0.218
+S-confusion_r10_s3-A-yolov8n-confusion_r10_s3-scrub-sel-bn_prune-calib,D,sweep,waiting,0,0,0,,mild of yolov8n is not decided yet,0.218
+S-confusion_r10_s3-A-yolov8n-confusion_r10_s3-scrub-sel-int8,D,sweep,waiting,0,0,0,,mild of yolov8n is not decided yet,0.009
+S-confusion_r10_s3-A-yolov8n-confusion_r10_s3-scrub-sel-int4,D,sweep,waiting,0,0,0,,mild of yolov8n is not decided yet,0.009
+S-confusion_r10_s3-A-yolov8n-confusion_r10_s3-ssd-sel-fold-ar,D,sweep,waiting,0,0,0,,mild of yolov8n is not decided yet,0.193
+S-confusion_r10_s3-A-yolov8n-confusion_r10_s3-ssd-sel-fold-calib,D,sweep,waiting,0,0,0,,mild of yolov8n is not decided yet,0.218
+S-confusion_r10_s3-A-yolov8n-confusion_r10_s3-ssd-sel-nm_silu-calib,D,sweep,waiting,0,0,0,,mild of yolov8n is not decided yet,0.218
+S-confusion_r10_s3-A-yolov8n-confusion_r10_s3-ssd-sel-bn_prune-calib,D,sweep,waiting,0,0,0,,mild of yolov8n is not decided yet,0.218
+S-confusion_r10_s3-A-yolov8n-confusion_r10_s3-ssd-sel-int8,D,sweep,waiting,0,0,0,,mild of yolov8n is not decided yet,0.009
+S-confusion_r10_s3-A-yolov8n-confusion_r10_s3-ssd-sel-int4,D,sweep,waiting,0,0,0,,mild of yolov8n is not decided yet,0.009
+S-confusion_r10_s3-T-yolov8n-retain_r10_s3-e100-fold-ar,D,sweep,waiting,0,0,0,,mild of yolov8n is not decided yet,0.193
+S-confusion_r10_s3-T-yolov8n-retain_r10_s3-e100-fold-calib,D,sweep,waiting,0,0,0,,mild of yolov8n is not decided yet,0.218
+S-confusion_r10_s3-T-yolov8n-retain_r10_s3-e100-nm_silu-calib,D,sweep,waiting,0,0,0,,mild of yolov8n is not decided yet,0.218
+S-confusion_r10_s3-T-yolov8n-retain_r10_s3-e100-bn_prune-calib,D,sweep,waiting,0,0,0,,mild of yolov8n is not decided yet,0.218
+S-confusion_r10_s3-T-yolov8n-retain_r10_s3-e100-int8,D,sweep,waiting,0,0,0,,mild of yolov8n is not decided yet,0.009
+S-confusion_r10_s3-T-yolov8n-retain_r10_s3-e100-int4,D,sweep,waiting,0,0,0,,mild of yolov8n is not decided yet,0.009
+S-confusion_r10_s3-T-yolov8n-confusion_r10_s3-e100-fold-ar,D,sweep,waiting,0,0,0,,mild of yolov8n is not decided yet,0.193
+S-confusion_r10_s3-T-yolov8n-confusion_r10_s3-e100-fold-calib,D,sweep,waiting,0,0,0,,mild of yolov8n is not decided yet,0.218
+S-confusion_r10_s3-T-yolov8n-confusion_r10_s3-e100-nm_silu-calib,D,sweep,waiting,0,0,0,,mild of yolov8n is not decided yet,0.218
+S-confusion_r10_s3-T-yolov8n-confusion_r10_s3-e100-bn_prune-calib,D,sweep,waiting,0,0,0,,mild of yolov8n is not decided yet,0.218
+S-confusion_r10_s3-T-yolov8n-confusion_r10_s3-e100-int8,D,sweep,waiting,0,0,0,,mild of yolov8n is not decided yet,0.009
+S-confusion_r10_s3-T-yolov8n-confusion_r10_s3-e100-int4,D,sweep,waiting,0,0,0,,mild of yolov8n is not decided yet,0.009
+G-confusion_r10_s3-A-yolov8n-confusion_r10_s3-ft-sel,D,designs,waiting,0,0,0,,strong of yolov8n is not decided yet,0.117
+G-confusion_r10_s3-A-yolov8n-confusion_r10_s3-neggrad_plus-sel,D,designs,waiting,0,0,0,,strong of yolov8n is not decided yet,0.117
+G-confusion_r10_s3-A-yolov8n-confusion_r10_s3-scrub-sel,D,designs,waiting,0,0,0,,strong of yolov8n is not decided yet,0.117
+G-confusion_r10_s3-A-yolov8n-confusion_r10_s3-ssd-sel,D,designs,waiting,0,0,0,,strong of yolov8n is not decided yet,0.117
+G-confusion_r10_s3-T-yolov8n-retain_r10_s3-e100,D,designs,waiting,0,0,0,,strong of yolov8n is not decided yet,0.819
+G-confusion_r10_s3-T-yolov8n-confusion_r10_s3-e100,D,designs,waiting,0,0,0,,strong of yolov8n is not decided yet,0.117
+S-confusion_r10_s4-A-yolov8n-confusion_r10_s4-ft-sel-fold-ar,D,sweep,waiting,0,0,0,,mild of yolov8n is not decided yet,0.193
+S-confusion_r10_s4-A-yolov8n-confusion_r10_s4-ft-sel-fold-calib,D,sweep,waiting,0,0,0,,mild of yolov8n is not decided yet,0.218
+S-confusion_r10_s4-A-yolov8n-confusion_r10_s4-ft-sel-nm_silu-calib,D,sweep,waiting,0,0,0,,mild of yolov8n is not decided yet,0.218
+S-confusion_r10_s4-A-yolov8n-confusion_r10_s4-ft-sel-bn_prune-calib,D,sweep,waiting,0,0,0,,mild of yolov8n is not decided yet,0.218
+S-confusion_r10_s4-A-yolov8n-confusion_r10_s4-ft-sel-int8,D,sweep,waiting,0,0,0,,mild of yolov8n is not decided yet,0.009
+S-confusion_r10_s4-A-yolov8n-confusion_r10_s4-ft-sel-int4,D,sweep,waiting,0,0,0,,mild of yolov8n is not decided yet,0.009
+S-confusion_r10_s4-A-yolov8n-confusion_r10_s4-neggrad_plus-sel-fold-ar,D,sweep,waiting,0,0,0,,mild of yolov8n is not decided yet,0.193
+S-confusion_r10_s4-A-yolov8n-confusion_r10_s4-neggrad_plus-sel-fold-calib,D,sweep,waiting,0,0,0,,mild of yolov8n is not decided yet,0.218
+S-confusion_r10_s4-A-yolov8n-confusion_r10_s4-neggrad_plus-sel-nm_silu-calib,D,sweep,waiting,0,0,0,,mild of yolov8n is not decided yet,0.218
+S-confusion_r10_s4-A-yolov8n-confusion_r10_s4-neggrad_plus-sel-bn_prune-calib,D,sweep,waiting,0,0,0,,mild of yolov8n is not decided yet,0.218
+S-confusion_r10_s4-A-yolov8n-confusion_r10_s4-neggrad_plus-sel-int8,D,sweep,waiting,0,0,0,,mild of yolov8n is not decided yet,0.009
+S-confusion_r10_s4-A-yolov8n-confusion_r10_s4-neggrad_plus-sel-int4,D,sweep,waiting,0,0,0,,mild of yolov8n is not decided yet,0.009
+S-confusion_r10_s4-A-yolov8n-confusion_r10_s4-scrub-sel-fold-ar,D,sweep,waiting,0,0,0,,mild of yolov8n is not decided yet,0.193
+S-confusion_r10_s4-A-yolov8n-confusion_r10_s4-scrub-sel-fold-calib,D,sweep,waiting,0,0,0,,mild of yolov8n is not decided yet,0.218
+S-confusion_r10_s4-A-yolov8n-confusion_r10_s4-scrub-sel-nm_silu-calib,D,sweep,waiting,0,0,0,,mild of yolov8n is not decided yet,0.218
+S-confusion_r10_s4-A-yolov8n-confusion_r10_s4-scrub-sel-bn_prune-calib,D,sweep,waiting,0,0,0,,mild of yolov8n is not decided yet,0.218
+S-confusion_r10_s4-A-yolov8n-confusion_r10_s4-scrub-sel-int8,D,sweep,waiting,0,0,0,,mild of yolov8n is not decided yet,0.009
+S-confusion_r10_s4-A-yolov8n-confusion_r10_s4-scrub-sel-int4,D,sweep,waiting,0,0,0,,mild of yolov8n is not decided yet,0.009
+S-confusion_r10_s4-A-yolov8n-confusion_r10_s4-ssd-sel-fold-ar,D,sweep,waiting,0,0,0,,mild of yolov8n is not decided yet,0.193
+S-confusion_r10_s4-A-yolov8n-confusion_r10_s4-ssd-sel-fold-calib,D,sweep,waiting,0,0,0,,mild of yolov8n is not decided yet,0.218
+S-confusion_r10_s4-A-yolov8n-confusion_r10_s4-ssd-sel-nm_silu-calib,D,sweep,waiting,0,0,0,,mild of yolov8n is not decided yet,0.218
+S-confusion_r10_s4-A-yolov8n-confusion_r10_s4-ssd-sel-bn_prune-calib,D,sweep,waiting,0,0,0,,mild of yolov8n is not decided yet,0.218
+S-confusion_r10_s4-A-yolov8n-confusion_r10_s4-ssd-sel-int8,D,sweep,waiting,0,0,0,,mild of yolov8n is not decided yet,0.009
+S-confusion_r10_s4-A-yolov8n-confusion_r10_s4-ssd-sel-int4,D,sweep,waiting,0,0,0,,mild of yolov8n is not decided yet,0.009
+S-confusion_r10_s4-T-yolov8n-retain_r10_s4-e100-fold-ar,D,sweep,waiting,0,0,0,,mild of yolov8n is not decided yet,0.193
+S-confusion_r10_s4-T-yolov8n-retain_r10_s4-e100-fold-calib,D,sweep,waiting,0,0,0,,mild of yolov8n is not decided yet,0.218
+S-confusion_r10_s4-T-yolov8n-retain_r10_s4-e100-nm_silu-calib,D,sweep,waiting,0,0,0,,mild of yolov8n is not decided yet,0.218
+S-confusion_r10_s4-T-yolov8n-retain_r10_s4-e100-bn_prune-calib,D,sweep,waiting,0,0,0,,mild of yolov8n is not decided yet,0.218
+S-confusion_r10_s4-T-yolov8n-retain_r10_s4-e100-int8,D,sweep,waiting,0,0,0,,mild of yolov8n is not decided yet,0.009
+S-confusion_r10_s4-T-yolov8n-retain_r10_s4-e100-int4,D,sweep,waiting,0,0,0,,mild of yolov8n is not decided yet,0.009
+S-confusion_r10_s4-T-yolov8n-confusion_r10_s4-e100-fold-ar,D,sweep,waiting,0,0,0,,mild of yolov8n is not decided yet,0.193
+S-confusion_r10_s4-T-yolov8n-confusion_r10_s4-e100-fold-calib,D,sweep,waiting,0,0,0,,mild of yolov8n is not decided yet,0.218
+S-confusion_r10_s4-T-yolov8n-confusion_r10_s4-e100-nm_silu-calib,D,sweep,waiting,0,0,0,,mild of yolov8n is not decided yet,0.218
+S-confusion_r10_s4-T-yolov8n-confusion_r10_s4-e100-bn_prune-calib,D,sweep,waiting,0,0,0,,mild of yolov8n is not decided yet,0.218
+S-confusion_r10_s4-T-yolov8n-confusion_r10_s4-e100-int8,D,sweep,waiting,0,0,0,,mild of yolov8n is not decided yet,0.009
+S-confusion_r10_s4-T-yolov8n-confusion_r10_s4-e100-int4,D,sweep,waiting,0,0,0,,mild of yolov8n is not decided yet,0.009
+G-confusion_r10_s4-A-yolov8n-confusion_r10_s4-ft-sel,D,designs,waiting,0,0,0,,strong of yolov8n is not decided yet,0.117
+G-confusion_r10_s4-A-yolov8n-confusion_r10_s4-neggrad_plus-sel,D,designs,waiting,0,0,0,,strong of yolov8n is not decided yet,0.117
+G-confusion_r10_s4-A-yolov8n-confusion_r10_s4-scrub-sel,D,designs,waiting,0,0,0,,strong of yolov8n is not decided yet,0.117
+G-confusion_r10_s4-A-yolov8n-confusion_r10_s4-ssd-sel,D,designs,waiting,0,0,0,,strong of yolov8n is not decided yet,0.117
+G-confusion_r10_s4-T-yolov8n-retain_r10_s4-e100,D,designs,waiting,0,0,0,,strong of yolov8n is not decided yet,0.819
+G-confusion_r10_s4-T-yolov8n-confusion_r10_s4-e100,D,designs,waiting,0,0,0,,strong of yolov8n is not decided yet,0.117
+S-confusion_r10_s0-A-yolo11n-confusion_r10_s0-ft-sel-fold-ar,D,sweep,waiting,0,0,0,,mild of yolo11n is not decided yet,0.193
+S-confusion_r10_s0-A-yolo11n-confusion_r10_s0-ft-sel-fold-calib,D,sweep,waiting,0,0,0,,mild of yolo11n is not decided yet,0.218
+S-confusion_r10_s0-A-yolo11n-confusion_r10_s0-ft-sel-nm_silu-calib,D,sweep,waiting,0,0,0,,mild of yolo11n is not decided yet,0.218
+S-confusion_r10_s0-A-yolo11n-confusion_r10_s0-ft-sel-bn_prune-calib,D,sweep,waiting,0,0,0,,mild of yolo11n is not decided yet,0.218
+S-confusion_r10_s0-A-yolo11n-confusion_r10_s0-ft-sel-int8,D,sweep,waiting,0,0,0,,mild of yolo11n is not decided yet,0.009
+S-confusion_r10_s0-A-yolo11n-confusion_r10_s0-ft-sel-int4,D,sweep,waiting,0,0,0,,mild of yolo11n is not decided yet,0.009
+S-confusion_r10_s0-A-yolo11n-confusion_r10_s0-neggrad_plus-sel-fold-ar,D,sweep,waiting,0,0,0,,mild of yolo11n is not decided yet,0.193
+S-confusion_r10_s0-A-yolo11n-confusion_r10_s0-neggrad_plus-sel-fold-calib,D,sweep,waiting,0,0,0,,mild of yolo11n is not decided yet,0.218
+S-confusion_r10_s0-A-yolo11n-confusion_r10_s0-neggrad_plus-sel-nm_silu-calib,D,sweep,waiting,0,0,0,,mild of yolo11n is not decided yet,0.218
+S-confusion_r10_s0-A-yolo11n-confusion_r10_s0-neggrad_plus-sel-bn_prune-calib,D,sweep,waiting,0,0,0,,mild of yolo11n is not decided yet,0.218
+S-confusion_r10_s0-A-yolo11n-confusion_r10_s0-neggrad_plus-sel-int8,D,sweep,waiting,0,0,0,,mild of yolo11n is not decided yet,0.009
+S-confusion_r10_s0-A-yolo11n-confusion_r10_s0-neggrad_plus-sel-int4,D,sweep,waiting,0,0,0,,mild of yolo11n is not decided yet,0.009
+S-confusion_r10_s0-A-yolo11n-confusion_r10_s0-scrub-sel-fold-ar,D,sweep,waiting,0,0,0,,mild of yolo11n is not decided yet,0.193
+S-confusion_r10_s0-A-yolo11n-confusion_r10_s0-scrub-sel-fold-calib,D,sweep,waiting,0,0,0,,mild of yolo11n is not decided yet,0.218
+S-confusion_r10_s0-A-yolo11n-confusion_r10_s0-scrub-sel-nm_silu-calib,D,sweep,waiting,0,0,0,,mild of yolo11n is not decided yet,0.218
+S-confusion_r10_s0-A-yolo11n-confusion_r10_s0-scrub-sel-bn_prune-calib,D,sweep,waiting,0,0,0,,mild of yolo11n is not decided yet,0.218
+S-confusion_r10_s0-A-yolo11n-confusion_r10_s0-scrub-sel-int8,D,sweep,waiting,0,0,0,,mild of yolo11n is not decided yet,0.009
+S-confusion_r10_s0-A-yolo11n-confusion_r10_s0-scrub-sel-int4,D,sweep,waiting,0,0,0,,mild of yolo11n is not decided yet,0.009
+S-confusion_r10_s0-A-yolo11n-confusion_r10_s0-ssd-sel-fold-ar,D,sweep,waiting,0,0,0,,mild of yolo11n is not decided yet,0.193
+S-confusion_r10_s0-A-yolo11n-confusion_r10_s0-ssd-sel-fold-calib,D,sweep,waiting,0,0,0,,mild of yolo11n is not decided yet,0.218
+S-confusion_r10_s0-A-yolo11n-confusion_r10_s0-ssd-sel-nm_silu-calib,D,sweep,waiting,0,0,0,,mild of yolo11n is not decided yet,0.218
+S-confusion_r10_s0-A-yolo11n-confusion_r10_s0-ssd-sel-bn_prune-calib,D,sweep,waiting,0,0,0,,mild of yolo11n is not decided yet,0.218
+S-confusion_r10_s0-A-yolo11n-confusion_r10_s0-ssd-sel-int8,D,sweep,waiting,0,0,0,,mild of yolo11n is not decided yet,0.009
+S-confusion_r10_s0-A-yolo11n-confusion_r10_s0-ssd-sel-int4,D,sweep,waiting,0,0,0,,mild of yolo11n is not decided yet,0.009
+G-confusion_r10_s0-A-yolo11n-confusion_r10_s0-ft-sel,D,designs,waiting,0,0,0,,strong of yolo11n is not decided yet,0.117
+G-confusion_r10_s0-A-yolo11n-confusion_r10_s0-neggrad_plus-sel,D,designs,waiting,0,0,0,,strong of yolo11n is not decided yet,0.117
+G-confusion_r10_s0-A-yolo11n-confusion_r10_s0-scrub-sel,D,designs,waiting,0,0,0,,strong of yolo11n is not decided yet,0.117
+G-confusion_r10_s0-A-yolo11n-confusion_r10_s0-ssd-sel,D,designs,waiting,0,0,0,,strong of yolo11n is not decided yet,0.117
+G-confusion_r10_s0-T-yolo11n-retain_r10_s0-e100,D,designs,waiting,0,0,0,,strong of yolo11n is not decided yet,0.819
+S-confusion_r10_s1-A-yolo11n-confusion_r10_s1-ft-sel-fold-ar,D,sweep,waiting,0,0,0,,mild of yolo11n is not decided yet,0.193
+S-confusion_r10_s1-A-yolo11n-confusion_r10_s1-ft-sel-fold-calib,D,sweep,waiting,0,0,0,,mild of yolo11n is not decided yet,0.218
+S-confusion_r10_s1-A-yolo11n-confusion_r10_s1-ft-sel-nm_silu-calib,D,sweep,waiting,0,0,0,,mild of yolo11n is not decided yet,0.218
+S-confusion_r10_s1-A-yolo11n-confusion_r10_s1-ft-sel-bn_prune-calib,D,sweep,waiting,0,0,0,,mild of yolo11n is not decided yet,0.218
+S-confusion_r10_s1-A-yolo11n-confusion_r10_s1-ft-sel-int8,D,sweep,waiting,0,0,0,,mild of yolo11n is not decided yet,0.009
+S-confusion_r10_s1-A-yolo11n-confusion_r10_s1-ft-sel-int4,D,sweep,waiting,0,0,0,,mild of yolo11n is not decided yet,0.009
+S-confusion_r10_s1-A-yolo11n-confusion_r10_s1-neggrad_plus-sel-fold-ar,D,sweep,waiting,0,0,0,,mild of yolo11n is not decided yet,0.193
+S-confusion_r10_s1-A-yolo11n-confusion_r10_s1-neggrad_plus-sel-fold-calib,D,sweep,waiting,0,0,0,,mild of yolo11n is not decided yet,0.218
+S-confusion_r10_s1-A-yolo11n-confusion_r10_s1-neggrad_plus-sel-nm_silu-calib,D,sweep,waiting,0,0,0,,mild of yolo11n is not decided yet,0.218
+S-confusion_r10_s1-A-yolo11n-confusion_r10_s1-neggrad_plus-sel-bn_prune-calib,D,sweep,waiting,0,0,0,,mild of yolo11n is not decided yet,0.218
+S-confusion_r10_s1-A-yolo11n-confusion_r10_s1-neggrad_plus-sel-int8,D,sweep,waiting,0,0,0,,mild of yolo11n is not decided yet,0.009
+S-confusion_r10_s1-A-yolo11n-confusion_r10_s1-neggrad_plus-sel-int4,D,sweep,waiting,0,0,0,,mild of yolo11n is not decided yet,0.009
+S-confusion_r10_s1-A-yolo11n-confusion_r10_s1-scrub-sel-fold-ar,D,sweep,waiting,0,0,0,,mild of yolo11n is not decided yet,0.193
+S-confusion_r10_s1-A-yolo11n-confusion_r10_s1-scrub-sel-fold-calib,D,sweep,waiting,0,0,0,,mild of yolo11n is not decided yet,0.218
+S-confusion_r10_s1-A-yolo11n-confusion_r10_s1-scrub-sel-nm_silu-calib,D,sweep,waiting,0,0,0,,mild of yolo11n is not decided yet,0.218
+S-confusion_r10_s1-A-yolo11n-confusion_r10_s1-scrub-sel-bn_prune-calib,D,sweep,waiting,0,0,0,,mild of yolo11n is not decided yet,0.218
+S-confusion_r10_s1-A-yolo11n-confusion_r10_s1-scrub-sel-int8,D,sweep,waiting,0,0,0,,mild of yolo11n is not decided yet,0.009
+S-confusion_r10_s1-A-yolo11n-confusion_r10_s1-scrub-sel-int4,D,sweep,waiting,0,0,0,,mild of yolo11n is not decided yet,0.009
+S-confusion_r10_s1-A-yolo11n-confusion_r10_s1-ssd-sel-fold-ar,D,sweep,waiting,0,0,0,,mild of yolo11n is not decided yet,0.193
+S-confusion_r10_s1-A-yolo11n-confusion_r10_s1-ssd-sel-fold-calib,D,sweep,waiting,0,0,0,,mild of yolo11n is not decided yet,0.218
+S-confusion_r10_s1-A-yolo11n-confusion_r10_s1-ssd-sel-nm_silu-calib,D,sweep,waiting,0,0,0,,mild of yolo11n is not decided yet,0.218
+S-confusion_r10_s1-A-yolo11n-confusion_r10_s1-ssd-sel-bn_prune-calib,D,sweep,waiting,0,0,0,,mild of yolo11n is not decided yet,0.218
+S-confusion_r10_s1-A-yolo11n-confusion_r10_s1-ssd-sel-int8,D,sweep,waiting,0,0,0,,mild of yolo11n is not decided yet,0.009
+S-confusion_r10_s1-A-yolo11n-confusion_r10_s1-ssd-sel-int4,D,sweep,waiting,0,0,0,,mild of yolo11n is not decided yet,0.009
+G-confusion_r10_s1-A-yolo11n-confusion_r10_s1-ft-sel,D,designs,waiting,0,0,0,,strong of yolo11n is not decided yet,0.117
+G-confusion_r10_s1-A-yolo11n-confusion_r10_s1-neggrad_plus-sel,D,designs,waiting,0,0,0,,strong of yolo11n is not decided yet,0.117
+G-confusion_r10_s1-A-yolo11n-confusion_r10_s1-scrub-sel,D,designs,waiting,0,0,0,,strong of yolo11n is not decided yet,0.117
+G-confusion_r10_s1-A-yolo11n-confusion_r10_s1-ssd-sel,D,designs,waiting,0,0,0,,strong of yolo11n is not decided yet,0.117
+G-confusion_r10_s1-T-yolo11n-retain_r10_s1-e100,D,designs,waiting,0,0,0,,strong of yolo11n is not decided yet,0.819
+S-confusion_r10_s2-A-yolo11n-confusion_r10_s2-ft-sel-fold-ar,D,sweep,waiting,0,0,0,,mild of yolo11n is not decided yet,0.193
+S-confusion_r10_s2-A-yolo11n-confusion_r10_s2-ft-sel-fold-calib,D,sweep,waiting,0,0,0,,mild of yolo11n is not decided yet,0.218
+S-confusion_r10_s2-A-yolo11n-confusion_r10_s2-ft-sel-nm_silu-calib,D,sweep,waiting,0,0,0,,mild of yolo11n is not decided yet,0.218
+S-confusion_r10_s2-A-yolo11n-confusion_r10_s2-ft-sel-bn_prune-calib,D,sweep,waiting,0,0,0,,mild of yolo11n is not decided yet,0.218
+S-confusion_r10_s2-A-yolo11n-confusion_r10_s2-ft-sel-int8,D,sweep,waiting,0,0,0,,mild of yolo11n is not decided yet,0.009
+S-confusion_r10_s2-A-yolo11n-confusion_r10_s2-ft-sel-int4,D,sweep,waiting,0,0,0,,mild of yolo11n is not decided yet,0.009
+S-confusion_r10_s2-A-yolo11n-confusion_r10_s2-neggrad_plus-sel-fold-ar,D,sweep,waiting,0,0,0,,mild of yolo11n is not decided yet,0.193
+S-confusion_r10_s2-A-yolo11n-confusion_r10_s2-neggrad_plus-sel-fold-calib,D,sweep,waiting,0,0,0,,mild of yolo11n is not decided yet,0.218
+S-confusion_r10_s2-A-yolo11n-confusion_r10_s2-neggrad_plus-sel-nm_silu-calib,D,sweep,waiting,0,0,0,,mild of yolo11n is not decided yet,0.218
+S-confusion_r10_s2-A-yolo11n-confusion_r10_s2-neggrad_plus-sel-bn_prune-calib,D,sweep,waiting,0,0,0,,mild of yolo11n is not decided yet,0.218
+S-confusion_r10_s2-A-yolo11n-confusion_r10_s2-neggrad_plus-sel-int8,D,sweep,waiting,0,0,0,,mild of yolo11n is not decided yet,0.009
+S-confusion_r10_s2-A-yolo11n-confusion_r10_s2-neggrad_plus-sel-int4,D,sweep,waiting,0,0,0,,mild of yolo11n is not decided yet,0.009
+S-confusion_r10_s2-A-yolo11n-confusion_r10_s2-scrub-sel-fold-ar,D,sweep,waiting,0,0,0,,mild of yolo11n is not decided yet,0.193
+S-confusion_r10_s2-A-yolo11n-confusion_r10_s2-scrub-sel-fold-calib,D,sweep,waiting,0,0,0,,mild of yolo11n is not decided yet,0.218
+S-confusion_r10_s2-A-yolo11n-confusion_r10_s2-scrub-sel-nm_silu-calib,D,sweep,waiting,0,0,0,,mild of yolo11n is not decided yet,0.218
+S-confusion_r10_s2-A-yolo11n-confusion_r10_s2-scrub-sel-bn_prune-calib,D,sweep,waiting,0,0,0,,mild of yolo11n is not decided yet,0.218
+S-confusion_r10_s2-A-yolo11n-confusion_r10_s2-scrub-sel-int8,D,sweep,waiting,0,0,0,,mild of yolo11n is not decided yet,0.009
+S-confusion_r10_s2-A-yolo11n-confusion_r10_s2-scrub-sel-int4,D,sweep,waiting,0,0,0,,mild of yolo11n is not decided yet,0.009
+S-confusion_r10_s2-A-yolo11n-confusion_r10_s2-ssd-sel-fold-ar,D,sweep,waiting,0,0,0,,mild of yolo11n is not decided yet,0.193
+S-confusion_r10_s2-A-yolo11n-confusion_r10_s2-ssd-sel-fold-calib,D,sweep,waiting,0,0,0,,mild of yolo11n is not decided yet,0.218
+S-confusion_r10_s2-A-yolo11n-confusion_r10_s2-ssd-sel-nm_silu-calib,D,sweep,waiting,0,0,0,,mild of yolo11n is not decided yet,0.218
+S-confusion_r10_s2-A-yolo11n-confusion_r10_s2-ssd-sel-bn_prune-calib,D,sweep,waiting,0,0,0,,mild of yolo11n is not decided yet,0.218
+S-confusion_r10_s2-A-yolo11n-confusion_r10_s2-ssd-sel-int8,D,sweep,waiting,0,0,0,,mild of yolo11n is not decided yet,0.009
+S-confusion_r10_s2-A-yolo11n-confusion_r10_s2-ssd-sel-int4,D,sweep,waiting,0,0,0,,mild of yolo11n is not decided yet,0.009
+G-confusion_r10_s2-A-yolo11n-confusion_r10_s2-ft-sel,D,designs,waiting,0,0,0,,strong of yolo11n is not decided yet,0.117
+G-confusion_r10_s2-A-yolo11n-confusion_r10_s2-neggrad_plus-sel,D,designs,waiting,0,0,0,,strong of yolo11n is not decided yet,0.117
+G-confusion_r10_s2-A-yolo11n-confusion_r10_s2-scrub-sel,D,designs,waiting,0,0,0,,strong of yolo11n is not decided yet,0.117
+G-confusion_r10_s2-A-yolo11n-confusion_r10_s2-ssd-sel,D,designs,waiting,0,0,0,,strong of yolo11n is not decided yet,0.117
+G-confusion_r10_s2-T-yolo11n-retain_r10_s2-e100,D,designs,waiting,0,0,0,,strong of yolo11n is not decided yet,0.819
+S-confusion_r10_s3-A-yolo11n-confusion_r10_s3-ft-sel-fold-ar,D,sweep,waiting,0,0,0,,mild of yolo11n is not decided yet,0.193
+S-confusion_r10_s3-A-yolo11n-confusion_r10_s3-ft-sel-fold-calib,D,sweep,waiting,0,0,0,,mild of yolo11n is not decided yet,0.218
+S-confusion_r10_s3-A-yolo11n-confusion_r10_s3-ft-sel-nm_silu-calib,D,sweep,waiting,0,0,0,,mild of yolo11n is not decided yet,0.218
+S-confusion_r10_s3-A-yolo11n-confusion_r10_s3-ft-sel-bn_prune-calib,D,sweep,waiting,0,0,0,,mild of yolo11n is not decided yet,0.218
+S-confusion_r10_s3-A-yolo11n-confusion_r10_s3-ft-sel-int8,D,sweep,waiting,0,0,0,,mild of yolo11n is not decided yet,0.009
+S-confusion_r10_s3-A-yolo11n-confusion_r10_s3-ft-sel-int4,D,sweep,waiting,0,0,0,,mild of yolo11n is not decided yet,0.009
+S-confusion_r10_s3-A-yolo11n-confusion_r10_s3-neggrad_plus-sel-fold-ar,D,sweep,waiting,0,0,0,,mild of yolo11n is not decided yet,0.193
+S-confusion_r10_s3-A-yolo11n-confusion_r10_s3-neggrad_plus-sel-fold-calib,D,sweep,waiting,0,0,0,,mild of yolo11n is not decided yet,0.218
+S-confusion_r10_s3-A-yolo11n-confusion_r10_s3-neggrad_plus-sel-nm_silu-calib,D,sweep,waiting,0,0,0,,mild of yolo11n is not decided yet,0.218
+S-confusion_r10_s3-A-yolo11n-confusion_r10_s3-neggrad_plus-sel-bn_prune-calib,D,sweep,waiting,0,0,0,,mild of yolo11n is not decided yet,0.218
+S-confusion_r10_s3-A-yolo11n-confusion_r10_s3-neggrad_plus-sel-int8,D,sweep,waiting,0,0,0,,mild of yolo11n is not decided yet,0.009
+S-confusion_r10_s3-A-yolo11n-confusion_r10_s3-neggrad_plus-sel-int4,D,sweep,waiting,0,0,0,,mild of yolo11n is not decided yet,0.009
+S-confusion_r10_s3-A-yolo11n-confusion_r10_s3-scrub-sel-fold-ar,D,sweep,waiting,0,0,0,,mild of yolo11n is not decided yet,0.193
+S-confusion_r10_s3-A-yolo11n-confusion_r10_s3-scrub-sel-fold-calib,D,sweep,waiting,0,0,0,,mild of yolo11n is not decided yet,0.218
+S-confusion_r10_s3-A-yolo11n-confusion_r10_s3-scrub-sel-nm_silu-calib,D,sweep,waiting,0,0,0,,mild of yolo11n is not decided yet,0.218
+S-confusion_r10_s3-A-yolo11n-confusion_r10_s3-scrub-sel-bn_prune-calib,D,sweep,waiting,0,0,0,,mild of yolo11n is not decided yet,0.218
+S-confusion_r10_s3-A-yolo11n-confusion_r10_s3-scrub-sel-int8,D,sweep,waiting,0,0,0,,mild of yolo11n is not decided yet,0.009
+S-confusion_r10_s3-A-yolo11n-confusion_r10_s3-scrub-sel-int4,D,sweep,waiting,0,0,0,,mild of yolo11n is not decided yet,0.009
+S-confusion_r10_s3-A-yolo11n-confusion_r10_s3-ssd-sel-fold-ar,D,sweep,waiting,0,0,0,,mild of yolo11n is not decided yet,0.193
+S-confusion_r10_s3-A-yolo11n-confusion_r10_s3-ssd-sel-fold-calib,D,sweep,waiting,0,0,0,,mild of yolo11n is not decided yet,0.218
+S-confusion_r10_s3-A-yolo11n-confusion_r10_s3-ssd-sel-nm_silu-calib,D,sweep,waiting,0,0,0,,mild of yolo11n is not decided yet,0.218
+S-confusion_r10_s3-A-yolo11n-confusion_r10_s3-ssd-sel-bn_prune-calib,D,sweep,waiting,0,0,0,,mild of yolo11n is not decided yet,0.218
+S-confusion_r10_s3-A-yolo11n-confusion_r10_s3-ssd-sel-int8,D,sweep,waiting,0,0,0,,mild of yolo11n is not decided yet,0.009
+S-confusion_r10_s3-A-yolo11n-confusion_r10_s3-ssd-sel-int4,D,sweep,waiting,0,0,0,,mild of yolo11n is not decided yet,0.009
+S-confusion_r10_s3-T-yolo11n-retain_r10_s3-e100-fold-ar,D,sweep,waiting,0,0,0,,mild of yolo11n is not decided yet,0.193
+S-confusion_r10_s3-T-yolo11n-retain_r10_s3-e100-fold-calib,D,sweep,waiting,0,0,0,,mild of yolo11n is not decided yet,0.218
+S-confusion_r10_s3-T-yolo11n-retain_r10_s3-e100-nm_silu-calib,D,sweep,waiting,0,0,0,,mild of yolo11n is not decided yet,0.218
+S-confusion_r10_s3-T-yolo11n-retain_r10_s3-e100-bn_prune-calib,D,sweep,waiting,0,0,0,,mild of yolo11n is not decided yet,0.218
+S-confusion_r10_s3-T-yolo11n-retain_r10_s3-e100-int8,D,sweep,waiting,0,0,0,,mild of yolo11n is not decided yet,0.009
+S-confusion_r10_s3-T-yolo11n-retain_r10_s3-e100-int4,D,sweep,waiting,0,0,0,,mild of yolo11n is not decided yet,0.009
+S-confusion_r10_s3-T-yolo11n-confusion_r10_s3-e100-fold-ar,D,sweep,waiting,0,0,0,,mild of yolo11n is not decided yet,0.193
+S-confusion_r10_s3-T-yolo11n-confusion_r10_s3-e100-fold-calib,D,sweep,waiting,0,0,0,,mild of yolo11n is not decided yet,0.218
+S-confusion_r10_s3-T-yolo11n-confusion_r10_s3-e100-nm_silu-calib,D,sweep,waiting,0,0,0,,mild of yolo11n is not decided yet,0.218
+S-confusion_r10_s3-T-yolo11n-confusion_r10_s3-e100-bn_prune-calib,D,sweep,waiting,0,0,0,,mild of yolo11n is not decided yet,0.218
+S-confusion_r10_s3-T-yolo11n-confusion_r10_s3-e100-int8,D,sweep,waiting,0,0,0,,mild of yolo11n is not decided yet,0.009
+S-confusion_r10_s3-T-yolo11n-confusion_r10_s3-e100-int4,D,sweep,waiting,0,0,0,,mild of yolo11n is not decided yet,0.009
+G-confusion_r10_s3-A-yolo11n-confusion_r10_s3-ft-sel,D,designs,waiting,0,0,0,,strong of yolo11n is not decided yet,0.117
+G-confusion_r10_s3-A-yolo11n-confusion_r10_s3-neggrad_plus-sel,D,designs,waiting,0,0,0,,strong of yolo11n is not decided yet,0.117
+G-confusion_r10_s3-A-yolo11n-confusion_r10_s3-scrub-sel,D,designs,waiting,0,0,0,,strong of yolo11n is not decided yet,0.117
+G-confusion_r10_s3-A-yolo11n-confusion_r10_s3-ssd-sel,D,designs,waiting,0,0,0,,strong of yolo11n is not decided yet,0.117
+G-confusion_r10_s3-T-yolo11n-retain_r10_s3-e100,D,designs,waiting,0,0,0,,strong of yolo11n is not decided yet,0.819
+G-confusion_r10_s3-T-yolo11n-confusion_r10_s3-e100,D,designs,waiting,0,0,0,,strong of yolo11n is not decided yet,0.117
+S-confusion_r10_s4-A-yolo11n-confusion_r10_s4-ft-sel-fold-ar,D,sweep,waiting,0,0,0,,mild of yolo11n is not decided yet,0.193
+S-confusion_r10_s4-A-yolo11n-confusion_r10_s4-ft-sel-fold-calib,D,sweep,waiting,0,0,0,,mild of yolo11n is not decided yet,0.218
+S-confusion_r10_s4-A-yolo11n-confusion_r10_s4-ft-sel-nm_silu-calib,D,sweep,waiting,0,0,0,,mild of yolo11n is not decided yet,0.218
+S-confusion_r10_s4-A-yolo11n-confusion_r10_s4-ft-sel-bn_prune-calib,D,sweep,waiting,0,0,0,,mild of yolo11n is not decided yet,0.218
+S-confusion_r10_s4-A-yolo11n-confusion_r10_s4-ft-sel-int8,D,sweep,waiting,0,0,0,,mild of yolo11n is not decided yet,0.009
+S-confusion_r10_s4-A-yolo11n-confusion_r10_s4-ft-sel-int4,D,sweep,waiting,0,0,0,,mild of yolo11n is not decided yet,0.009
+S-confusion_r10_s4-A-yolo11n-confusion_r10_s4-neggrad_plus-sel-fold-ar,D,sweep,waiting,0,0,0,,mild of yolo11n is not decided yet,0.193
+S-confusion_r10_s4-A-yolo11n-confusion_r10_s4-neggrad_plus-sel-fold-calib,D,sweep,waiting,0,0,0,,mild of yolo11n is not decided yet,0.218
+S-confusion_r10_s4-A-yolo11n-confusion_r10_s4-neggrad_plus-sel-nm_silu-calib,D,sweep,waiting,0,0,0,,mild of yolo11n is not decided yet,0.218
+S-confusion_r10_s4-A-yolo11n-confusion_r10_s4-neggrad_plus-sel-bn_prune-calib,D,sweep,waiting,0,0,0,,mild of yolo11n is not decided yet,0.218
+S-confusion_r10_s4-A-yolo11n-confusion_r10_s4-neggrad_plus-sel-int8,D,sweep,waiting,0,0,0,,mild of yolo11n is not decided yet,0.009
+S-confusion_r10_s4-A-yolo11n-confusion_r10_s4-neggrad_plus-sel-int4,D,sweep,waiting,0,0,0,,mild of yolo11n is not decided yet,0.009
+S-confusion_r10_s4-A-yolo11n-confusion_r10_s4-scrub-sel-fold-ar,D,sweep,waiting,0,0,0,,mild of yolo11n is not decided yet,0.193
+S-confusion_r10_s4-A-yolo11n-confusion_r10_s4-scrub-sel-fold-calib,D,sweep,waiting,0,0,0,,mild of yolo11n is not decided yet,0.218
+S-confusion_r10_s4-A-yolo11n-confusion_r10_s4-scrub-sel-nm_silu-calib,D,sweep,waiting,0,0,0,,mild of yolo11n is not decided yet,0.218
+S-confusion_r10_s4-A-yolo11n-confusion_r10_s4-scrub-sel-bn_prune-calib,D,sweep,waiting,0,0,0,,mild of yolo11n is not decided yet,0.218
+S-confusion_r10_s4-A-yolo11n-confusion_r10_s4-scrub-sel-int8,D,sweep,waiting,0,0,0,,mild of yolo11n is not decided yet,0.009
+S-confusion_r10_s4-A-yolo11n-confusion_r10_s4-scrub-sel-int4,D,sweep,waiting,0,0,0,,mild of yolo11n is not decided yet,0.009
+S-confusion_r10_s4-A-yolo11n-confusion_r10_s4-ssd-sel-fold-ar,D,sweep,waiting,0,0,0,,mild of yolo11n is not decided yet,0.193
+S-confusion_r10_s4-A-yolo11n-confusion_r10_s4-ssd-sel-fold-calib,D,sweep,waiting,0,0,0,,mild of yolo11n is not decided yet,0.218
+S-confusion_r10_s4-A-yolo11n-confusion_r10_s4-ssd-sel-nm_silu-calib,D,sweep,waiting,0,0,0,,mild of yolo11n is not decided yet,0.218
+S-confusion_r10_s4-A-yolo11n-confusion_r10_s4-ssd-sel-bn_prune-calib,D,sweep,waiting,0,0,0,,mild of yolo11n is not decided yet,0.218
+S-confusion_r10_s4-A-yolo11n-confusion_r10_s4-ssd-sel-int8,D,sweep,waiting,0,0,0,,mild of yolo11n is not decided yet,0.009
+S-confusion_r10_s4-A-yolo11n-confusion_r10_s4-ssd-sel-int4,D,sweep,waiting,0,0,0,,mild of yolo11n is not decided yet,0.009
+S-confusion_r10_s4-T-yolo11n-retain_r10_s4-e100-fold-ar,D,sweep,waiting,0,0,0,,mild of yolo11n is not decided yet,0.193
+S-confusion_r10_s4-T-yolo11n-retain_r10_s4-e100-fold-calib,D,sweep,waiting,0,0,0,,mild of yolo11n is not decided yet,0.218
+S-confusion_r10_s4-T-yolo11n-retain_r10_s4-e100-nm_silu-calib,D,sweep,waiting,0,0,0,,mild of yolo11n is not decided yet,0.218
+S-confusion_r10_s4-T-yolo11n-retain_r10_s4-e100-bn_prune-calib,D,sweep,waiting,0,0,0,,mild of yolo11n is not decided yet,0.218
+S-confusion_r10_s4-T-yolo11n-retain_r10_s4-e100-int8,D,sweep,waiting,0,0,0,,mild of yolo11n is not decided yet,0.009
+S-confusion_r10_s4-T-yolo11n-retain_r10_s4-e100-int4,D,sweep,waiting,0,0,0,,mild of yolo11n is not decided yet,0.009
+S-confusion_r10_s4-T-yolo11n-confusion_r10_s4-e100-fold-ar,D,sweep,waiting,0,0,0,,mild of yolo11n is not decided yet,0.193
+S-confusion_r10_s4-T-yolo11n-confusion_r10_s4-e100-fold-calib,D,sweep,waiting,0,0,0,,mild of yolo11n is not decided yet,0.218
+S-confusion_r10_s4-T-yolo11n-confusion_r10_s4-e100-nm_silu-calib,D,sweep,waiting,0,0,0,,mild of yolo11n is not decided yet,0.218
+S-confusion_r10_s4-T-yolo11n-confusion_r10_s4-e100-bn_prune-calib,D,sweep,waiting,0,0,0,,mild of yolo11n is not decided yet,0.218
+S-confusion_r10_s4-T-yolo11n-confusion_r10_s4-e100-int8,D,sweep,waiting,0,0,0,,mild of yolo11n is not decided yet,0.009
+S-confusion_r10_s4-T-yolo11n-confusion_r10_s4-e100-int4,D,sweep,waiting,0,0,0,,mild of yolo11n is not decided yet,0.009
+G-confusion_r10_s4-A-yolo11n-confusion_r10_s4-ft-sel,D,designs,waiting,0,0,0,,strong of yolo11n is not decided yet,0.117
+G-confusion_r10_s4-A-yolo11n-confusion_r10_s4-neggrad_plus-sel,D,designs,waiting,0,0,0,,strong of yolo11n is not decided yet,0.117
+G-confusion_r10_s4-A-yolo11n-confusion_r10_s4-scrub-sel,D,designs,waiting,0,0,0,,strong of yolo11n is not decided yet,0.117
+G-confusion_r10_s4-A-yolo11n-confusion_r10_s4-ssd-sel,D,designs,waiting,0,0,0,,strong of yolo11n is not decided yet,0.117
+G-confusion_r10_s4-T-yolo11n-retain_r10_s4-e100,D,designs,waiting,0,0,0,,strong of yolo11n is not decided yet,0.819
+G-confusion_r10_s4-T-yolo11n-confusion_r10_s4-e100,D,designs,waiting,0,0,0,,strong of yolo11n is not decided yet,0.117
+S-confusion_r05_s0-A-yolov8n-confusion_r05_s0-ft-sel-fold-ar-ms,D,rates,waiting,0,0,0,,mild of yolov8n is not decided yet,0.166
+S-confusion_r05_s0-A-yolov8n-confusion_r05_s0-neggrad_plus-sel-fold-ar-ms,D,rates,waiting,0,0,0,,mild of yolov8n is not decided yet,0.166
+S-confusion_r05_s0-A-yolov8n-confusion_r05_s0-scrub-sel-fold-ar-ms,D,rates,waiting,0,0,0,,mild of yolov8n is not decided yet,0.166
+S-confusion_r05_s0-A-yolov8n-confusion_r05_s0-ssd-sel-fold-ar-ms,D,rates,waiting,0,0,0,,mild of yolov8n is not decided yet,0.166
+S-confusion_r05_s0-T-yolov8n-retain_r05_s0-e100-fold-ar-ms,D,rates,waiting,0,0,0,,mild of yolov8n is not decided yet,0.166
+S-confusion_r05_s0-T-yolov8n-confusion_r05_s0-e100-fold-ar-ms,D,rates,waiting,0,0,0,,mild of yolov8n is not decided yet,0.166
+S-confusion_r05_s1-A-yolov8n-confusion_r05_s1-ft-sel-fold-ar-ms,D,rates,waiting,0,0,0,,mild of yolov8n is not decided yet,0.166
+S-confusion_r05_s1-A-yolov8n-confusion_r05_s1-neggrad_plus-sel-fold-ar-ms,D,rates,waiting,0,0,0,,mild of yolov8n is not decided yet,0.166
+S-confusion_r05_s1-A-yolov8n-confusion_r05_s1-scrub-sel-fold-ar-ms,D,rates,waiting,0,0,0,,mild of yolov8n is not decided yet,0.166
+S-confusion_r05_s1-A-yolov8n-confusion_r05_s1-ssd-sel-fold-ar-ms,D,rates,waiting,0,0,0,,mild of yolov8n is not decided yet,0.166
+S-confusion_r05_s1-T-yolov8n-retain_r05_s1-e100-fold-ar-ms,D,rates,waiting,0,0,0,,mild of yolov8n is not decided yet,0.166
+S-confusion_r05_s1-T-yolov8n-confusion_r05_s1-e100-fold-ar-ms,D,rates,waiting,0,0,0,,mild of yolov8n is not decided yet,0.166
+S-confusion_r05_s2-A-yolov8n-confusion_r05_s2-ft-sel-fold-ar-ms,D,rates,waiting,0,0,0,,mild of yolov8n is not decided yet,0.166
+S-confusion_r05_s2-A-yolov8n-confusion_r05_s2-neggrad_plus-sel-fold-ar-ms,D,rates,waiting,0,0,0,,mild of yolov8n is not decided yet,0.166
+S-confusion_r05_s2-A-yolov8n-confusion_r05_s2-scrub-sel-fold-ar-ms,D,rates,waiting,0,0,0,,mild of yolov8n is not decided yet,0.166
+S-confusion_r05_s2-A-yolov8n-confusion_r05_s2-ssd-sel-fold-ar-ms,D,rates,waiting,0,0,0,,mild of yolov8n is not decided yet,0.166
+S-confusion_r05_s2-T-yolov8n-retain_r05_s2-e100-fold-ar-ms,D,rates,waiting,0,0,0,,mild of yolov8n is not decided yet,0.166
+S-confusion_r05_s2-T-yolov8n-confusion_r05_s2-e100-fold-ar-ms,D,rates,waiting,0,0,0,,mild of yolov8n is not decided yet,0.166
+S-confusion_r20_s0-A-yolov8n-confusion_r20_s0-ft-sel-fold-ar-ms,D,rates,waiting,0,0,0,,mild of yolov8n is not decided yet,0.166
+S-confusion_r20_s0-A-yolov8n-confusion_r20_s0-neggrad_plus-sel-fold-ar-ms,D,rates,waiting,0,0,0,,mild of yolov8n is not decided yet,0.166
+S-confusion_r20_s0-A-yolov8n-confusion_r20_s0-scrub-sel-fold-ar-ms,D,rates,waiting,0,0,0,,mild of yolov8n is not decided yet,0.166
+S-confusion_r20_s0-A-yolov8n-confusion_r20_s0-ssd-sel-fold-ar-ms,D,rates,waiting,0,0,0,,mild of yolov8n is not decided yet,0.166
+S-confusion_r20_s0-T-yolov8n-retain_r20_s0-e100-fold-ar-ms,D,rates,waiting,0,0,0,,mild of yolov8n is not decided yet,0.166
+S-confusion_r20_s0-T-yolov8n-confusion_r20_s0-e100-fold-ar-ms,D,rates,waiting,0,0,0,,mild of yolov8n is not decided yet,0.166
+S-confusion_r20_s1-A-yolov8n-confusion_r20_s1-ft-sel-fold-ar-ms,D,rates,waiting,0,0,0,,mild of yolov8n is not decided yet,0.166
+S-confusion_r20_s1-A-yolov8n-confusion_r20_s1-neggrad_plus-sel-fold-ar-ms,D,rates,waiting,0,0,0,,mild of yolov8n is not decided yet,0.166
+S-confusion_r20_s1-A-yolov8n-confusion_r20_s1-scrub-sel-fold-ar-ms,D,rates,waiting,0,0,0,,mild of yolov8n is not decided yet,0.166
+S-confusion_r20_s1-A-yolov8n-confusion_r20_s1-ssd-sel-fold-ar-ms,D,rates,waiting,0,0,0,,mild of yolov8n is not decided yet,0.166
+S-confusion_r20_s1-T-yolov8n-retain_r20_s1-e100-fold-ar-ms,D,rates,waiting,0,0,0,,mild of yolov8n is not decided yet,0.166
+S-confusion_r20_s1-T-yolov8n-confusion_r20_s1-e100-fold-ar-ms,D,rates,waiting,0,0,0,,mild of yolov8n is not decided yet,0.166
+S-confusion_r20_s2-A-yolov8n-confusion_r20_s2-ft-sel-fold-ar-ms,D,rates,waiting,0,0,0,,mild of yolov8n is not decided yet,0.166
+S-confusion_r20_s2-A-yolov8n-confusion_r20_s2-neggrad_plus-sel-fold-ar-ms,D,rates,waiting,0,0,0,,mild of yolov8n is not decided yet,0.166
+S-confusion_r20_s2-A-yolov8n-confusion_r20_s2-scrub-sel-fold-ar-ms,D,rates,waiting,0,0,0,,mild of yolov8n is not decided yet,0.166
+S-confusion_r20_s2-A-yolov8n-confusion_r20_s2-ssd-sel-fold-ar-ms,D,rates,waiting,0,0,0,,mild of yolov8n is not decided yet,0.166
+S-confusion_r20_s2-T-yolov8n-retain_r20_s2-e100-fold-ar-ms,D,rates,waiting,0,0,0,,mild of yolov8n is not decided yet,0.166
+S-confusion_r20_s2-T-yolov8n-confusion_r20_s2-e100-fold-ar-ms,D,rates,waiting,0,0,0,,mild of yolov8n is not decided yet,0.166
+S-confusion_r05_s0-A-yolo11n-confusion_r05_s0-ft-sel-fold-ar-ms,D,rates,waiting,0,0,0,,mild of yolo11n is not decided yet,0.166
+S-confusion_r05_s0-A-yolo11n-confusion_r05_s0-neggrad_plus-sel-fold-ar-ms,D,rates,waiting,0,0,0,,mild of yolo11n is not decided yet,0.166
+S-confusion_r05_s0-A-yolo11n-confusion_r05_s0-scrub-sel-fold-ar-ms,D,rates,waiting,0,0,0,,mild of yolo11n is not decided yet,0.166
+S-confusion_r05_s0-A-yolo11n-confusion_r05_s0-ssd-sel-fold-ar-ms,D,rates,waiting,0,0,0,,mild of yolo11n is not decided yet,0.166
+S-confusion_r05_s0-T-yolo11n-retain_r05_s0-e100-fold-ar-ms,D,rates,waiting,0,0,0,,mild of yolo11n is not decided yet,0.166
+S-confusion_r05_s0-T-yolo11n-confusion_r05_s0-e100-fold-ar-ms,D,rates,waiting,0,0,0,,mild of yolo11n is not decided yet,0.166
+S-confusion_r05_s1-A-yolo11n-confusion_r05_s1-ft-sel-fold-ar-ms,D,rates,waiting,0,0,0,,mild of yolo11n is not decided yet,0.166
+S-confusion_r05_s1-A-yolo11n-confusion_r05_s1-neggrad_plus-sel-fold-ar-ms,D,rates,waiting,0,0,0,,mild of yolo11n is not decided yet,0.166
+S-confusion_r05_s1-A-yolo11n-confusion_r05_s1-scrub-sel-fold-ar-ms,D,rates,waiting,0,0,0,,mild of yolo11n is not decided yet,0.166
+S-confusion_r05_s1-A-yolo11n-confusion_r05_s1-ssd-sel-fold-ar-ms,D,rates,waiting,0,0,0,,mild of yolo11n is not decided yet,0.166
+S-confusion_r05_s1-T-yolo11n-retain_r05_s1-e100-fold-ar-ms,D,rates,waiting,0,0,0,,mild of yolo11n is not decided yet,0.166
+S-confusion_r05_s1-T-yolo11n-confusion_r05_s1-e100-fold-ar-ms,D,rates,waiting,0,0,0,,mild of yolo11n is not decided yet,0.166
+S-confusion_r05_s2-A-yolo11n-confusion_r05_s2-ft-sel-fold-ar-ms,D,rates,waiting,0,0,0,,mild of yolo11n is not decided yet,0.166
+S-confusion_r05_s2-A-yolo11n-confusion_r05_s2-neggrad_plus-sel-fold-ar-ms,D,rates,waiting,0,0,0,,mild of yolo11n is not decided yet,0.166
+S-confusion_r05_s2-A-yolo11n-confusion_r05_s2-scrub-sel-fold-ar-ms,D,rates,waiting,0,0,0,,mild of yolo11n is not decided yet,0.166
+S-confusion_r05_s2-A-yolo11n-confusion_r05_s2-ssd-sel-fold-ar-ms,D,rates,waiting,0,0,0,,mild of yolo11n is not decided yet,0.166
+S-confusion_r05_s2-T-yolo11n-retain_r05_s2-e100-fold-ar-ms,D,rates,waiting,0,0,0,,mild of yolo11n is not decided yet,0.166
+S-confusion_r05_s2-T-yolo11n-confusion_r05_s2-e100-fold-ar-ms,D,rates,waiting,0,0,0,,mild of yolo11n is not decided yet,0.166
+S-confusion_r20_s0-A-yolo11n-confusion_r20_s0-ft-sel-fold-ar-ms,D,rates,waiting,0,0,0,,mild of yolo11n is not decided yet,0.166
+S-confusion_r20_s0-A-yolo11n-confusion_r20_s0-neggrad_plus-sel-fold-ar-ms,D,rates,waiting,0,0,0,,mild of yolo11n is not decided yet,0.166
+S-confusion_r20_s0-A-yolo11n-confusion_r20_s0-scrub-sel-fold-ar-ms,D,rates,waiting,0,0,0,,mild of yolo11n is not decided yet,0.166
+S-confusion_r20_s0-A-yolo11n-confusion_r20_s0-ssd-sel-fold-ar-ms,D,rates,waiting,0,0,0,,mild of yolo11n is not decided yet,0.166
+S-confusion_r20_s0-T-yolo11n-retain_r20_s0-e100-fold-ar-ms,D,rates,waiting,0,0,0,,mild of yolo11n is not decided yet,0.166
+S-confusion_r20_s0-T-yolo11n-confusion_r20_s0-e100-fold-ar-ms,D,rates,waiting,0,0,0,,mild of yolo11n is not decided yet,0.166
+S-confusion_r20_s1-A-yolo11n-confusion_r20_s1-ft-sel-fold-ar-ms,D,rates,waiting,0,0,0,,mild of yolo11n is not decided yet,0.166
+S-confusion_r20_s1-A-yolo11n-confusion_r20_s1-neggrad_plus-sel-fold-ar-ms,D,rates,waiting,0,0,0,,mild of yolo11n is not decided yet,0.166
+S-confusion_r20_s1-A-yolo11n-confusion_r20_s1-scrub-sel-fold-ar-ms,D,rates,waiting,0,0,0,,mild of yolo11n is not decided yet,0.166
+S-confusion_r20_s1-A-yolo11n-confusion_r20_s1-ssd-sel-fold-ar-ms,D,rates,waiting,0,0,0,,mild of yolo11n is not decided yet,0.166
+S-confusion_r20_s1-T-yolo11n-retain_r20_s1-e100-fold-ar-ms,D,rates,waiting,0,0,0,,mild of yolo11n is not decided yet,0.166
+S-confusion_r20_s1-T-yolo11n-confusion_r20_s1-e100-fold-ar-ms,D,rates,waiting,0,0,0,,mild of yolo11n is not decided yet,0.166
+S-confusion_r20_s2-A-yolo11n-confusion_r20_s2-ft-sel-fold-ar-ms,D,rates,waiting,0,0,0,,mild of yolo11n is not decided yet,0.166
+S-confusion_r20_s2-A-yolo11n-confusion_r20_s2-neggrad_plus-sel-fold-ar-ms,D,rates,waiting,0,0,0,,mild of yolo11n is not decided yet,0.166
+S-confusion_r20_s2-A-yolo11n-confusion_r20_s2-scrub-sel-fold-ar-ms,D,rates,waiting,0,0,0,,mild of yolo11n is not decided yet,0.166
+S-confusion_r20_s2-A-yolo11n-confusion_r20_s2-ssd-sel-fold-ar-ms,D,rates,waiting,0,0,0,,mild of yolo11n is not decided yet,0.166
+S-confusion_r20_s2-T-yolo11n-retain_r20_s2-e100-fold-ar-ms,D,rates,waiting,0,0,0,,mild of yolo11n is not decided yet,0.166
+S-confusion_r20_s2-T-yolo11n-confusion_r20_s2-e100-fold-ar-ms,D,rates,waiting,0,0,0,,mild of yolo11n is not decided yet,0.166
+D-yolov8n-confusion_r10_s0-projection,D,projection,waiting,0,0,1,checkpoints/D/projection/yolov8n-confusion_r10_s0.DONE,output not finished,0.3
+D-yolov8n-confusion_r10_s1-projection,D,projection,waiting,0,0,1,checkpoints/D/projection/yolov8n-confusion_r10_s1.DONE,output not finished,0.3
+D-yolov8n-confusion_r10_s2-projection,D,projection,waiting,0,0,1,checkpoints/D/projection/yolov8n-confusion_r10_s2.DONE,output not finished,0.3
+D-yolov8n-confusion_r10_s3-projection,D,projection,waiting,0,0,1,checkpoints/D/projection/yolov8n-confusion_r10_s3.DONE,output not finished,0.3
+D-yolov8n-confusion_r10_s4-projection,D,projection,waiting,0,0,1,checkpoints/D/projection/yolov8n-confusion_r10_s4.DONE,output not finished,0.3
+D-yolo11n-confusion_r10_s0-projection,D,projection,waiting,0,0,1,checkpoints/D/projection/yolo11n-confusion_r10_s0.DONE,output not finished,0.3
+D-yolo11n-confusion_r10_s1-projection,D,projection,waiting,0,0,1,checkpoints/D/projection/yolo11n-confusion_r10_s1.DONE,output not finished,0.3
+D-yolo11n-confusion_r10_s2-projection,D,projection,waiting,0,0,1,checkpoints/D/projection/yolo11n-confusion_r10_s2.DONE,output not finished,0.3
+D-yolo11n-confusion_r10_s3-projection,D,projection,waiting,0,0,1,checkpoints/D/projection/yolo11n-confusion_r10_s3.DONE,output not finished,0.3
+D-yolo11n-confusion_r10_s4-projection,D,projection,waiting,0,0,1,checkpoints/D/projection/yolo11n-confusion_r10_s4.DONE,output not finished,0.3
+L-yolov8n-unmerged,L,latency,waiting,0,0,1,checkpoints/L/T-yolov8n-confusion_r10_s0-e100/DONE,output not finished,0.03
+L-yolov8n-fold-ar-p10,L,latency,waiting,0,0,1,checkpoints/L/K-T-yolov8n-confusion_r10_s0-e100-fold-ar-p10/DONE,output not finished,0.03
+L-yolov8n-fold-ar-p20,L,latency,waiting,0,0,1,checkpoints/L/K-T-yolov8n-confusion_r10_s0-e100-fold-ar-p20/DONE,output not finished,0.03
+L-yolov8n-fold-ar-p30,L,latency,waiting,0,0,1,checkpoints/L/K-T-yolov8n-confusion_r10_s0-e100-fold-ar-p30/DONE,output not finished,0.03
+L-yolov8n-fold-ar-p50,L,latency,waiting,0,0,1,checkpoints/L/K-T-yolov8n-confusion_r10_s0-e100-fold-ar-p50/DONE,output not finished,0.03
+L-yolov8n-fold-ar-p70,L,latency,waiting,0,0,1,checkpoints/L/K-T-yolov8n-confusion_r10_s0-e100-fold-ar-p70/DONE,output not finished,0.03
+L-yolov8n-fold-ar-G1g2-strong,L,latency,waiting,0,0,0,,strong of yolov8n is not decided yet,0.03
+L-yolov8n-fold-ar-G1g5-strong,L,latency,waiting,0,0,0,,strong of yolov8n is not decided yet,0.03
+L-yolov8n-fold-ar-G1g10-strong,L,latency,waiting,0,0,0,,strong of yolov8n is not decided yet,0.03
+L-yolov8n-fold-ar-G1g20-strong,L,latency,waiting,0,0,0,,strong of yolov8n is not decided yet,0.03
+L-yolov8n-fold-ar-G1g50-strong,L,latency,waiting,0,0,0,,strong of yolov8n is not decided yet,0.03
+L-yolov8n-fold-ar-G2g2-strong,L,latency,waiting,0,0,0,,strong of yolov8n is not decided yet,0.03
+L-yolov8n-fold-ar-G2g5-strong,L,latency,waiting,0,0,0,,strong of yolov8n is not decided yet,0.03
+L-yolov8n-fold-ar-G2g10-strong,L,latency,waiting,0,0,0,,strong of yolov8n is not decided yet,0.03
+L-yolov8n-fold-ar-G2g20-strong,L,latency,waiting,0,0,0,,strong of yolov8n is not decided yet,0.03
+L-yolov8n-fold-ar-G2g50-strong,L,latency,waiting,0,0,0,,strong of yolov8n is not decided yet,0.03
+L-yolov8n-fold-ar-backbone-strong,L,latency,waiting,0,0,0,,strong of yolov8n is not decided yet,0.03
+L-yolov8n-fold-ar-neck-strong,L,latency,waiting,0,0,0,,strong of yolov8n is not decided yet,0.03
+L-yolov8n-fold-ar-head-strong,L,latency,waiting,0,0,0,,strong of yolov8n is not decided yet,0.03
+L-yolov8n-int8,L,efficiency,waiting,0,0,1,checkpoints/L/K-T-yolov8n-confusion_r10_s0-e100-int8/DONE,output not finished,0.01
+L-yolov8n-int4,L,efficiency,waiting,0,0,1,checkpoints/L/K-T-yolov8n-confusion_r10_s0-e100-int4/DONE,output not finished,0.01
+L-yolo11n-unmerged,L,latency,waiting,0,0,1,checkpoints/L/T-yolo11n-confusion_r10_s0-e100/DONE,output not finished,0.03
+L-yolo11n-fold-ar-p10,L,latency,waiting,0,0,1,checkpoints/L/K-T-yolo11n-confusion_r10_s0-e100-fold-ar-p10/DONE,output not finished,0.03
+L-yolo11n-fold-ar-p20,L,latency,waiting,0,0,1,checkpoints/L/K-T-yolo11n-confusion_r10_s0-e100-fold-ar-p20/DONE,output not finished,0.03
+L-yolo11n-fold-ar-p30,L,latency,waiting,0,0,1,checkpoints/L/K-T-yolo11n-confusion_r10_s0-e100-fold-ar-p30/DONE,output not finished,0.03
+L-yolo11n-fold-ar-p50,L,latency,waiting,0,0,1,checkpoints/L/K-T-yolo11n-confusion_r10_s0-e100-fold-ar-p50/DONE,output not finished,0.03
+L-yolo11n-fold-ar-p70,L,latency,waiting,0,0,1,checkpoints/L/K-T-yolo11n-confusion_r10_s0-e100-fold-ar-p70/DONE,output not finished,0.03
+L-yolo11n-fold-ar-G1g2-strong,L,latency,waiting,0,0,0,,strong of yolo11n is not decided yet,0.03
+L-yolo11n-fold-ar-G1g5-strong,L,latency,waiting,0,0,0,,strong of yolo11n is not decided yet,0.03
+L-yolo11n-fold-ar-G1g10-strong,L,latency,waiting,0,0,0,,strong of yolo11n is not decided yet,0.03
+L-yolo11n-fold-ar-G1g20-strong,L,latency,waiting,0,0,0,,strong of yolo11n is not decided yet,0.03
+L-yolo11n-fold-ar-G1g50-strong,L,latency,waiting,0,0,0,,strong of yolo11n is not decided yet,0.03
+L-yolo11n-fold-ar-G2g2-strong,L,latency,waiting,0,0,0,,strong of yolo11n is not decided yet,0.03
+L-yolo11n-fold-ar-G2g5-strong,L,latency,waiting,0,0,0,,strong of yolo11n is not decided yet,0.03
+L-yolo11n-fold-ar-G2g10-strong,L,latency,waiting,0,0,0,,strong of yolo11n is not decided yet,0.03
+L-yolo11n-fold-ar-G2g20-strong,L,latency,waiting,0,0,0,,strong of yolo11n is not decided yet,0.03
+L-yolo11n-fold-ar-G2g50-strong,L,latency,waiting,0,0,0,,strong of yolo11n is not decided yet,0.03
+L-yolo11n-fold-ar-backbone-strong,L,latency,waiting,0,0,0,,strong of yolo11n is not decided yet,0.03
+L-yolo11n-fold-ar-neck-strong,L,latency,waiting,0,0,0,,strong of yolo11n is not decided yet,0.03
+L-yolo11n-fold-ar-head-strong,L,latency,waiting,0,0,0,,strong of yolo11n is not decided yet,0.03
+L-yolo11n-int8,L,efficiency,waiting,0,0,1,checkpoints/L/K-T-yolo11n-confusion_r10_s0-e100-int8/DONE,output not finished,0.01
+L-yolo11n-int4,L,efficiency,waiting,0,0,1,checkpoints/L/K-T-yolo11n-confusion_r10_s0-e100-int4/DONE,output not finished,0.01
