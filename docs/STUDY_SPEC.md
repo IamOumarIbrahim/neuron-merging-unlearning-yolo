@@ -274,10 +274,10 @@ Both merging methods work on coupled channel groups (Section 9.6). In every grou
 1. In each group, keep the k channels with the largest L2 norm of BN-folded weights.
 2. For each removed channel, find the most similar kept channel with the BatchNorm-aware rule of M3 (cosine distance plus bias distance, weight λ = 0.8, inside the 0.7 to 0.9 range that M3 recommends).
 3. If the cosine similarity is at least t (t from {0.1, 0.3}, tuned on validation, where M3 uses 0.1 for convolutional models), add the removed channel's outgoing weights, times a coefficient α, to the kept channel's outgoing weights. Otherwise drop it (plain pruning).
-4. **The SiLU fix.** M3 uses the scale S from its Eq. 8. That is exact only for ReLU. For SiLU we use the least-squares coefficient α = E[SiLU(S·z + B)·SiLU(z)] / E[SiLU(z)²], with z drawn from the normal distribution N(β, γ²) implied by the kept channel's BatchNorm. This needs no data (Gauss-Hermite quadrature). For ReLU with B = 0 it reduces to α = S, the original rule.
+4. **The SiLU fix.** M3 uses the scale S from its Eq. 8. That is exact only for ReLU. For SiLU we fit SiLU(S·z + B) ≈ α·SiLU(z) + δ by least squares, with z drawn from the normal distribution N(β, γ²) implied by the kept channel's BatchNorm: α = Cov / Var and δ = E[SiLU(S·z + B)] − α·E[SiLU(z)]. The constant δ is moved into the next layer (its BatchNorm running mean, or the bias of a head convolution). This needs no data (Gauss-Hermite quadrature). For ReLU with B = 0 it reduces to α = S, δ = 0, the original rule. Changed on 10 December 2026 (team decision): the first version had no δ and scored below NM-vanilla on the trained models. It stays as the ablation "NM-SiLU-noshift".
 5. Repair: the same two variants as Fold.
 
-"NM-vanilla" (α = S, the unchanged ReLU rule) is run as an ablation, to measure what SiLU costs.
+"NM-vanilla" (α = S, the unchanged ReLU rule) and "NM-SiLU-noshift" (α without δ) are run as ablations, to measure what SiLU costs.
 
 **Optional third method:** Intra-Fusion (M10).
 
