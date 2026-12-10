@@ -21,7 +21,8 @@ module name, rows in cluster order)::
 
     {"weight": Tensor[k, in / groups, kh, kw],   # BN-folded incoming weights
      "bias":   Tensor[k],                        # BN-folded bias
-     "bn":     {"weight": Tensor[k], "bias": Tensor[k], "running_var": Tensor[k]}}  # optional
+     "bn":     {"weight": Tensor[k], "bias": Tensor[k], "running_var": Tensor[k]},  # optional
+     "write":  list[bool] of length k}  # optional: False leaves that row untouched
 
 The folded map of a convolution followed by BatchNorm is ``W_f = s W`` and
 ``b_f = s (b - mu) + beta`` with ``s = gamma / sqrt(var + eps)``. The engine stores
@@ -157,7 +158,17 @@ def _write_producers(model: nn.Module, group: ChannelGroup, plan: MergePlan) -> 
         bn = model.get_submodule(bn_name) if bn_name else None
         imap = group.producer_map(name)
         local = [imap[q][0] for q in plan.keep]
-        write_folded(conv, bn, local, rows["weight"], rows["bias"], rows.get("bn"))
+        write = rows.get("write")
+        if write is None:
+            write_folded(conv, bn, local, rows["weight"], rows["bias"], rows.get("bn"))
+            continue
+        if len(write) != len(plan.keep):
+            raise ValueError(f"write mask of {name} needs one entry per cluster.")
+        sel = [c for c, w in enumerate(write) if w]  # rows not selected stay untouched
+        if sel:
+            bn_values = {key: torch.as_tensor(v)[sel] for key, v in (rows.get("bn") or {}).items()}
+            write_folded(conv, bn, [local[c] for c in sel], rows["weight"][sel],
+                         rows["bias"][sel], bn_values or None)  # fmt: skip
 
 
 @torch.no_grad()
