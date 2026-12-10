@@ -59,11 +59,11 @@ priority:
 # block A queue). A job's estimate is the sum over its points.
 est_hours:
   ratio_rule: 1.0        # 5 x (compress, recovery 0.17 h, validation), plus the retraining model
-  compress: 0.01         # plan methods on the CPU (Fold about 10 to 30 s)
+  compress: 0.003        # plan methods on the CPU: Fold 3 to 12 s on the real models
   quant: 0.003
   calib: 0.005           # BatchNorm recalibration on 512 retain images
   recover: 0.17          # 5-epoch recovery fine-tune
-  eval_full: 0.07        # test (two passes), forget, control, agreement: about 4 min
+  eval_full: 0.07        # test (two passes), forget, control, agreement: 256 s measured
   eval_agree: 0.01       # the extra agreement pass with the compressed retraining model
-  eval_forget: 0.015     # forget part only: 50 s measured next to block A
+  eval_forget: 0.006     # forget part only: 26 s with compression, measured next to block A
   eval_test_forget: 0.06

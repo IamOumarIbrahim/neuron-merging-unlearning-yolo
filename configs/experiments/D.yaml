@@ -48,12 +48,12 @@ priority:
   main: 13
 
 est_hours:
-  compress: 0.01
+  compress: 0.003
   quant: 0.003
   calib: 0.005
   recover: 0.17
   eval_full: 0.07
   eval_agree: 0.01
-  eval_forget: 0.015
+  eval_forget: 0.006
   eval_test_forget: 0.06
   projection: 0.3        # 40 Fold clusterings on the CPU per unit

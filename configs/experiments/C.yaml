@@ -31,7 +31,7 @@ priority:
   main: 12
 
 est_hours:
-  compress: 0.01
+  compress: 0.003
   calib: 0.005
   recover: 0.17
   unlearn: 0.3           # one block A unlearning run on the compressed model
