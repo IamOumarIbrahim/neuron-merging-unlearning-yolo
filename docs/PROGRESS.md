@@ -10,7 +10,7 @@ Last update: 10 December 2026.
 - **Running:** block T (E3) in the run queue, as a systemd user service. On 9 Dec 2026, 22:13 UTC: 56 of 68 trainings done, 1 running, 11 waiting, 0 failed, about 22 GPU-hours left. Expected end: about 20:30 UTC on 10 Dec 2026. Check with `pixi run python scripts/jobqueue.py status` or `results/STATE.md`.
 - **Queued:** block A (E4), 286 jobs, about 77 GPU-hours (estimate), added on 9 Dec 2026, 23:56 UTC behind block T. It starts by itself when block T ends: first the evaluations of the trained models and the tuning, then the 160 unlearning runs, then the FT budget ablation.
 - **Also queued:** blocks B, C, D and L (E5 to E8), 1,172 jobs, about 260 GPU-hours (estimate), added on 10 Dec 2026, 12:24 UTC behind block A (priorities 10 to 14). Whole queue then: 1,461 jobs left, about 341 GPU-hours, so the core experiments should end around 24 Dec 2026 (the spec timeline allows until 20 Jan 2027).
-- **Building next:** M10 (figures). The parent starts each child session itself, checks it and pushes it (team decision, 10 Dec 2026).
+- **Building next:** M11a (paper skeleton, generated numbers, writing checks, method text). M11b (results text) follows when the queue ends. The parent starts each child session itself, checks it and pushes it (team decision, 10 Dec 2026).
 - **Results so far:** `pixi run python scripts/collect_results.py && pixi run python scripts/make_tables.py` rebuilds every table in `results/` from the finished runs. On 10 Dec 2026, 67 of 1,526 expected jobs were done, so every hypothesis is still `inconclusive`.
 
 ## Done
@@ -36,12 +36,13 @@ Last update: 10 December 2026.
 | 10 Dec 2026 | M06b fix 1 (NM-SiLU with an intercept, the old fit kept as NM-SiLU-noshift): checked by the parent (all acceptance tests re-run and passed). Pushed. | `main` at `063142a` |
 | 10 Dec 2026 | M08b-2 jobs for blocks B, C, D, L (canonical compressed-model IDs, pipeline steps and scripts, ratio rule): checked by the parent (all acceptance tests re-run and passed, dry runs added nothing). Pushed. Blocks B, C, D and L added to the queue. | `main` at `c09e8a3` |
 | 10 Dec 2026 | M09 statistics and tables (`nmu.analysis`: read-only collection of every finished run, missing-job list, spec Section 12 statistics, Holm families, hierarchical bootstrap, relapse, headline and hypothesis tables, figure inputs): checked by the parent (all acceptance tests re-run and passed, read-only access and no data-root path checked). Pushed. | `main` at `518aceb` |
+| 11 Dec 2026 | M10 figures in R (five figure scripts, shared theme following the team's figure rules, separate R pixi workspace in `figures/` so the queue's environment never changes): checked by the parent (all acceptance tests re-run and passed, fixture figures rendered and looked at). No real figure yet: every script skips while its results are missing. Pushed. | `main` at `2cb75c8` |
 | 10 Dec 2026 | Plan update: M08b split into M08b-1 (block A jobs) and M08b-2 (blocks B, C, D, L), so block A can follow block T on the GPU | `docs/PLAN.md` |
 
 ## Next
 
 1. The queue runs block T, then A, then B, C, D and L by itself. The parent watches it, commits `configs/unlearn/*.yaml` after tuning and `configs/experiments/ratios.yaml` after the ratio rule, and fixes failed jobs.
-2. Meanwhile: M10 (figures), then M11 (paper), each as a child session checked and pushed by the parent.
+2. Meanwhile: M11a (paper skeleton), then M11b (results text) after the queue ends, each as a child session checked and pushed by the parent.
 
 ## Module status
 
@@ -59,8 +60,9 @@ Last update: 10 December 2026.
 | M06b | done (with fix 1) | passed, 10 Dec 2026 | yes |
 | M08b-2 | done | passed, 10 Dec 2026 | yes |
 | M09 | done | passed, 10 Dec 2026 | yes |
-| M10 | not started (prompt drafted) | | |
-| M11 | not started (prompt not drafted) | | |
+| M10 | done | passed, 11 Dec 2026 | yes |
+| M11a | not started (prompt ready) | | |
+| M11b | not started (after the queue) | | |
 
 ## Experiment status
 
@@ -95,6 +97,7 @@ Last update: 10 December 2026.
 | 10 Dec 2026 | Split M08b into M08b-1 (block A) and M08b-2 (blocks B, C, D, L), to keep the GPU busy after block T | Team |
 | 4 Dec 2026 | Partner map built at confidence 0.25 (`scripts/build_partner_map.py --conf 0.25`), not the Ultralytics validation default of 0.001, so only confident detections define the class pairs | Parent |
 | 10 Dec 2026 | NM-SiLU gets an intercept: fit α·SiLU(z) + δ and move δ into the next layer. The version without δ becomes the ablation NM-SiLU-noshift (spec Section 9.4). | Team |
+| 11 Dec 2026 | M11 split into M11a (skeleton, generated numbers, writing checks, method text, built now) and M11b (results text, abstract, claims check, after the queue). Every result number in the paper is generated from `results/*.csv`. | Parent session, open to correction |
 
 ## Open questions for the team (not blocking now)
 

@@ -41,7 +41,8 @@ Each module is built by a child session. Each module has acceptance tests: exact
 | M08b-2 | Pipelines for blocks B, C, D and L | Job generators and pipeline scripts: compression sweeps, the mild and strong ratio rule, the order pipelines, relapse sweeps, latency | `src/nmu/pipelines/`, `configs/experiments/{B,C,D,L}.yaml`, `scripts/pipeline_*.py` | M06b, M08b-1 | Each block builds the right number of jobs. Each pipeline runs end to end on a smoke model. The ratio rule picks the right ratios on hand-made numbers. | Opus, high |
 | M09 | Analysis and statistics | Tidy result tables, paired statistics, intervals, TOST, Holm, trends, relapse and mechanism measures | `src/nmu/analysis/`, `results/*.csv` | M08b-2 | Synthetic data with known answers gives the right numbers. | Opus, high |
 | M10 | R figures | All paper figures from the CSV files | `figures/*.R`, PDF figures | M09 | Each script runs and writes its figure. Okabe-Ito colours, Liberation Serif, legend below the x axis. | Sonnet, medium |
-| M11 | Paper | LaTeX manuscript for ATiGB 2027: IEEEtran conference class, A4, at most 6 pages with references, build script | `paper/` | M09, M10 | PDF builds and has at most 6 pages. No semicolons. Sentence-length report under the limits. All acronyms defined. | Opus, high (claims check at xhigh) |
+| M11a | Paper skeleton | LaTeX project for ATiGB 2027 (IEEEtran conference class, A4, at most 6 pages with references), result numbers and tables generated from `results/*.csv`, writing checks, build script. Text of Introduction, Related Work, Method and Experimental Setup. | `paper/`, `scripts/paper_numbers.py`, `scripts/paper_check.py`, `scripts/build_paper.sh` | M09, M10 | PDF builds and has at most 6 pages. No semicolons. Sentence-length report under the limits. All acronyms defined. References checked at the source. | Opus, high |
+| M11b | Paper results | Results, Discussion, Conclusion and abstract from the final numbers, claims check | `paper/` | M11a, all core blocks | The writing checks pass with `--final`. Every claim traced to a CSV value. | Opus, xhigh |
 
 ### 3.1 Shared interfaces
 
@@ -69,7 +70,7 @@ Every child prompt repeats the parts it needs. A child may add functions, but ne
 | `release/` | Small public files: split lists, partner map, bad-label files, checksums | M02, M03 |
 | `results/` | Small CSV summaries and `STATE.md` | M08, M09 |
 | `figures/` | R scripts and figure PDFs | M10 |
-| `paper/` | LaTeX | M11 |
+| `paper/` | LaTeX | M11a, M11b |
 
 **Data root layout** (`$NM_DATA_ROOT`, never in git)
 
@@ -114,7 +115,7 @@ Every child prompt repeats the parts it needs. A child may add functions, but ne
 
 **Model choice rule.** If a cheaper child fails the same module twice, the next attempt moves up one level (Haiku to Sonnet, Sonnet to Opus).
 
-**Build order.** M01, M02, M03, M04, M08, then the first experiments (E0 to E3) start on the GPU. While block T trains, M05, M07 and M08b-1 are built, so block A can follow block T on the GPU without a gap. Then M06a, M06b and M08b-2 while block A runs. Then M09, M10 and M11. (M08b was split into M08b-1 and M08b-2 on 10 December 2026, team decision.) Children that test on the GPU during training must use tiny models and small batches.
+**Build order.** M01, M02, M03, M04, M08, then the first experiments (E0 to E3) start on the GPU. While block T trains, M05, M07 and M08b-1 are built, so block A can follow block T on the GPU without a gap. Then M06a, M06b and M08b-2 while block A runs. Then M09, M10 and M11a while the queue runs, and M11b after it. (M08b was split into M08b-1 and M08b-2 on 10 December 2026, team decision. M11 was split into M11a and M11b on 11 December 2026 by the parent, because the results text needs the finished queue.) Children that test on the GPU during training must use tiny models and small batches.
 
 ## 4. How each module is checked (Phase 3)
 
@@ -159,7 +160,7 @@ Every child prompt repeats the parts it needs. A child may add functions, but ne
 | P1 | M09 statistics on all logged results | Result tables in `results/`. Hypotheses marked as supported or not. |
 | P2 | M10 figures in R | All figures built from CSV files |
 | P3 | Results summary for the team | Plain-English summary in `docs/PROGRESS.md` |
-| P4 | M11 paper, in the chosen venue's template | PDF builds. Writing checks pass. Every page checked by eye. |
+| P4 | M11a and M11b paper, in the chosen venue's template | PDF builds. Writing checks pass. Every page checked by eye. |
 | P5 | Internal mock review and fixes | Review notes answered |
 | P6 | Submission | Submitted before the deadline |
 
