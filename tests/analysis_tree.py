@@ -29,7 +29,7 @@ MODEL = "yolov8n"
 SEEDS = range(5)
 METHODS = ("ft", "neggrad_plus", "scrub", "ssd")
 RATIOS = {MODEL: {"mild": 0.3, "strong": 0.5}}
-N_IMG = 40
+N_IMG = 400
 
 # Planned BLP (share) per model kind; per-seed noise is added.
 BLP = {"original": 0.60, "retrain": 0.10, "ft": 0.30, "neggrad_plus": 0.25, "scrub": 0.28,
@@ -100,7 +100,7 @@ def build(root: Path) -> dict:
                                              "energy_kwh_total": wall / 36000})  # fmt: skip
             _write(folder / "metrics.json", {"metrics/mAP50-95(B)": 0.59 + 0.002 * s})
             _done(folder)
-            m = evaluation(folder / f"eval-{flip}", BLP[kind] + 0.01 * s, 0.58 + 0.001 * s, rng, s,
+            m = evaluation(folder / f"eval-{flip}", BLP[kind] + 0.002 * s, 0.58 + 0.001 * s, rng, s,
                            record={"run_id": run_id, "flip_id": flip})  # fmt: skip
             EXPECT[(kind, s)] = m
         for u in METHODS:

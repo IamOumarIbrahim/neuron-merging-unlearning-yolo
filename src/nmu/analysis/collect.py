@@ -254,7 +254,7 @@ class Scan:
             refs = record.get("refs") or {}
             self._row(model_id, base, e.name[len("eval-"):], metric_values(record), {
                 "eval_dir": self.rel(e), "finished": _mtime(e / "DONE"),
-                "ref_raw": refs.get("agree_f1_raw", record.get("ref")),
+                "ref_raw": refs.get("agree_f1_raw", record.get("ref") or record.get("ref_run")),
                 "ref_cref": refs.get("agree_f1"),
             })  # fmt: skip
             done += 1
@@ -263,8 +263,9 @@ class Scan:
 
     def _row(self, model_id: str, base: dict, eval_name, metrics: dict, extra: dict) -> None:
         row = {"id": model_id, "eval": eval_name, **parse_id(model_id), **base, **metrics, **extra}
-        if row.get("role") == "retrain" and eval_name and re.fullmatch(_FLIP, eval_name):
-            row["flip_type"] = ids.parse_flip(eval_name)[0]  # bad labels of this evaluation
+        if row.get("flip_type") is None and eval_name and re.fullmatch(_FLIP, eval_name):
+            # A retraining model (or a compressed one) takes the flip type of its evaluation.
+            row["flip_type"] = ids.parse_flip(eval_name)[0]
         row["ratio_label"] = _ratio_label(row["model"], row.get("p"), self.ratios)
         self.rows.append(row)
 
