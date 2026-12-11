@@ -339,6 +339,14 @@ def headline_table(nums: Numbers) -> str:
     return "\n".join(lines) + "\n"
 
 
+def shown(path: Path) -> str:
+    """The path relative to the repository when it is inside it, so logs show no home folder."""
+    try:
+        return str(path.resolve().relative_to(ROOT))
+    except ValueError:
+        return str(path)
+
+
 def build_parser() -> argparse.ArgumentParser:
     p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawTextHelpFormatter)
     p.add_argument("--results", type=Path, default=ROOT / "results", help="result CSV folder")
@@ -365,7 +373,7 @@ def main(argv: list[str]) -> int:
     for line in log:
         print(f"paper_numbers: {line}")
     print(f"paper_numbers: {len(nums.items)} numbers, {len(nums.missing)} missing "
-          f"(printed as [?]), written to {args.out}")  # fmt: skip
+          f"(printed as [?]), written to {shown(args.out)}")  # fmt: skip
     return 0
 
 
