@@ -106,6 +106,7 @@ Last update: 10 December 2026.
 
 ## Problems
 
+- Tuning (block A, 11 Dec 2026, `configs/unlearn/*.yaml`): SSD has a cliff in its grid. α = 10 dampens about 136,000 parameters and drops validation mAP50-95 to about 26 to 27 points, so it never qualifies. α = 50 dampens about 2,800 parameters and keeps mAP but forgets little (bad score 0.12 to 0.13 on class confusion, against 0.04 to 0.06 for the other three methods). For YOLO11n with uniform flips, no SSD setting stays within 1 point of the original, so the fallback rule took the best validation mAP (3.7 points below the original). The pre-registered grid stays as it is. The paper reports SSD as tuned by the protocol and names the cliff as a limitation. FT, NegGrad+ and SCRUB qualified in every model and flip type.
 - Blocks B, C, D and L need about 260 GPU-hours, 2.5 times the spec plan (101). Causes: full evaluation takes 4 minutes, 200 unlearning runs on compressed models (block C, M→U), 262 recovery fine-tunes. NM-SiLU and BN-scale pruning use BatchNorm recalibration on 512 retain images (without it every method collapses). No cut: the timeline has room.
 - One full evaluation of a model takes about 4 minutes, not the planned 2 (measured on 10 Dec 2026 while block T shared the GPU). Block A needs about 250 evaluations, so about 16 GPU-hours of evaluation instead of 10.
 - NM-SiLU as specified (coefficient fit without an intercept) is worse than NM-vanilla. Parent check on the block T models (class-confusion 10%, seed 0), test mAP50-95 on the 32-image smoke view, no recovery fine-tune:

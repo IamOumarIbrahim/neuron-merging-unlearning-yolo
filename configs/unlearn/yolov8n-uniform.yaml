@@ -1,0 +1,237 @@
+# Unlearning settings chosen by scripts/unlearn_tune.py (spec Section 9.3 tuning
+# protocol). One section per method. Written by the script: do not edit by hand.
+model: yolov8n
+flip_type: uniform
+methods:
+  ft:
+    tuned_on: uniform_r10_s0
+    seed: 0
+    val_view: val
+    overrides: {}
+    original_val_map: 0.588339
+    rule: lowest bad score among settings within 1.0 point of the original
+    selected: c2
+    hparams:
+      epochs: 10
+      lr0: 0.001
+    rows:
+    - setting: c0
+      hparams:
+        epochs: 5
+        lr0: 0.001
+      val_map: 0.585086
+      bad_score: 0.014806
+      wall_s: 608.4
+      energy_kwh: 0.0152607
+      steps: 4190
+      qualifies: true
+    - setting: c1
+      hparams:
+        epochs: 5
+        lr0: 0.0001
+      val_map: 0.58799
+      bad_score: 0.020656
+      wall_s: 582.5
+      energy_kwh: 0.0147257
+      steps: 4190
+      qualifies: true
+    - setting: c2
+      hparams:
+        epochs: 10
+        lr0: 0.001
+      val_map: 0.585518
+      bad_score: 0.013831
+      wall_s: 1183.4
+      energy_kwh: 0.0298738
+      steps: 8380
+      qualifies: true
+    - setting: c3
+      hparams:
+        epochs: 10
+        lr0: 0.0001
+      val_map: 0.588361
+      bad_score: 0.019166
+      wall_s: 1164.5
+      energy_kwh: 0.0294259
+      steps: 8380
+      qualifies: true
+  neggrad_plus:
+    tuned_on: uniform_r10_s0
+    seed: 0
+    val_view: val
+    overrides: {}
+    original_val_map: 0.588339
+    rule: lowest bad score among settings within 1.0 point of the original
+    selected: c1
+    hparams:
+      alpha: 0.9
+      epochs: 5
+      lr: 0.001
+    rows:
+    - setting: c0
+      hparams:
+        alpha: 0.9
+        epochs: 2
+        lr: 0.001
+      val_map: 0.582353
+      bad_score: 0.0153
+      wall_s: 527.4
+      energy_kwh: 0.0131292
+      steps: 1676
+      qualifies: true
+    - setting: c1
+      hparams:
+        alpha: 0.9
+        epochs: 5
+        lr: 0.001
+      val_map: 0.584137
+      bad_score: 0.011601
+      wall_s: 1235.4
+      energy_kwh: 0.0311105
+      steps: 4190
+      qualifies: true
+    - setting: c2
+      hparams:
+        alpha: 0.99
+        epochs: 2
+        lr: 0.001
+      val_map: 0.57947
+      bad_score: 0.017157
+      wall_s: 267.4
+      energy_kwh: 0.0078934
+      steps: 1676
+      qualifies: true
+    - setting: c3
+      hparams:
+        alpha: 0.99
+        epochs: 5
+        lr: 0.001
+      val_map: 0.58207
+      bad_score: 0.015372
+      wall_s: 661.3
+      energy_kwh: 0.0196301
+      steps: 4190
+      qualifies: true
+  scrub:
+    tuned_on: uniform_r10_s0
+    seed: 0
+    val_view: val
+    overrides: {}
+    original_val_map: 0.588339
+    rule: lowest bad score among settings within 1.0 point of the original
+    selected: c3
+    hparams:
+      m: 2
+      epochs: 5
+      lr: 0.001
+      T: 4.0
+    rows:
+    - setting: c0
+      hparams:
+        m: 1
+        epochs: 3
+        lr: 0.001
+        T: 4.0
+      val_map: 0.581949
+      bad_score: 0.015556
+      wall_s: 279.7
+      energy_kwh: 0.0082933
+      steps: 2608
+      qualifies: true
+    - setting: c1
+      hparams:
+        m: 1
+        epochs: 5
+        lr: 0.001
+        T: 4.0
+      val_map: 0.585643
+      bad_score: 0.015542
+      wall_s: 456.2
+      energy_kwh: 0.0135967
+      steps: 4284
+      qualifies: true
+    - setting: c2
+      hparams:
+        m: 2
+        epochs: 3
+        lr: 0.001
+        T: 4.0
+      val_map: 0.578123
+      bad_score: 0.013104
+      wall_s: 286.3
+      energy_kwh: 0.0085375
+      steps: 2702
+      qualifies: false
+    - setting: c3
+      hparams:
+        m: 2
+        epochs: 5
+        lr: 0.001
+        T: 4.0
+      val_map: 0.585043
+      bad_score: 0.013897
+      wall_s: 465.1
+      energy_kwh: 0.0138701
+      steps: 4378
+      qualifies: true
+  ssd:
+    tuned_on: uniform_r10_s0
+    seed: 0
+    val_view: val
+    overrides: {}
+    original_val_map: 0.588339
+    rule: lowest bad score among settings within 1.0 point of the original
+    selected: c2
+    hparams:
+      alpha: 50
+      lam: 0.5
+      n_general: 2000
+    rows:
+    - setting: c0
+      hparams:
+        alpha: 10
+        lam: 0.5
+        n_general: 2000
+      val_map: 0.137068
+      bad_score: 0.007081
+      wall_s: 37.7
+      energy_kwh: 0.0011122
+      steps: 219
+      n_dampened: 204369
+      qualifies: false
+    - setting: c1
+      hparams:
+        alpha: 10
+        lam: 1.0
+        n_general: 2000
+      val_map: 0.144548
+      bad_score: 0.007366
+      wall_s: 35.1
+      energy_kwh: 0.0010729
+      steps: 219
+      n_dampened: 204369
+      qualifies: false
+    - setting: c2
+      hparams:
+        alpha: 50
+        lam: 0.5
+        n_general: 2000
+      val_map: 0.581433
+      bad_score: 0.026903
+      wall_s: 35.2
+      energy_kwh: 0.0010796
+      steps: 219
+      n_dampened: 4106
+      qualifies: true
+    - setting: c3
+      hparams:
+        alpha: 50
+        lam: 1.0
+        n_general: 2000
+      val_map: 0.581565
+      bad_score: 0.02691
+      wall_s: 35.3
+      energy_kwh: 0.0010767
+      steps: 219
+      n_dampened: 4106
+      qualifies: true
