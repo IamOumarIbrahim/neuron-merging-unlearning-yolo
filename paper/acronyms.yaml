@@ -1,0 +1,58 @@
+# Every abbreviation the paper uses: short form -> long form. paper_check.py checks that
+# the first use (abstract and body each on their own) reads "long form (SHORT)" and that
+# only the short form follows. The plural "s" and digits after a short form (RQs, RQ1,
+# INT8) count as uses of it.
+acronyms:
+  AUC: area under the curve
+  BLP: bad-label preference
+  BN: batch normalization
+  CPU: central processing unit
+  DFL: distribution focal loss
+  FT: fine-tuning on the retain set
+  GPU: graphics processing unit
+  INT4: 4-bit integer
+  INT8: 8-bit integer
+  IoU: intersection over union
+  LLM: large language model
+  mAP: mean average precision
+  ReLU: rectified linear unit
+  RQ: research question
+  SGD: stochastic gradient descent
+  SiLU: sigmoid linear unit
+  SSD: selective synaptic dampening
+  TCR: test confusion rate
+  TOST: two one-sided tests
+
+# Names, not abbreviations. Method names that contain a short form (NM-SiLU, Fold-AR) are
+# names too, so their parts are not checked on their own.
+names:
+  - YOLO
+  - YOLOv8n
+  - YOLO11n
+  - PASCAL
+  - VOC
+  - VOC2007
+  - VOC2012
+  - COCO
+  - IEEE
+  - Ultralytics
+  - SCRUB
+  - REPAIR
+  - NegGrad+
+  - Fold-AR
+  - Fold-calib
+  - Fold-none
+  - NM-SiLU
+  - NM-SiLU-noshift
+  - NM-vanilla
+  - C2f
+  - C3k2
+  - C2PSA
+  - SPPF
+  - DepGraph
+  - ONNX
+  - GB  # unit
+  - NVIDIA
+  - RTX
+  - G1
+  - G2

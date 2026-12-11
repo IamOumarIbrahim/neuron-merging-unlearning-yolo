@@ -1,0 +1,30 @@
+\section{Related Work}\label{sec:related}
+
+\subsection{Merging and compression}
+Neuron Merging adds the outgoing weights of a pruned neuron to a similar kept neuron, scaled by their norm ratio~\cite{kim2020neuron}.
+The scale is exact only for the rectified linear unit (ReLU).
+Model folding clusters channels by k-means on their incoming and outgoing weights and replaces each cluster by its mean~\cite{wang2025fold}.
+A data-free repair of the activation statistics, approximate REPAIR, makes folding work without fine-tuning.
+A later study shows that folding is a low-rank projection and pruning an axis-aligned one, and that folding usually wins over more than a thousand checkpoints~\cite{saukh2026cut}.
+REPAIR itself fixes the variance collapse after weight averaging with data statistics~\cite{jordan2023repair}.
+
+On detectors, merging and training-free restoration have been applied to the backbone only, with ReLU assumed~\cite{lee2025lbyl,li2024autodfp,hao2024manipulating}.
+Compression of YOLOv5 usually leaves out concatenation, upsampling and head layers~\cite{jani2023yolov5}.
+Channel pruning by the batch normalization (BN) scale is the common YOLO criterion~\cite{liu2017slimming}.
+DepGraph finds coupled parameter groups automatically~\cite{fang2023depgraph}.
+
+\subsection{Unlearning and corrective unlearning}
+SCRUB distils from the original model with alternating steps on the forget and retain data, and it studies confusion from mislabelled data~\cite{kurmanji2023scrub}.
+Selective synaptic dampening (SSD) scales down parameters that matter much more for the forget data than for all data~\cite{foster2024ssd}.
+The interclass confusion test swaps the labels of two classes in part of the data and checks whether unlearning removes the confusion~\cite{goel2022adversarial}.
+Corrective unlearning names the task of removing the effect of manipulated data~\cite{goel2024corrective}.
+On interclass confusion it finds that SSD fails completely and that simple fine-tuning beats SCRUB.
+Mislabelled data have also been removed from classifiers by unlearning~\cite{sugiura2025mislabeled}.
+For detectors, continual forgetting removes whole classes from a transformer detector~\cite{zhao2024continual}.
+Label-error work on detection finds wrong labels, but it does not remove their effect from a trained model~\cite{schubert2024label}.
+
+\subsection{Unlearning with compression}
+Pruning first narrows the gap between unlearning and retraining for classifiers~\cite{jia2023sparsity}.
+A recent preprint solves unlearning and pruning jointly for classifiers and generative models~\cite{tai2026pruneforget}.
+Compression can also undo unlearning.
+Unlearned LLMs keep about a fifth of the forgotten knowledge at full precision and most of it after 4-bit quantization, while 8-bit behaves like full precision~\cite{zhang2025quant}.

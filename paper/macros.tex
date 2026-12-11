@@ -1,0 +1,23 @@
+% Paper macros. Generated numbers live in generated/numbers.tex.
+
+% A number whose result does not exist yet: a bold [?]. paper_check.py --final fails on it.
+\newcommand{\nmuMissing}[1]{\textbf{[?]}\typeout{nmuMissing: #1}}
+
+% Placeholder for text that a later module writes: a rule, the note, then the given number
+% of blank lines (the planned length of that text, so the page count stays honest), then a
+% rule. The blank lines may break across columns and pages.
+\newcount\nmuTodoLines
+\newcommand{\nmuTodo}[2][0]{%
+  \par\noindent\rule{\linewidth}{0.4pt}\par\nopagebreak
+  {\small\noindent\textbf{[TODO]} #2\par}%
+  \nmuTodoLines=#1\relax
+  \loop\ifnum\nmuTodoLines>0 \noindent\mbox{}\par\advance\nmuTodoLines by -1 \repeat
+  \noindent\rule{\linewidth}{0.4pt}\par}
+
+% A figure from ../figures/<name>.pdf at the given width. While the PDF does not exist, a
+% framed box of the same width and the given height says "figure pending: <name>".
+\newcommand{\nmuGraphic}[3]{%
+  \IfFileExists{../figures/#1.pdf}%
+    {\includegraphics[width=#2]{../figures/#1.pdf}}%
+    {\fbox{\parbox[c][\dimexpr#3-2\fboxsep-2\fboxrule\relax][c]{\dimexpr#2-2\fboxsep-2\fboxrule\relax}{%
+      \centering\small figure pending: \texttt{\detokenize{#1}}}}}}

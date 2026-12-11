@@ -466,7 +466,10 @@ def _allowed_word(word: str, paper: Paper) -> bool:
     if word in names or word in paper.acronyms:
         return True
     base = re.sub(r"\d+$", "", word)
-    return bool(base) and base != word and (base in paper.acronyms or base in names)
+    if base and base != word and (base in paper.acronyms or base in names):
+        return True
+    # a short form with a numeric suffix, such as mAP50-95
+    return any(re.fullmatch(re.escape(k) + r"\d+(-\d+)?", word) for k in paper.acronyms)
 
 
 def check_typed_numbers(paper: Paper) -> list[str]:
@@ -543,7 +546,9 @@ def run_tool(tool: str, pdf: Path, *args: str) -> str:
 
 
 def pdf_text(pdf: Path) -> str:
-    r = subprocess.run(["pdftotext", "-enc", "UTF-8", str(pdf), "-"], capture_output=True,
+    """PDF text in content-stream order (-raw), which follows the TeX output order of the
+    columns. The default layout mode can reorder lines across the two columns."""
+    r = subprocess.run(["pdftotext", "-raw", "-enc", "UTF-8", str(pdf), "-"], capture_output=True,
                        text=True, timeout=120, check=True)  # fmt: skip
     return r.stdout
 

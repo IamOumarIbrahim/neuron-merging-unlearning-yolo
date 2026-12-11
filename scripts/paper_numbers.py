@@ -75,9 +75,6 @@ HEADLINE_METRICS = {
 TABLE_COLUMNS = [
     ("Map", "mAP"),
     ("Blp", "BLP"),
-    ("Tcr", "TCR"),
-    ("Auc", "AUC"),
-    ("Params", "Par."),
     ("TimeRatio", "Time"),
 ]
 WITH_HALF = {"Map", "Blp"}

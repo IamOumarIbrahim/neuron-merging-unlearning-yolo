@@ -1,0 +1,93 @@
+\section{Method}\label{sec:method}
+
+\subsection{Bad labels and BLP}
+The unit of bad data is the image.
+We draw a share $r$ of the training images at random with seed $s$ and change the class of every box in them.
+Box positions never change.
+These images form the forget set, and all other training images form the retain set.
+Uniform flips give each box one of the other nineteen classes at random.
+Class-confusion flips swap the classes of ten fixed pairs, such as cat and dog.
+Maximum-weight matching on the validation confusions of a clean model picks the pairs.
+Both flip types use the same images for a given rate and seed, so one retraining serves both.
+This design extends the interclass confusion test~\cite{goel2022adversarial,goel2024corrective} to detection.
+The unlearning methods know which images are in the forget set, but not the true labels.
+
+The original model is trained on all training images, bad labels included.
+Retraining uses the same recipe, starting weights and seed on the retain set only.
+
+For each forget box $b$ we take the raw prediction before non-maximum suppression that has the highest top class score among those with an intersection over union (IoU) of at least 0.5.
+Let $p_\theta(b,c)$ be its score for class $c$, $c_b$ the true class and $\tilde c_b$ the bad class.
+The BLP of model $\theta$ is
+\begin{equation}
+F(\theta) = \frac{100}{|\mathcal{B}|} \sum_{b \in \mathcal{B}} \mathbf{1}\!\left[\, p_\theta(b,\tilde c_b) > p_\theta(b,c_b) \,\right],
+\label{eq:blp}
+\end{equation}
+in points, where $\mathcal{B}$ holds the forget boxes with such a prediction.
+The others count as missed and are reported apart.
+Good unlearning brings $F$ to the level of retraining, not to zero.
+
+\subsection{Unlearning methods}
+We adapt four methods from four families to the YOLO loss.
+Box positions in forget images are correct, so no method pushes the box or distribution focal loss (DFL) outputs away.
+Forgetting acts only on the class outputs of the anchors that the YOLO assigner matches to forget boxes.
+\begin{itemize}
+\item Fine-tuning on the retain set (FT) continues training with the YOLO loss.
+\item NegGrad+~\cite{kurmanji2023scrub} adds the bounded loss $-\log(1-p_{\tilde c})$ on forget batches. It lowers the bad-class score at matched anchors and masks the other classes, since the true class is unknown.
+\item SCRUB~\cite{kurmanji2023scrub} keeps the original model as a frozen teacher. The student matches the teacher on retain data and moves away from its class scores at matched forget anchors.
+\item SSD~\cite{foster2024ssd} dampens the convolution weights whose diagonal Fisher importance is much larger on the forget set than on two thousand training images.
+\end{itemize}
+Each method has four settings, tuned once per model and flip type on seed 0 at the 10\% rate, with validation data and the forget set only.
+The rule picks the lowest mean bad-class score on the forget boxes among the settings that lose at most one point of validation mean average precision (mAP).
+
+\subsection{Merging on YOLO}
+Both merging methods work on groups of coupled channels, found with DepGraph~\cite{fang2023depgraph}.
+YOLOv8n has 58 groups and YOLO11n has 64.
+Concatenations, the split halves of C2f and C3k2 blocks, and residual connections tie channels across layers.
+The stem, the final head convolutions, the DFL and the C2PSA attention block of YOLO11n are never merged.
+In a group of $n$ channels, $\lceil (1-p)\,n \rceil$ channels stay, and at least eight, where $p$ is the channel reduction ratio.
+
+\textit{Fold}~\cite{wang2025fold} first folds each BN into its convolution.
+k-means groups the channels by a feature vector of their normalized incoming weights, BN scale and outgoing weights.
+Each cluster becomes its mean on the producer side and the sum of its members on the consumer side.
+Fold-AR then applies the data-free approximate REPAIR.
+Fold-calib instead recomputes the BN statistics on 512 retain images.
+
+\textit{NM-SiLU} adapts Neuron Merging~\cite{kim2020neuron} to SiLU.
+It keeps the channels with the largest norm of BN-folded weights.
+Each removed channel $r$ gets the most similar kept channel $q$ by the BN-aware distance of~\cite{kim2020neuron}.
+If their cosine similarity is at least 0.1, $r$ is compensated, otherwise it is dropped.
+With BN-folded weights $a_r \approx S a_q$, the pre-activations satisfy $y_r = S y_q + B$.
+For SiLU we fit
+\begin{equation}
+(\alpha,\delta) = \arg\min_{\alpha,\delta}\, \mathbb{E}_{z}\!\left[ \big(\mathrm{SiLU}(Sz+B) - \alpha\,\mathrm{SiLU}(z) - \delta\big)^2 \right],
+\label{eq:nmsilu}
+\end{equation}
+with $z \sim \mathcal{N}(\beta_q,\gamma_q^2)$ from the BN shift and scale of $q$.
+Gauss-Hermite quadrature gives $\alpha$ and $\delta$ without data.
+The outgoing weights of $r$ times $\alpha$ go to $q$, and $\delta$ moves into the next layer.
+For ReLU and $B=0$ the fit gives back $\alpha=S$ and $\delta=0$.
+NM-SiLU then recomputes the BN statistics on 512 retain images.
+This step overwrites the part of $\delta$ that went into BN means.
+
+\subsection{Compression baselines}
+BN-scale pruning removes the channels with the smallest absolute BN scale in each group, without compensation~\cite{liu2017slimming}.
+It uses the same groups and calibration as NM-SiLU.
+Quantization rounds the convolution weights per output channel to 8-bit integer (INT8) or 4-bit integer (INT4), simulated in floating point.
+It is the known relapse trigger in LLMs~\cite{zhang2025quant}.
+
+\subsection{Orders and relapse}
+Retrain-then-merge is the gold standard for a model that is both fixed and shrunk.
+Unlearn-then-merge and merge-then-unlearn contain the same steps in a different order.
+Each merge is followed by the same recovery fine-tune of five epochs on the retain set, and each order also runs without it.
+Two ratios are fixed once on validation data.
+Mild is the largest $p$ that costs retrain-then-merge at most one point of validation mAP, and strong the largest that costs at most five.
+
+Relapse compares the BLP gap to retraining before and after a compression $C$ of an unlearned model $U(\theta_o)$:
+\begin{equation}
+R = \big[F(C(U(\theta_o))) - F(C(\theta_r))\big] - \big[F(U(\theta_o)) - F(\theta_r)\big],
+\label{eq:relapse}
+\end{equation}
+where $\theta_o$ is the original and $\theta_r$ the retraining model.
+The compressed retraining model is the control, so a change that compression causes in every model cancels.
+$R>0$ means that compression brought bad-label behaviour back.
+To explain relapse, we measure the share of the unlearning change $\Delta = U(\theta_o)-\theta_o$ that merging removes, $1-\|P\Delta\|^2/\|\Delta\|^2$, where $P$ is the cluster-mean projection of each layer.

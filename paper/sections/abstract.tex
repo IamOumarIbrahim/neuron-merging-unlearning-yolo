@@ -1,0 +1,17 @@
+% Placeholder abstract (M11a). M11b writes the final abstract from the results. It keeps
+% the planned length (about 180 words), so the page count is honest today.
+\begin{abstract}
+Object detectors in use are often found to have learned from wrong labels.
+They also often need to be made smaller before deployment.
+Retraining fixes both problems, but it is slow and costs energy.
+We ask whether a trained YOLO detector can be fixed and shrunk without retraining.
+We change the class of selected boxes in PASCAL VOC at controlled rates.
+We then train two small YOLO detectors and compare four cheap unlearning methods with retraining.
+On the same models, we shrink the network by neuron merging.
+We compare merging with channel pruning and with weight quantization.
+We then run the two steps in both orders.
+Finally, we test whether merging brings back the effect of the wrong labels that unlearning removed.
+\nmuTodo[0]{Three result sentences from the final numbers: how close unlearning gets to retraining and at what share of its cost, which order works better, and whether merging brings the wrong labels back.}
+We release the code, the label changes and the image lists.
+New methods can then be tested on the same benchmark.
+\end{abstract}

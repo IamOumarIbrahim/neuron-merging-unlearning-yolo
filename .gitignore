@@ -26,3 +26,13 @@ node_modules/
 .ruff_cache/
 *.egg-info/
 results/.cache/
+
+# LaTeX build files (paper/main.pdf is committed)
+paper/**/*.aux
+paper/**/*.log
+paper/**/*.fdb_latexmk
+paper/**/*.fls
+paper/**/*.bbl
+paper/**/*.blg
+paper/**/*.out
+paper/**/*.synctex.gz

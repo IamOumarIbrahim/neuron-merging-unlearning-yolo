@@ -1,0 +1,40 @@
+\section{Experimental Setup}\label{sec:setup}
+\input{sections/floats}
+
+\subsection{Data and models}
+We train on VOC2007 and VOC2012 trainval and test on VOC2007 test~\cite{everingham2010voc}.
+A fixed random tenth of the training pool is the validation split, used for every choice.
+This leaves \nmuTrainImages{} training, \nmuValImages{} validation and \nmuTestImages{} test images, with difficult boxes removed.
+Bad labels are drawn at rates of 5, 10 and 20\%, so the forget set holds \nmuForgetImagesFive{}, \nmuForgetImagesTen{} or \nmuForgetImagesTwenty{} images.
+The headline setting is class-confusion flips at 10\% with seeds 0 to 4.
+Other settings use seeds 0 to 2.
+
+The models are YOLOv8n and YOLO11n from Ultralytics 8.4.226~\cite{ultralytics2026}.
+They share the anchor-free head, but use different blocks.
+Every model starts from the COCO weights, retraining included.
+These weights never saw our bad labels, so retraining from them stays exact unlearning.
+Each model trains for 100 epochs at image size 640 with batch 16.
+We use stochastic gradient descent (SGD) with learning rate 0.01, set explicitly for every run.
+We always use the last checkpoint.
+
+\subsection{Metrics}
+Accuracy is the Ultralytics mAP50-95 on VOC2007 test with true labels, which is close to, but not the same as, the official VOC metric.
+Forgetting is the BLP of~\eqref{eq:blp} on the forget set.
+The test confusion rate (TCR) applies the same rule to test boxes and the partner class.
+A memorization check gives the area under the curve (AUC) of the per-image loss for forget images against control images with the same flips that were never trained on.
+A value near 0.5 means the model does not fit these exact bad labels better than unseen ones.
+We also report parameters, model size and latency.
+Cost is the time ratio, the wall-clock time of a method over that of retraining.
+
+\subsection{Statistics}
+Each method is compared with the retraining model of the same seed.
+We report mean paired differences with 95\% t-intervals, and a hierarchical bootstrap over seeds and test images as a check.
+Equivalence uses two one-sided tests (TOST) with margins of one mAP point and two BLP points.
+A margin grows to twice the seed-to-seed standard deviation of retraining if that is larger.
+Holm correction runs within each RQ, and trends use Spearman correlation.
+
+\subsection{Compute}
+All runs use one NVIDIA GeForce RTX 4060 graphics processing unit (GPU) with 8\,GB of memory.
+One retraining takes about \nmuRetrainHoursYoloVEight{} hours for YOLOv8n and \nmuRetrainHoursYoloEleven{} hours for YOLO11n.
+Time ratios include every step of a method, such as Fisher and teacher passes, but not evaluation.
+We also log GPU energy, integrated from power samples.

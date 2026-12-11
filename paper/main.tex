@@ -1,0 +1,50 @@
+% Paper for ATiGB 2027, Track 1. IEEE conference format, A4, two columns, at most 6 pages
+% with references. Build with scripts/build_paper.sh (numbers, latexmk, writing checks).
+\documentclass[conference,a4paper]{IEEEtran}
+\IEEEoverridecommandlockouts
+% Reproducible PDF: no date and no random ID, so an unchanged source gives the same file.
+\pdfinfoomitdate=1
+\pdftrailerid{}
+\pdfsuppressptexinfo=-1
+\usepackage[T1]{fontenc}
+\usepackage{cite}
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{url}
+\input{macros}
+\input{generated/numbers}
+
+\begin{document}
+
+\title{Residue of Bad Labels After Unlearning and Neuron Merging in YOLO Detectors}
+
+\author{%
+\IEEEauthorblockN{Author One}% TODO team: author
+\IEEEauthorblockA{Affiliation\\
+email@example.com}
+\and
+\IEEEauthorblockN{Author Two}% TODO team: author
+\IEEEauthorblockA{Affiliation\\
+email@example.com}
+\and
+\IEEEauthorblockN{Author Three}% TODO team: author
+\IEEEauthorblockA{Affiliation\\
+email@example.com}
+}
+
+\maketitle
+
+\input{sections/abstract}
+\input{sections/introduction}
+\input{sections/related}
+\input{sections/method}
+\input{sections/setup}
+\input{sections/results}
+\input{sections/discussion}
+\input{sections/conclusion}
+
+\bibliographystyle{IEEEtran}
+\bibliography{references}
+
+\end{document}

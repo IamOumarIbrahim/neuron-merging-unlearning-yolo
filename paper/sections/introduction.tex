@@ -1,0 +1,41 @@
+\section{Introduction}\label{sec:intro}
+
+Object detectors are trained on large sets of labelled images, and some of these labels are wrong.
+Audits of public detection data find real label errors, also in PASCAL VOC~\cite{schubert2024label}.
+A wrong label is often found only after the model is trained and in use.
+The owner then wants a model that behaves as if the bad images had never been seen.
+The same owner often also needs a smaller and faster model for deployment.
+
+The exact fix for both needs is retraining on the corrected data, followed by compression.
+Retraining is slow, and it repeats the full energy cost of training.
+Two cheaper tools exist.
+Machine unlearning edits a trained model to remove the effect of chosen training data~\cite{kurmanji2023scrub,foster2024ssd}.
+Neuron merging shrinks a trained model by joining similar channels and moving their work to the channels that stay~\cite{kim2020neuron,wang2025fold}.
+It is not known how these tools behave on a detector, or how they behave together.
+
+This gap matters for three reasons.
+First, corrective unlearning, which removes the effect of wrong or manipulated data, has been studied on image classifiers only~\cite{goel2024corrective}.
+Second, no merging or folding method has been tested on a YOLO detector, whose coupled channels and detection head need their own rules.
+Third, compression can undo unlearning.
+Quantization brings back most of the forgotten knowledge of unlearned large language models (LLMs)~\cite{zhang2025quant}.
+Merging averages channels, so it may also average away the small weight change that unlearning made.
+
+We study this with one shared gold standard, retraining, on two YOLO detectors and PASCAL VOC~\cite{everingham2010voc}.
+We change the class of every box in selected training images.
+We measure forgetting with the bad-label preference (BLP): the share of these boxes where the model scores the bad class above the true class.
+The study asks three research questions (RQs), each using the models of the one before.
+RQ1 compares how close each unlearning method gets to retraining and what each compression costs in accuracy for its gain in size.
+RQ2 asks whether merge-then-unlearn is better than unlearn-then-merge when a model must be both fixed and shrunk.
+RQ3 asks whether merging an unlearned model brings back bad-label behaviour, which we call relapse.
+All hypotheses, tests and margins were fixed before the experiments ran.
+
+This paper makes four contributions.
+\begin{itemize}
+\item A benchmark of bad-label unlearning for YOLO detectors on PASCAL VOC, with two flip types, three rates and released image lists.
+\item A study of neuron merging on YOLO, with model folding and Neuron Merging adapted to its coupled channels and to the sigmoid linear unit (SiLU).
+\item An order test of unlearn-then-merge against merge-then-unlearn, with retrain-then-merge as the reference.
+\item A relapse test with a weight-space measure of how much of the unlearning change merging removes.
+\end{itemize}
+Compressing first is not new for classifiers~\cite{jia2023sparsity,tai2026pruneforget}, and relapse after quantization is known for LLMs~\cite{zhang2025quant}.
+What is new here is the detector, merging, and wrong labels as the data to forget.
+In a search of 4 December 2026 we found no paper that unlearns wrongly labelled images from a detector, and none that merges channels in YOLO.

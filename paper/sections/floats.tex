@@ -1,0 +1,42 @@
+% Figures and the headline table of the Results. Kept apart from results.tex so the
+% captions may state setup numbers (rates, intervals), while results.tex has no typed
+% number at all. Input at the start of the Setup, so the page-wide figures can take the
+% top of the next pages. Widths follow docs/modules/M10_report.md, heights are the M10
+% figure heights. fig_side_by_side is left out for space (M11a report, open issues).
+
+\begin{table}[t]
+\centering
+\caption{Headline setting, class-confusion flips at 10\% and five seeds. Mean over seeds, with the half-width of the 95\% interval for mAP50-95 and BLP (points). Time is the ratio to retraining.}
+\label{tab:headline}
+\footnotesize
+\setlength{\tabcolsep}{2.5pt}
+\input{generated/table_headline}
+\end{table}
+
+\begin{figure*}[t]
+\centering
+\nmuGraphic{fig_compression}{\textwidth}{2.6in}
+\caption{Test mAP50-95 against the channel reduction ratio for the four compressions, class-confusion flips at 10\%. Dashed lines and white-centred points are after the recovery fine-tune on the retain set.}
+\label{fig:compression}
+\end{figure*}
+
+\begin{figure*}[t]
+\centering
+\nmuGraphic{fig_order}{\textwidth}{2.1in}
+\caption{Distance in forget BLP to retrain-then-merge, which is zero, for unlearn-then-merge and merge-then-unlearn. Fold-AR with recovery at the mild and strong ratios. The thin bars are 95\% intervals.}
+\label{fig:order}
+\end{figure*}
+
+\begin{figure*}[t]
+\centering
+\nmuGraphic{fig_relapse}{\textwidth}{2.7in}
+\caption{Relapse against the channel reduction ratio (a) and the group size (b), Fold-AR, class-confusion flips at 10\%. In (b), G1 merges every channel in groups of a given size, and G2 keeps the strong ratio.}
+\label{fig:relapse}
+\end{figure*}
+
+\begin{figure}[t]
+\centering
+\nmuGraphic{fig_mechanism}{\columnwidth}{2.9in}
+\caption{Relapse against the share of the unlearning weight change that merging removes, per model, method, seed and ratio.}
+\label{fig:mechanism}
+\end{figure}
