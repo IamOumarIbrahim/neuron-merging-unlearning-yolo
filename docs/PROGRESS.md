@@ -10,7 +10,7 @@ Last update: 10 December 2026.
 - **Running:** block T (E3) in the run queue, as a systemd user service. On 9 Dec 2026, 22:13 UTC: 56 of 68 trainings done, 1 running, 11 waiting, 0 failed, about 22 GPU-hours left. Expected end: about 20:30 UTC on 10 Dec 2026. Check with `pixi run python scripts/jobqueue.py status` or `results/STATE.md`.
 - **Queued:** block A (E4), 286 jobs, about 77 GPU-hours (estimate), added on 9 Dec 2026, 23:56 UTC behind block T. It starts by itself when block T ends: first the evaluations of the trained models and the tuning, then the 160 unlearning runs, then the FT budget ablation.
 - **Also queued:** blocks B, C, D and L (E5 to E8), 1,172 jobs, about 260 GPU-hours (estimate), added on 10 Dec 2026, 12:24 UTC behind block A (priorities 10 to 14). Whole queue then: 1,461 jobs left, about 341 GPU-hours, so the core experiments should end around 24 Dec 2026 (the spec timeline allows until 20 Jan 2027).
-- **Building next:** M11a (paper skeleton, generated numbers, writing checks, method text). M11b (results text) follows when the queue ends. The parent starts each child session itself, checks it and pushes it (team decision, 10 Dec 2026).
+- **Building next:** M10 fix 1 (the compression figure keeps the wrong recovery runs). M11b (results text) follows when the queue ends. The parent starts each child session itself, checks it and pushes it (team decision, 10 Dec 2026).
 - **Results so far:** `pixi run python scripts/collect_results.py && pixi run python scripts/make_tables.py` rebuilds every table in `results/` from the finished runs. On 10 Dec 2026, 67 of 1,526 expected jobs were done, so every hypothesis is still `inconclusive`.
 
 ## Done
@@ -37,12 +37,13 @@ Last update: 10 December 2026.
 | 10 Dec 2026 | M08b-2 jobs for blocks B, C, D, L (canonical compressed-model IDs, pipeline steps and scripts, ratio rule): checked by the parent (all acceptance tests re-run and passed, dry runs added nothing). Pushed. Blocks B, C, D and L added to the queue. | `main` at `c09e8a3` |
 | 10 Dec 2026 | M09 statistics and tables (`nmu.analysis`: read-only collection of every finished run, missing-job list, spec Section 12 statistics, Holm families, hierarchical bootstrap, relapse, headline and hypothesis tables, figure inputs): checked by the parent (all acceptance tests re-run and passed, read-only access and no data-root path checked). Pushed. | `main` at `518aceb` |
 | 11 Dec 2026 | M10 figures in R (five figure scripts, shared theme following the team's figure rules, separate R pixi workspace in `figures/` so the queue's environment never changes): checked by the parent (all acceptance tests re-run and passed, fixture figures rendered and looked at). No real figure yet: every script skips while its results are missing. Pushed. | `main` at `2cb75c8` |
+| 11 Dec 2026 | M11a paper skeleton (IEEEtran A4 project in `paper/`, every result number generated from `results/*.csv` by `scripts/paper_numbers.py`, writing and PDF checks in `scripts/paper_check.py`, 22 references each checked at the source, Introduction, Related Work, Method and Setup written): checked by the parent (all acceptance tests re-run and passed, every page looked at, 6 pages). Pushed. | `main` at `765b9ca` |
 | 10 Dec 2026 | Plan update: M08b split into M08b-1 (block A jobs) and M08b-2 (blocks B, C, D, L), so block A can follow block T on the GPU | `docs/PLAN.md` |
 
 ## Next
 
 1. The queue runs block T, then A, then B, C, D and L by itself. The parent watches it, commits `configs/unlearn/*.yaml` after tuning and `configs/experiments/ratios.yaml` after the ratio rule, and fixes failed jobs.
-2. Meanwhile: M11a (paper skeleton), then M11b (results text) after the queue ends, each as a child session checked and pushed by the parent.
+2. Meanwhile: M10 fix 1, then M11b (results text) after the queue ends, each as a child session checked and pushed by the parent.
 
 ## Module status
 
@@ -61,7 +62,8 @@ Last update: 10 December 2026.
 | M08b-2 | done | passed, 10 Dec 2026 | yes |
 | M09 | done | passed, 10 Dec 2026 | yes |
 | M10 | done | passed, 11 Dec 2026 | yes |
-| M11a | not started (prompt ready) | | |
+| M11a | done | passed, 11 Dec 2026 | yes |
+| M10 fix 1 | prompt ready | | |
 | M11b | not started (after the queue) | | |
 
 ## Experiment status
@@ -102,10 +104,12 @@ Last update: 10 December 2026.
 ## Open questions for the team (not blocking now)
 
 - Paper length: 6 pages for ATiGB, with full results in the repository? (Recommended: yes.)
-- Author list, and the "specific author" that makes ATiGB free. Needed before the paper module.
+- Author list, and the "specific author" that makes ATiGB free. `paper/main.tex` has three placeholder author blocks marked `% TODO team: author`.
+- To fit 6 pages, M11a left the side-by-side figure out of the paper (its numbers are in Table I), made Table I one column wide (mAP, BLP, time ratio), and cut 7 checked references. The repository keeps every figure. Please confirm, or name what to drop instead.
 
 ## Problems
 
+- The compression figure (M10) keeps only recovery runs on the retain view, but block B recovers on each model's own training data (`recovery_view` `own`), so its recovered series would stay empty. Cause: the parent's M10 prompt. Fix: M10 fix 1, which also corrects the Fig. 1 caption.
 - Tuning (block A, 11 Dec 2026, `configs/unlearn/*.yaml`): SSD has a cliff in its grid. α = 10 dampens about 136,000 parameters and drops validation mAP50-95 to about 26 to 27 points, so it never qualifies. α = 50 dampens about 2,800 parameters and keeps mAP but forgets little (bad score 0.12 to 0.13 on class confusion, against 0.04 to 0.06 for the other three methods). For YOLO11n with uniform flips, no SSD setting stays within 1 point of the original, so the fallback rule took the best validation mAP (3.7 points below the original). The pre-registered grid stays as it is. The paper reports SSD as tuned by the protocol and names the cliff as a limitation. FT, NegGrad+ and SCRUB qualified in every model and flip type.
 - Blocks B, C, D and L need about 260 GPU-hours, 2.5 times the spec plan (101). Causes: full evaluation takes 4 minutes, 200 unlearning runs on compressed models (block C, M→U), 262 recovery fine-tunes. NM-SiLU and BN-scale pruning use BatchNorm recalibration on 512 retain images (without it every method collapses). No cut: the timeline has room.
 - One full evaluation of a model takes about 4 minutes, not the planned 2 (measured on 10 Dec 2026 while block T shared the GPU). Block A needs about 250 evaluations, so about 16 GPU-hours of evaluation instead of 10.
