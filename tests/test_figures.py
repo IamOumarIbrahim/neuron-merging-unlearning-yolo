@@ -96,7 +96,7 @@ def test_only_liberation_serif_embedded(rendered, name):
 
 def test_scripts_report_what_they_leave_out(rendered):
     out = rendered["compression"][0].stdout
-    assert "left out" in out and "fold-none" in out and "recovery_view=own" in out
+    assert "left out" in out and "fold-none" in out and "recovery_view=retain" in out
     assert "left out" in rendered["side_by_side"][0].stdout
     assert "fewer seeds" in rendered["order"][0].stdout
 
@@ -127,6 +127,48 @@ def test_header_only_inputs_are_skipped(tmp_path, name):
     assert proc.returncode == 0, proc.stderr
     assert f"fig_{name}: no data yet, skipped (" in proc.stdout
     assert not list((tmp_path / "out").glob("*.pdf"))
+
+
+LINETYPE_CHECK = r"""
+grDevices::pdf(NULL)  # never write Rplots.pdf into the repository
+source("figures/theme_nmu.R")
+source("figures/fig_compression.R")
+b <- ggplot_build(build_compression())
+cat("linetypes", sort(unique(as.character(b$data[[1]]$linetype))), "\n", sep = "\t")
+sc <- b$plot$scales$get_scales("linetype")
+cat("labels", sc$get_labels(), "\n", sep = "\t")
+"""
+
+
+def test_compression_draws_own_view_recovery(tmp_path):
+    """Block B recovers on each model's own data: only ``own`` rows, both line types drawn."""
+    def own_only(fname, header, rows):
+        if fname != "curves_compression.csv":
+            return header, rows
+        i = header.index("recovery_view")
+        return header, [r for r in rows if r[i] != "retain"]
+
+    results = copy_fixtures(tmp_path / "results", own_only)
+    script = tmp_path / "linetypes.R"
+    script.write_text(LINETYPE_CHECK)
+    env = figures_env(NMU_RESULTS_DIR=str(results), NMU_FIGURES_OUT=str(tmp_path / "out"))
+    proc = run_figures_env("Rscript", str(script), env=env)
+    assert proc.returncode == 0, proc.stderr
+    seen = {}
+    for line in proc.stdout.splitlines():
+        parts = [p for p in line.split("\t") if p.strip()]
+        if parts and parts[0] in ("linetypes", "labels"):
+            seen[parts[0]] = parts[1:]
+    assert seen["linetypes"] == ["22", "solid"], proc.stdout
+    assert seen["labels"] == ["None", "Own data"], proc.stdout
+    assert "recovery_view" not in proc.stdout
+
+
+def test_compression_reports_retain_view_rows(rendered):
+    """Rows with the retain view are not drawn and are named in the left-out report."""
+    out = rendered["compression"][0].stdout
+    line = next(x for x in out.splitlines() if "recovery view is not own" in x)
+    assert "recovery_view=retain" in line and "recovery_view=own" not in line
 
 
 def test_rows_without_usable_data_are_skipped(tmp_path):

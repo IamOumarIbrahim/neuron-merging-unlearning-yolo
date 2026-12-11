@@ -16,7 +16,7 @@ The five paper figures are ready as R scripts in `figures/`. They read the M09 C
 | `figures/make_all.R` | Runs every `fig_*.R` in its own R process. Exit 1 if any script fails. |
 | `tests/figures_helpers.py` | Runs R through the figures workspace, reads `pdfinfo` and `pdffonts` |
 | `tests/test_figures_env.py` | 4 tests: pinned manifest, packages load, R comes from `figures/.pixi`, root manifest unchanged |
-| `tests/test_figures.py` | 36 tests (see Tests) |
+| `tests/test_figures.py` | 36 tests (see Tests), 38 after Fix 1 |
 | `tests/fixtures/figures/*.csv` | Synthetic M09 files with the exact M09 headers: 2 models, 4 methods, all variants, 3 seeds in `mechanism.csv`, plus rows each figure must leave out |
 
 Run it from the repository root:
@@ -32,7 +32,7 @@ pixi run --manifest-path figures/pixi.toml figures
 | Script | Input | Filter | Size (in) |
 |---|---|---|---|
 | `fig_side_by_side.R` | `curves_forget_time.csv`: `d_forget_blp_pts`, `time_ratio` | `setting == "sel"`, rate 10%, both flip types as facets | 3.5 × 2.9 |
-| `fig_compression.R` | `curves_compression.csv`: `test_map_pts` | class confusion 10%, Fold-AR, Fold-calib, NM-SiLU, BN-scale pruning, no recovery or recovery with the retain view | 7.16 × 2.6 |
+| `fig_compression.R` | `curves_compression.csv`: `test_map_pts` | class confusion 10%, Fold-AR, Fold-calib, NM-SiLU, BN-scale pruning, no recovery or recovery with the own view (Fix 1) | 7.16 × 2.6 |
 | `fig_order.R` | `curves_order.csv`: `to_rm_forget_blp_pts` | class confusion 10%, UM and MU, Fold-AR, with recovery, mild and strong | 7.16 × 2.1 |
 | `fig_relapse.R` | `curves_relapse_p.csv`, `curves_relapse_g.csv`: `relapse` | class confusion 10%, Fold-AR, designs G1 and G2 in (b) | 7.16 × 2.7 |
 | `fig_mechanism.R` | `mechanism.csv`: `removed_update_share`, `relapse` | every row with both values | 3.5 × 2.9 |
@@ -86,7 +86,7 @@ What I fixed after looking: the relapse PDF had a blank first page (measuring th
 **Notes for the captions** (captions go in the LaTeX, black, not italic):
 
 - Side by side: "BLP gap" is forget BLP minus retraining of the same seed. Bars are 95% intervals on both axes. The time-ratio axis is logarithmic.
-- Compression: dashed lines and white-centred points are after the recovery fine-tune on the retain view. Points are shifted slightly sideways per series so the bars do not hide each other. "BN-scale pruning" is the pruning baseline.
+- Compression: dashed lines and white-centred points are after the recovery fine-tune on the model's own training data (Fix 1, was "retain view"). Points are shifted slightly sideways per series so the bars do not hide each other. "BN-scale pruning" is the pruning baseline.
 - Order: U→M is unlearn then merge, M→U is merge then unlearn. 0 is retrain-then-merge (R→M). The thin bars above (U→M) and below (M→U) each row are 95% intervals.
 - Relapse: G1 merges every channel in groups of g, G2 keeps p at the strong ratio. Points are dodged sideways.
 - Mechanism: ρ and its interval come from `hypotheses.csv` and go in the text, not the image.
@@ -94,7 +94,7 @@ What I fixed after looking: the relapse PDF had a blank first page (measuring th
 ## Decisions I made (please check)
 
 1. **Rate and flip type.** Every figure shows class confusion at 10% except the side-by-side figure, which shows both flip types at 10% (facets). Other rates, flip types, variants and recovery views are left out and printed.
-2. **Recovery view own** is left out of the compression figure (the prompt asks for the retain view).
+2. **Recovery view retain** is left out of the compression figure. Fix 1: block B recovers on each model's own training view, so the figure draws `own` rows (legend "Own data"). The first version drew `retain` rows, as the prompt asked, and would show no recovered point for the original models.
 3. **Height.** Widths are fixed by the prompt. Heights are my choice (2.1 to 2.9 inches).
 4. **Seeds.** Curve files only carry `n`. A script prints the points with fewer seeds than the fullest point of that figure. `mechanism.csv` has a `seed` column, so the mechanism figure prints every missing model, method and seed.
 5. **The relapse panels** are two ggplots placed with grid. The legend of panel (b) is shared, since it holds both the method and the design keys.

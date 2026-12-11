@@ -1,6 +1,8 @@
 # RQ1: test mAP50-95 against the channel reduction ratio p for the four compressions of the
-# original models, without and with the recovery fine-tune (retain view). Whole model, no
-# group-size design. Input: results/curves_compression.csv. Width: two columns.
+# original models, without and with the recovery fine-tune on each model's own training data
+# (own view: block B keeps the bad labels, the owner does not know about them). Rows with the
+# retain view are left out. Whole model, no group-size design.
+# Input: results/curves_compression.csv. Width: two columns.
 
 local({
   a <- commandArgs(FALSE)
@@ -13,9 +15,9 @@ local({
 COMPRESSION_COLS <- c("model", "flip_type", "rate", "variant", "compression", "repair", "p",
                       "ratio_label", "recovery", "recovery_view", "metric", "mean", "ci_low",
                       "ci_high", "n")
-RECOVERY_LEVELS <- c("none", "retain")
-RECOVERY_LABELS <- c(none = "None", retain = "Retain")  # recovery fine-tune on the retain view
-RECOVERY_LINES <- c(none = "solid", retain = "22")
+RECOVERY_LEVELS <- c("none", "own")
+RECOVERY_LABELS <- c(none = "None", own = "Own data")  # recovery fine-tune on the own view
+RECOVERY_LINES <- c(none = "solid", own = "22")
 
 build_compression <- function() {
   name <- "compression"
@@ -23,7 +25,7 @@ build_compression <- function() {
   if (is.null(df)) return(nmu_skip("curves_compression.csv not found"))
   df <- df[df$metric %in% "test_map_pts", ]
   rec <- nmu_flag(df$recovery)
-  df$series <- ifelse(!rec, "none", ifelse(df$recovery_view %in% "retain", "retain", NA))
+  df$series <- ifelse(!rec, "none", ifelse(df$recovery_view %in% "own", "own", NA))
 
   headline <- df$flip_type %in% HEADLINE_FLIP & df$rate %in% HEADLINE_RATE
   nmu_report_left_out(name, df[!headline, ], c("flip_type", "rate"),
@@ -33,7 +35,7 @@ build_compression <- function() {
                       "not one of the four compressions")
   df <- df[df$variant %in% VARIANT_LEVELS, ]
   nmu_report_left_out(name, df[is.na(df$series), ], "recovery_view",
-                      "recovery view is not retain")
+                      "recovery view is not own")
   df <- df[!is.na(df$series) & !is.na(df$p), ]
 
   w <- nmu_wide(name, df, c("model", "variant", "series", "p"), "test_map_pts")
@@ -49,7 +51,7 @@ build_compression <- function() {
   w$model <- factor(w$model, levels = MODEL_LEVELS)
   slot <- (match(w$variant, VARIANT_LEVELS) - 1) * 2 + match(w$series, RECOVERY_LEVELS)
   w$x <- w$p + (slot - 4.5) * 0.004
-  rec <- w[w$series == "retain", ]
+  rec <- w[w$series == "own", ]
 
   ggplot(w, aes(x = x, y = test_map_pts__mean, colour = variant, linetype = series,
                 group = interaction(variant, series))) +
