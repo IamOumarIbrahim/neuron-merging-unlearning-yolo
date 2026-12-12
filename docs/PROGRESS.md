@@ -7,9 +7,8 @@ Last update: 10 December 2026.
 ## Now
 
 - **Phase:** 3 (build) and 4 (experiments) in parallel.
-- **Running:** block T (E3) in the run queue, as a systemd user service. On 9 Dec 2026, 22:13 UTC: 56 of 68 trainings done, 1 running, 11 waiting, 0 failed, about 22 GPU-hours left. Expected end: about 20:30 UTC on 10 Dec 2026. Check with `pixi run python scripts/jobqueue.py status` or `results/STATE.md`.
-- **Queued:** block A (E4), 286 jobs, about 77 GPU-hours (estimate), added on 9 Dec 2026, 23:56 UTC behind block T. It starts by itself when block T ends: first the evaluations of the trained models and the tuning, then the 160 unlearning runs, then the FT budget ablation.
-- **Also queued:** blocks B, C, D and L (E5 to E8), 1,172 jobs, about 260 GPU-hours (estimate), added on 10 Dec 2026, 12:24 UTC behind block A (priorities 10 to 14). Whole queue then: 1,461 jobs left, about 341 GPU-hours, so the core experiments should end around 24 Dec 2026 (the spec timeline allows until 20 Jan 2027).
+- **Running:** block B (E5) in the run queue, as a systemd user service. Blocks T and A are done (0 failed). On 12 Dec 2026, 10:09 UTC the ratio rule of block B started. Check with `pixi run python scripts/jobqueue.py status` or `results/STATE.md`.
+- **Queued:** blocks B, C, D and L (E5 to E8), 1,171 jobs, about 260 GPU-hours (estimate). Expected end: about 23 Dec 2026 (the spec timeline allows until 20 Jan 2027).
 - **Building next:** nothing until the queue ends. Then M11b (results text, abstract, claims check). Meanwhile the parent watches the queue and commits `configs/experiments/ratios.yaml` after the ratio rule. The parent starts each child session itself, checks it and pushes it (team decision, 10 Dec 2026).
 - **Results so far:** `pixi run python scripts/collect_results.py && pixi run python scripts/make_tables.py` rebuilds every table in `results/` from the finished runs. On 10 Dec 2026, 67 of 1,526 expected jobs were done, so every hypothesis is still `inconclusive`.
 
@@ -74,8 +73,8 @@ Last update: 10 December 2026.
 | E0 speed test | done | 0.3 | Steady state: YOLOv8n 94 s per epoch, YOLO11n 80 s (3-epoch test). Image cache off. |
 | E1 first clean model | done | 2.8 | Epoch rule: keep 100 epochs. Partner map built. |
 | E2 bad-label sets | done | 0 | 20 study sets and 10 control sets, all views built |
-| E3 block T | running | 108.8 so far (wall time of the 58 finished runs in `runs/T`, the two E1 runs included). GPU energy 11.45 kWh. | 56 of 68 done on 9 Dec 2026, 22:13 UTC. 0 failed. |
-| E4 block A | queued behind block T | 0 | 286 jobs, about 77 GPU-hours (estimate). Tuning writes `configs/unlearn/*.yaml`, which the parent commits after tuning. |
+| E3 block T | done | about 140 (68 trainings, 1.7 to 1.8 h each) | 68 of 68, 0 failed |
+| E4 block A | done (12 Dec 2026) | about 23 for the unlearning methods plus about 10 for evaluations and 16 tuning runs | 286 of 286, 0 failed. Tuned settings in `configs/unlearn/*.yaml`. |
 | E5 to E8 blocks B, C, D, L | queued behind block A | 0 | 206 + 500 + 424 (78 more shared with B) + 42 jobs, about 58 + 131 + 70 + 1 GPU-hours (estimate). The ratio rule runs first and writes `configs/experiments/ratios.yaml`, which the parent commits. |
 | E9 optional blocks | not started | 0 | |
 
@@ -178,3 +177,30 @@ In plain words:
 - Retraining without the bad images gains back about 1 point at 10% (YOLOv8n 0.590 to 0.600, YOLO11n 0.603 to 0.611).
 - YOLO11n is 1 to 2 points better than YOLOv8n in every setting.
 - For YOLO11n, class-confusion labels hurt more than uniform labels. For YOLOv8n the two are about equal.
+
+**Block A: unlearning against retraining** (test split, 12 Dec 2026, from `scripts/collect_results.py` and `scripts/make_tables.py` run on all finished runs). Headline setting: class confusion at 10%, 5 seeds. "Removed" is the share of the original model's extra BLP that the method takes away (0% = no change, 100% = retraining level).
+
+| Model | Method | Test mAP50-95 gap to retraining (points) | BLP gap to retraining (points) | Removed | Memorization AUC | Time ratio |
+|---|---|---:|---:|---:|---:|---:|
+| YOLOv8n | FT | −1.3 | 5.5 | 44% | 0.73 | 0.10 |
+| YOLOv8n | NegGrad+ | −1.0 | 4.7 | 52% | 0.75 | 0.11 |
+| YOLOv8n | SCRUB | −1.2 | 6.3 | 35% | 0.74 | 0.07 |
+| YOLOv8n | SSD | −1.7 | 10.3 | −5% | 0.74 | 0.01 |
+| YOLO11n | FT | −1.5 | 5.2 | 37% | 0.70 | 0.09 |
+| YOLO11n | NegGrad+ | −1.1 | 4.3 | 49% | 0.72 | 0.11 |
+| YOLO11n | SCRUB | −1.3 | 6.0 | 28% | 0.71 | 0.08 |
+| YOLO11n | SSD | −2.4 | 8.8 | −6% | 0.70 | 0.01 |
+
+References: retraining BLP 2.7 (YOLOv8n) and 2.4 (YOLO11n), original BLP 12.4 and 10.7, retraining AUC 0.50, original AUC 0.76 and 0.73.
+
+Pre-registered tests (Holm within the RQ1 family of 26):
+
+- **H1.1 not supported.** No method is within ±1 point of retraining on test mAP50-95 at a tenth of its time. Every method loses 1 to 1.5 points (SSD more), and no TOST passes.
+- **H1.2 not supported as a whole.** FT, SCRUB and SSD stay more than 2 BLP points above retraining (Holm-adjusted p 0.02 to 0.05). NegGrad+ stays 4.3 to 4.7 points above (95% interval lower ends 2.7 and 3.0), but its Holm-adjusted p is 0.11 and 0.15, so the "all components" rule fails.
+
+In plain words:
+- The three gradient methods remove 30 to 50% of the bad-label effect in a tenth of the retraining time, and cost about 1 point of test accuracy. None comes close to retraining.
+- NegGrad+ is the best on both forgetting and accuracy. SSD does not forget at all at the tuned setting (see Problems).
+- The memorization check barely moves (0.70 to 0.75 against 0.50 for retraining), so the forget images still look like training images.
+- More FT epochs forget a little more (BLP gap 6.1, 6.3, 5.5, 4.9 points at 1, 2, 5, 10 epochs for YOLOv8n) and lose less accuracy after 5 epochs. Longer FT does not close the gap.
+- The pattern is the same at 5% and 20% and for uniform flips. At 20% the gradient methods remove about 50 to 57% of the effect on class confusion.
