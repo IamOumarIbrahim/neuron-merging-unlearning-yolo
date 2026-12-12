@@ -73,7 +73,7 @@ Last update: 10 December 2026.
 | E0 speed test | done | 0.3 | Steady state: YOLOv8n 94 s per epoch, YOLO11n 80 s (3-epoch test). Image cache off. |
 | E1 first clean model | done | 2.8 | Epoch rule: keep 100 epochs. Partner map built. |
 | E2 bad-label sets | done | 0 | 20 study sets and 10 control sets, all views built |
-| E3 block T | done | about 140 (68 trainings, 1.7 to 1.8 h each) | 68 of 68, 0 failed |
+| E3 block T | done | 127.5 (wall time of the 68 trainings in `runs/T`, the E1 run of 100 epochs included). GPU energy 13.4 kWh. | 68 of 68, 0 failed |
 | E4 block A | done (12 Dec 2026) | about 23 for the unlearning methods plus about 10 for evaluations and 16 tuning runs | 286 of 286, 0 failed. Tuned settings in `configs/unlearn/*.yaml`. |
 | E5 to E8 blocks B, C, D, L | queued behind block A | 0 | 206 + 500 + 424 (78 more shared with B) + 42 jobs, about 58 + 131 + 70 + 1 GPU-hours (estimate). The ratio rule runs first and writes `configs/experiments/ratios.yaml`, which the parent commits. |
 | E9 optional blocks | not started | 0 | |
