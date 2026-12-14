@@ -9,6 +9,10 @@
 ![Environment](https://img.shields.io/badge/Package_Manager-Pixi-black)
 ![License](https://img.shields.io/badge/License-AGPL--3.0-black)
 
+<img src="assets/hero.svg" alt="neuron-merging-unlearning-yolo overview" width="800">
+
+*Figure 1: Overview of machine unlearning and neuron merging pipeline to repair and compress YOLO detectors without full retraining.*
+
 </div>
 
 ## Summary
