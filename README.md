@@ -1,51 +1,111 @@
-# neuron-merging-unlearning-yolo
+<div align="center">
 
-Code to remove the effect of wrong class labels from trained YOLO detectors (unlearning), and to shrink the detectors by merging similar channels (neuron merging). Data is PASCAL VOC. Models are Ultralytics YOLOv8n and YOLO11n.
+# Residue of Bad Labels After Unlearning and Neuron Merging in YOLO Detectors
 
-## Install
+**Oumar Ibrahim** — University of Sharjah
 
-You need pixi, an NVIDIA GPU and a data disk with free space for datasets, runs and checkpoints.
+![Status](https://img.shields.io/badge/Status-Research-black)
+![Language](https://img.shields.io/badge/Python-3.12-black)
+![Environment](https://img.shields.io/badge/Package_Manager-Pixi-black)
+![License](https://img.shields.io/badge/License-AGPL--3.0-black)
 
-1. Clone the repository and go to its folder.
-2. Create a file named `.env` at the repository root with one line. Replace the path with a folder on your data disk. The folder must already exist. The code never creates it.
+</div>
 
-   ```
-   NM_DATA_ROOT=/path/to/your/data/disk/folder
-   ```
+## Summary
 
-   An environment variable with the same name overrides the file.
-3. Install the pinned environment: `pixi install --locked`
-4. Check the GPU and the versions: `pixi run gpu-check`
-5. Run the fast tests: `pixi run test`
+Object detectors often learn from corrupted training labels and require model compression before real-world deployment. Full retraining fixes bad labels but incurs high computational and energy costs. This study evaluates whether You Only Look Once (YOLO) detectors can be repaired via machine unlearning and compressed through neuron merging without full retraining. We benchmark four unlearning algorithms and three compression techniques on PASCAL VOC (Pattern Analysis, Statistical Modelling and Computational Learning Visual Object Classes), evaluate execution order, and test for bad-label relapse.
 
-Ultralytics settings are stored in the project folder `.ultralytics/`, so other YOLO projects on the same machine are not affected. Official pretrained weights are stored under the data root.
+## Key results
+
+This study benchmarks four unlearning methods and three compression strategies across two YOLO architectures on PASCAL VOC.
+
+| Pipeline Component | Method or Strategy | Target Architecture | Evaluation Scope | Reference Baseline |
+|---|---|---|---|---|
+| Unlearning | Fine-Tuning (FT) | YOLOv8n, YOLO11n | Forget set label removal | Exact retraining |
+| Unlearning | NegGrad+ | YOLOv8n, YOLO11n | Forget set label removal | Exact retraining |
+| Unlearning | SCRUB | YOLOv8n, YOLO11n | Forget set label removal | Exact retraining |
+| Unlearning | Selective Synaptic Dampening (SSD) | YOLOv8n, YOLO11n | Forget set label removal | Exact retraining |
+| Compression | Model Folding (Fold-AR) | YOLOv8n, YOLO11n | 20% to 50% channel reduction | Original model |
+| Compression | NM-SiLU Merging | YOLOv8n, YOLO11n | 20% to 50% channel reduction | Original model |
+| Compression | Batch Normalization Pruning | YOLOv8n, YOLO11n | 20% to 50% channel reduction | Original model |
+| Compression | Weight Quantization (INT8, INT4) | YOLOv8n, YOLO11n | Weight precision reduction | Original model |
+| Joint Pipeline | Unlearn Then Merge | YOLOv8n, YOLO11n | Relapse and accuracy trade-off | Retrain then merge |
+| Joint Pipeline | Merge Then Unlearn | YOLOv8n, YOLO11n | Relapse and accuracy trade-off | Retrain then merge |
 
 ## Reproduce
 
-The repository is built module by module. Each module adds code, tests and a report. The steps to reproduce each result are added with the module that produces it.
+Experiments require an NVIDIA GPU with CUDA support, the Pixi package manager, and dedicated disk space for datasets and checkpoints.
 
-Data: `pixi run python scripts/prepare_voc.py` downloads PASCAL VOC 2007 and 2012 (about 2.9 GB) to the data root, converts it to YOLO format, writes the fixed split lists to `release/splits/` and builds the base views `clean`, `val` and `test`. Run it again at any time: it changes nothing when everything exists.
+### 1. Environment setup
 
-Bad labels: `pixi run python scripts/make_flips.py --all` writes the forget, retain and control sets to `release/flips/` (with `SHA256SUMS`) and builds their dataset views. The class-confusion sets also need `release/partner_map.json`, which `scripts/build_partner_map.py` builds from the trained clean model. See `release/README.md`.
+Clone the repository, configure the data directory, and install dependencies.
 
-| ID | Module | Goal | Link |
-|---|---|---|---|
-| M01 | Repository and environment | Pinned environment, package skeleton, paths, licence files | [Link](docs/PLAN.md) |
-| M02 | PASCAL VOC data | Download, convert to YOLO format, build the splits | [Link](docs/PLAN.md) |
-| M03 | Bad-label generator | Uniform and class-confusion flips, forget, retain and control lists | [Link](docs/PLAN.md) |
-| M04 | Training wrapper and logging | Shared training recipe, resume, run logs with GPU energy | [Link](docs/PLAN.md) |
-| M05 | Evaluation and metrics | All metrics of the study | [Link](docs/PLAN.md) |
-| M06 | Merging and compression | Channel merging, pruning, quantization | [Link](docs/PLAN.md) |
-| M07 | Unlearning methods | FT, NegGrad+, SCRUB and SSD for YOLOv8 and YOLO11 | [Link](docs/PLAN.md) |
-| M08 | Run queue and reboot recovery | Job registry and restart after a reboot | [Link](docs/PLAN.md) |
-| M09 | Analysis and statistics | Result tables, paired statistics, intervals | [Link](docs/PLAN.md) |
-| M10 | R figures | All paper figures from the CSV files | [Link](docs/PLAN.md) |
-| M11 | Paper | LaTeX manuscript | [Link](docs/PLAN.md) |
+```bash
+git clone https://github.com/IamOumarIbrahim/neuron-merging-unlearning-yolo.git
+cd neuron-merging-unlearning-yolo
 
-## Results
+# Configure data directory
+echo "NM_DATA_ROOT=/path/to/your/data/disk/folder" > .env
 
-None yet.
+# Install dependencies and verify environment
+pixi install --locked
+pixi run gpu-check
+pixi run test
+```
 
-## Licence
+### 2. Dataset and label preparation
 
-The code is licensed under AGPL-3.0, as is Ultralytics. See the file `LICENSE`. The small public files in `release/` are licensed under CC BY 4.0. The images are not ours: they stay under the PASCAL VOC and Flickr terms.
+Download PASCAL VOC 2007 and 2012, convert annotations to YOLO format, and generate label-flip splits.
+
+```bash
+# Download and build dataset views
+pixi run python scripts/prepare_voc.py
+
+# Generate uniform and class-confusion label flips
+pixi run python scripts/make_flips.py --all
+```
+
+### 3. Pipeline execution and paper build
+
+Run experimental pipelines, evaluate checkpoints, and build the manuscript.
+
+```bash
+# Run unit and integration tests
+pixi run test
+
+# Build LaTeX paper and verify numerical tables
+bash scripts/build_paper.sh
+```
+
+<details>
+<summary>Repository layout</summary>
+
+```text
+├── configs/     # Experiment, training, and unlearning configurations
+├── docs/        # Study specification, project plan, and literature review
+├── figures/     # R scripts for manuscript figure generation
+├── paper/       # LaTeX source files, macros, and references
+├── release/     # Fixed dataset splits, label flips, and checksums
+├── results/     # Output metric tables and hypothesis test results
+├── scripts/     # Data preparation, pipeline, and evaluation entry points
+├── src/nmu/     # Core library for data, compression, unlearning, and evaluation
+└── tests/       # Test suite for model operations and pipelines
+```
+
+</details>
+
+## Citation
+
+```bibtex
+@misc{ibrahim2026neuron,
+  author       = {Oumar Ibrahim},
+  title        = {Residue of Bad Labels After Unlearning and Neuron Merging in YOLO Detectors},
+  institution  = {University of Sharjah},
+  year         = {2026},
+  howpublished = {\url{https://github.com/IamOumarIbrahim/neuron-merging-unlearning-yolo}}
+}
+```
+
+## Affiliation & License
+
+Oumar Ibrahim, University of Sharjah. Released under the [GNU Affero General Public License v3.0](LICENSE).
